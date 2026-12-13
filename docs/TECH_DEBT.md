@@ -14,6 +14,10 @@ history.
   the catalog. Optional polish.
 - **V3-2 — Instrument lessons have no automated UI test.** The maths is covered by
   `npm run check:calendar`; the interaction layer is verified by hand in `dev`.
+- **V3-4 — Two sunrise-azimuth helpers.** `core/utils/sunrise.ts` (Lesson 06: pure geometric,
+  no refraction, plus 3D sun direction/light rotation) and `core/astro/sun.ts` (Lesson 05: upper
+  limb + refraction, horizon height, zenith days). They differ by about 0.7° on purpose but
+  should share one declination/azimuth core.
 - **V3-3 — Day-sign and month glyphs are text names.** Real glyph art (Klein/Blender)
   would improve Lesson 02's cogs.
 

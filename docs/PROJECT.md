@@ -6,7 +6,9 @@ An interactive 3D learning platform that presents Maya monumental architecture a
 astronomical / calendrical alignments through cinematic, fixed-camera WebGL scenes.
 There are two kinds of lesson (ADR-002), both registered the same way:
 
-- **Scene lessons** (`kind: 'scene'`) — **Lesson 01, Temple of Kukulkán (El Castillo,
+- **Scene lessons** (`kind: 'scene'`) — **Lesson 06, Group E at Uaxactún** (predict where the
+  solstice sun will rise, then sweep five key sunrises over three stand-in buildings; plan view +
+  3D scene; `check:sunrise` asserts the sun-path maths), and **Lesson 01, Temple of Kukulkán (El Castillo,
   Chichén Itzá)**: a 3D plaza reconstruction (floor, pyramid layout, tree canopy as separate
   Draco-compressed GLBs) under a switchable equirectangular sky, paired with a curriculum
   overlay explaining the 365-day Haab count, the equinox serpent-shadow phenomenon, the
@@ -20,7 +22,7 @@ There are two kinds of lesson (ADR-002), both registered the same way:
   - **04 The Venus Machine** — Earth–Venus orbit model (583.92-day synodic period), the 5:8
     pentagram, the Dresden Codex 236/90/250/8 table and 65 cycles = 2 Calendar Rounds.
   - **05 Horizon Observatories** — sunrise azimuth by date and latitude, the E-Group test,
-    zenith days.
+    zenith days (the abstract model behind Lesson 06's immersive E-Group).
 
 Calendar and astronomy maths live in `src/core/calendar/maya.ts` and `src/core/astro/{venus,sun}.ts`
 (pure, integer-first where the calendar needs it) and are asserted by `npm run check:calendar`.
@@ -40,7 +42,7 @@ Vetted source text for lessons 02–05 is in `LearningMaterial/lesson_0N.md`.
 | Package manager | npm (package-lock.json)                           | —                          |
 
 Scripts: `dev` (vite, port 3000), `build` (`tsc --noEmit && vite build` — tsc
-type-checks only, no emit), `preview`, `typecheck` (alias for `tsc --noEmit`), `check:calendar` (dev-only assertions for the calendar and astronomy maths),
+type-checks only, no emit), `preview`, `typecheck` (alias for `tsc --noEmit`), `check:calendar` / `check:sunrise` (dev-only assertions for the calendar, astronomy and sun-path maths),
 `lint` / `lint:fix` (ESLint 9 flat config, `typescript-eslint` +
 `eslint-plugin-react-hooks` + `eslint-plugin-react-refresh`),
 `format` / `format:check` (Prettier 3). **No test scripts. No CI.**

@@ -90,3 +90,50 @@ body,
   outline: 2px solid rgba(212, 175, 55, 0.7);
   outline-offset: 2px;
 }
+
+/* Playful layer for the instrument lessons: the "Start here" pulse on the first
+   control to try, and the pop when a mission ticks off. Both are switched off
+   for people who ask for reduced motion. */
+@keyframes maya-start-pulse {
+  0% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+.maya-start-pulse {
+  animation: maya-start-pulse 1.6s ease-out infinite;
+}
+
+@keyframes maya-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.maya-pop {
+  animation: maya-pop 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maya-start-pulse {
+    animation: none;
+    opacity: 0.8;
+  }
+  .maya-pop {
+    animation: none;
+  }
+}

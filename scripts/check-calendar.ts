@@ -63,6 +63,22 @@ assert.deepEqual(jdnToJulian(gregorianToJdn(g(1582, 10, 15))), g(1582, 10, 5));
   );
 }
 
+// ── Independent historical anchors: Calendar Round dates recorded on the monuments ──
+// (the Calendar Round names are what the inscriptions state; the Long Count → name
+// agreement is therefore a check of the engine against ancient evidence, not our own maths)
+{
+  const lc = (s: string) => {
+    const [baktun, katun, tun, winal, kin] = s.split('.').map(Number);
+    return mayaDateFromDayCount(longCountToDayCount({ baktun, katun, tun, winal, kin }));
+  };
+  const cr = (d: ReturnType<typeof lc>) => `${formatTzolkin(d.tzolkin)} ${formatHaab(d.haab)}`;
+  assert.equal(cr(lc('9.8.9.13.0')), "8 Ajaw 13 Pop", 'Pakal birth (Palenque)');
+  assert.equal(cr(lc('9.9.2.4.8')), "5 Lamat 1 Mol", 'Pakal accession (Palenque)');
+  assert.equal(cr(lc('9.12.11.5.18')), "6 Etz'nab' 11 Yax", 'Pakal death (Palenque)');
+  assert.equal(cr(lc('8.12.14.8.15')), '13 Men 3 Sip', 'Tikal Stela 29');
+  assert.equal(cr(lc('7.16.3.2.13')), "6 B'en 16 Xul", 'Chiapa de Corzo Stela 2');
+}
+
 // ── Structural invariants ───────────────────────────────────────────────
 // Long Count round trip, including the winal radix of 18.
 for (let n = 0; n < 2_000_000; n += 313) {

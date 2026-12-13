@@ -259,6 +259,8 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
       selectedTopicId={topicId}
       onSelectTopic={(id) => {
         setTopicId(id);
+        setTouched(false);
+        setPresses(0);
         setPlaying(false);
       }}
     >

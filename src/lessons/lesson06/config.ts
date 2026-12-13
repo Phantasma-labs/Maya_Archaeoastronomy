@@ -68,7 +68,7 @@ export const lesson06Config: LessonConfig = {
   tagline:
     'Stand on the western pyramid and watch the Sun rise over three buildings as the year turns from solstice to equinox to solstice.',
   thumbnail: '/assets/landing/lesson-06-thumb.webp',
-  status: 'available',
+  status: 'coming-soon',
   difficulty: 'Introductory',
   duration: '10 min interactive study',
 

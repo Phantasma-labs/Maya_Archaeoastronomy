@@ -23,7 +23,7 @@ export const ControlDeck: React.FC<{ title?: string; children: React.ReactNode }
 );
 
 /**
- * Wraps one control with a pulsing gold ring and a "Start here" tag until
+ * Wraps one control with a pulsing gold ring and a "Start here" tag (pass `label=""` for the ring alone) until
  * `active` turns false (the lesson turns it off after the first use).
  */
 export const StartHere: React.FC<{
@@ -39,12 +39,14 @@ export const StartHere: React.FC<{
           aria-hidden="true"
           className="maya-start-pulse pointer-events-none absolute -inset-1 rounded-lg border-2 border-maya-gold"
         />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-[22px] left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold text-maya-bg bg-maya-gold rounded px-1.5 py-px"
-        >
-          {label}
-        </span>
+        {label && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-[22px] left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold text-maya-bg bg-maya-gold rounded px-1.5 py-px"
+          >
+            {label}
+          </span>
+        )}
       </>
     )}
   </span>

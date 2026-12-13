@@ -4,14 +4,27 @@
 
 An interactive 3D learning platform that presents Maya monumental architecture and its
 astronomical / calendrical alignments through cinematic, fixed-camera WebGL scenes.
-The current content is **Lesson 01 — Temple of Kukulkán (El Castillo, Chichén Itzá)**:
-a 3D plaza reconstruction (floor, pyramid layout, tree canopy as separate Draco-compressed
-GLBs) under a switchable equirectangular sky, paired with a curriculum overlay explaining
-the 365-day Haab count, the equinox serpent-shadow phenomenon, the 52-year Calendar Round,
-the 584-day Venus synodic period, and solar zenith passages.
+There are two kinds of lesson (ADR-002), both registered the same way:
 
-Lesson 02 (El Caracol observatory) exists as a **config-only stub** (`status: 'coming-soon'`)
-with no assets and a placeholder scene.
+- **Scene lessons** (`kind: 'scene'`) — **Lesson 01, Temple of Kukulkán (El Castillo,
+  Chichén Itzá)**: a 3D plaza reconstruction (floor, pyramid layout, tree canopy as separate
+  Draco-compressed GLBs) under a switchable equirectangular sky, paired with a curriculum
+  overlay explaining the 365-day Haab count, the equinox serpent-shadow phenomenon, the
+  52-year Calendar Round, the 584-day Venus synodic period, and solar zenith passages.
+- **Instrument lessons** (`kind: 'instrument'`) — 2D, DOM/SVG only (no three.js in their chunk),
+  each a hands-on model with evidence-tagged claims (Documented / Interpretation):
+  - **02 The Calendar Machine** — meshing Tzolk'in (260) and Haab' (365) cogs, the 18,980-day
+    Calendar Round, date lookup.
+  - **03 Counting Time** — bar-and-dot numerals, base 20 and the shell zero, the Long Count
+    odometer (winal rolls at 18), monument dates checked against their carved Calendar Round names.
+  - **04 The Venus Machine** — Earth–Venus orbit model (583.92-day synodic period), the 5:8
+    pentagram, the Dresden Codex 236/90/250/8 table and 65 cycles = 2 Calendar Rounds.
+  - **05 Horizon Observatories** — sunrise azimuth by date and latitude, the E-Group test,
+    zenith days.
+
+Calendar and astronomy maths live in `src/core/calendar/maya.ts` and `src/core/astro/{venus,sun}.ts`
+(pure, integer-first where the calendar needs it) and are asserted by `npm run check:calendar`.
+Vetted source text for lessons 02–05 is in `LearningMaterial/lesson_0N.md`.
 
 ## Technology stack
 
@@ -27,7 +40,7 @@ with no assets and a placeholder scene.
 | Package manager | npm (package-lock.json)                           | —                          |
 
 Scripts: `dev` (vite, port 3000), `build` (`tsc --noEmit && vite build` — tsc
-type-checks only, no emit), `preview`, `typecheck` (alias for `tsc --noEmit`),
+type-checks only, no emit), `preview`, `typecheck` (alias for `tsc --noEmit`), `check:calendar` (dev-only assertions for the calendar and astronomy maths),
 `lint` / `lint:fix` (ESLint 9 flat config, `typescript-eslint` +
 `eslint-plugin-react-hooks` + `eslint-plugin-react-refresh`),
 `format` / `format:check` (Prettier 3). **No test scripts. No CI.**

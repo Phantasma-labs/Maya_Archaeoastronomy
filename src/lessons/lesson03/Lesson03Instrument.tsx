@@ -2,6 +2,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import type { InstrumentLessonConfig } from '../../core/types/lesson.types';
 import { InstrumentShell } from '../../core/components/instrument/InstrumentShell';
 import { ClaimList } from '../../core/components/instrument/ClaimList';
+import { ControlDeck, StartHere } from '../../core/components/instrument/ControlDeck';
+import { MissionPanel } from '../../core/components/instrument/Missions';
+import { useMissions, type Mission } from '../../core/components/instrument/useMissions';
+import { BTN, FIELD } from '../../core/components/instrument/controlStyles';
 import {
   GREGORIAN_REFORM_JDN,
   LONG_COUNT_PLACES,
@@ -48,8 +52,87 @@ const parseLongCount = (s: string): number => {
 
 const LONG_COUNT_KEYS = ['baktun', 'katun', 'tun', 'winal', 'kin'] as const;
 
-const preset =
-  'px-2.5 py-1.5 rounded-md border border-maya-gold/25 bg-maya-surfaceHover/70 text-xs font-mono text-maya-text hover:border-maya-gold/60 hover:text-maya-cream transition-colors cursor-pointer';
+interface MissionCtx {
+  value: number;
+  visited: ReadonlySet<string>;
+  /** Day count of the monument currently shown (monuments tab only). */
+  monumentDay: number | null;
+}
+
+type MissionDef = Omit<Mission, 'test'> & { test?: (c: MissionCtx) => boolean };
+
+const EARLIEST_MONUMENT_DAY = Math.min(...MONUMENT_DATES.map((m) => parseLongCount(m.longCount)));
+
+const MISSIONS: Record<string, MissionDef[]> = {
+  numerals: [
+    {
+      id: 'make20',
+      title: 'Make twenty',
+      hint: 'Press the 20 button under Try it, or type 20 in the box.',
+      reward:
+        'One dot in the twenties place and a shell in the ones. The shell is what stops it reading as one.',
+      test: (c) => c.value === 20
+    },
+    {
+      id: 'make400',
+      title: 'Make four hundred',
+      hint: 'Press the 400 button, or type 400. Watch which place the dot lands in.',
+      reward: 'One dot in the four-hundreds place. Each place is worth twenty times the one below.',
+      test: (c) => c.value === 400
+    },
+    {
+      id: 'age',
+      title: 'Write your age',
+      hint: 'Type your age in the box and press Enter.',
+      reward: 'That is your age as a Maya scribe would have written it, in dots and bars.'
+    }
+  ],
+  'long-count': [
+    {
+      id: 'carry',
+      title: 'Roll the odometer',
+      hint: 'Press 12.19.19.17.19, then press + on the K’in row.',
+      reward: 'Four places rolled over at once, like an odometer turning 99,999 to 100,000.'
+    },
+    {
+      id: 'winal',
+      title: 'See the winal roll at 18',
+      hint: 'Press + on the Winal row until it rolls over, and notice the number it stops at.',
+      reward: 'Eighteen winals of twenty days make 360 days: a tun, close to a year.'
+    },
+    {
+      id: 'today',
+      title: 'Find today in the Long Count',
+      hint: 'Press Today.',
+      reward: 'Today’s date, counted from 0.0.0.0.0 the Maya way.'
+    }
+  ],
+  monuments: [
+    {
+      id: 'visit3',
+      title: 'Open three monuments',
+      hint: 'Click any three dates in the list.',
+      reward: 'Each date is a count of days since the same starting point: 0.0.0.0.0.',
+      test: (c) => c.visited.size >= 3
+    },
+    {
+      id: 'oldest',
+      title: 'Find the oldest date',
+      hint: 'Which Long Count has the smallest numbers? Open that monument.',
+      reward:
+        'The smallest count is the earliest date: Chiapa de Corzo Stela 2, long before the Classic cities.',
+      test: (c) => c.monumentDay === EARLIEST_MONUMENT_DAY
+    },
+    {
+      id: 'pakal',
+      title: 'Measure Pakal’s life',
+      hint: 'Open Pakal’s birth, then Pakal’s death.',
+      reward:
+        'Two dates, about eighty years apart. Subtracting Long Counts measures the gap exactly.',
+      test: (c) => c.visited.has('pakal-birth') && c.visited.has('pakal-death')
+    }
+  ]
+};
 
 export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }) => {
   const topics = config.content.topics;
@@ -66,6 +149,8 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
   const [dayCount, setDayCount] = useState(parseLongCount('13.0.0.0.0'));
   const [pulse, setPulse] = useState<string[]>([]);
   const [carryNote, setCarryNote] = useState<string | null>(null);
+  const [touched, setTouched] = useState(false);
+  const [visited, setVisited] = useState<ReadonlySet<string>>(() => new Set());
 
   // Topic 3 state: which monument is selected.
   const [monumentId, setMonumentId] = useState(MONUMENT_DATES[0].id);
@@ -86,10 +171,27 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
   const gregorian = jdnToGregorian(jdn);
   const julian = jdnToJulian(jdn);
 
+  const missions: Mission[] = (MISSIONS[topic.id] ?? []).map((m): Mission => {
+    const check = m.test;
+    return {
+      ...m,
+      test: check
+        ? () =>
+            check({
+              value,
+              visited,
+              monumentDay: topic.id === 'monuments' ? activeDayCount : null
+            })
+        : undefined
+    };
+  });
+  const { done, award } = useMissions(missions, touched);
+
   const stepLongCount = (placeIndex: number, direction: 1 | -1) => {
     const days = LONG_COUNT_PLACES[placeIndex].days * direction;
     const next = dayCount + days;
     if (next < 0 || next > MAX_DAY) return;
+    setTouched(true);
     const before = longCount(dayCount) as LongCount;
     const after = longCount(next) as LongCount;
     // Higher places that changed as a side effect of this press (the carry chain).
@@ -99,6 +201,7 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
         carried.push(LONG_COUNT_KEYS[i]);
     }
     setPulse(carried);
+    if (direction === 1 && carried.length >= 4) award('carry');
     if (direction === 1 && carried.length > 0) {
       // Places (from the pressed one upward) that wrapped from their top digit to 0.
       const wrapped: string[] = [];
@@ -110,6 +213,7 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
           if (place.radix === 18) sawWinal = true;
         } else break;
       }
+      if (sawWinal && placeIndex === 3) award('winal');
       setCarryNote(
         `Carry: ${wrapped.join(', ')}.${sawWinal ? ' The winal rolls over at 18, not 20 — that is what makes a tun 360 days.' : ''}`
       );
@@ -119,11 +223,23 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
     setDayCount(next);
   };
 
-  const setNumeral = (n: number) => setValue(Math.max(0, Math.min(MAX_NUMERAL, n)));
+  const jumpTo = (n: number) => {
+    setTouched(true);
+    setDayCount(n);
+    setCarryNote(null);
+  };
+
+  const setNumeral = (n: number) => {
+    setTouched(true);
+    setValue(Math.max(0, Math.min(MAX_NUMERAL, n)));
+  };
   const commitValueDraft = () => {
     if (valueDraft === null) return;
     const n = Number(valueDraft.replace(/,/g, ''));
-    if (Number.isInteger(n)) setNumeral(n);
+    if (Number.isInteger(n)) {
+      setNumeral(n);
+      award('age');
+    }
     setValueDraft(null);
   };
 
@@ -177,7 +293,18 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
         {/* Instrument: numeral stack + results */}
         <div className="w-[800px] flex-shrink-0 px-6 py-4 flex gap-5 overflow-hidden">
           <div className="w-[420px] flex-shrink-0 overflow-y-auto custom-scrollbar pr-1">
-            <PlaceStack rows={rows} />
+            <PlaceStack
+              rows={rows}
+              startHereKey={
+                touched
+                  ? undefined
+                  : topic.id === 'numerals'
+                    ? 'n1'
+                    : topic.id === 'long-count'
+                      ? 'kin'
+                      : undefined
+              }
+            />
           </div>
 
           <div className="flex-1 min-w-0 space-y-3 overflow-y-auto custom-scrollbar pr-1">
@@ -195,24 +322,26 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
                     {value % 20}
                   </p>
                 </div>
-                <label className="block text-[10px] font-mono text-maya-textDim">
-                  Type a number (0–{fmt(MAX_NUMERAL)})
-                  <input
-                    className="mt-1 w-full bg-maya-bg/70 border border-white/15 rounded-md px-2 py-1.5 text-sm font-mono text-maya-cream focus:outline-none focus:border-maya-gold/70"
-                    inputMode="numeric"
-                    value={valueDraft ?? String(value)}
-                    onChange={(e) => setValueDraft(e.target.value)}
-                    onBlur={commitValueDraft}
-                    onKeyDown={(e) => e.key === 'Enter' && commitValueDraft()}
-                  />
-                </label>
-                <div className="flex flex-wrap gap-1.5" aria-label="Examples">
-                  {EXAMPLES.map((n) => (
-                    <button key={n} className={preset} onClick={() => setNumeral(n)}>
-                      {n}
-                    </button>
-                  ))}
-                </div>
+                <ControlDeck title="Try it">
+                  <label className="block text-[10px] font-mono text-maya-textDim">
+                    Type a number (0–{fmt(MAX_NUMERAL)})
+                    <input
+                      className={`mt-1 ${FIELD} text-sm py-1.5`}
+                      inputMode="numeric"
+                      value={valueDraft ?? String(value)}
+                      onChange={(e) => setValueDraft(e.target.value)}
+                      onBlur={commitValueDraft}
+                      onKeyDown={(e) => e.key === 'Enter' && commitValueDraft()}
+                    />
+                  </label>
+                  <div className="flex flex-wrap gap-1.5" aria-label="Examples">
+                    {EXAMPLES.map((n) => (
+                      <button key={n} className={BTN} onClick={() => setNumeral(n)}>
+                        {n}
+                      </button>
+                    ))}
+                  </div>
+                </ControlDeck>
                 <p className="text-[12px] text-maya-textDim leading-relaxed bg-maya-surface/60 border border-white/10 rounded-lg px-3 py-2">
                   Try <strong className="text-maya-text">20</strong>: a single dot sits in the
                   twenties place and a shell holds the empty ones place. Without the shell, 20 would
@@ -262,89 +391,84 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
                     {carryNote}
                   </p>
                 )}
-                <div className="flex flex-wrap gap-1.5">
-                  <button
-                    className={preset}
-                    onClick={() => {
-                      setDayCount(0);
-                      setCarryNote(null);
-                    }}
-                  >
-                    0.0.0.0.0
-                  </button>
-                  <button
-                    className={preset}
-                    onClick={() => {
-                      setDayCount(parseLongCount('12.19.19.17.19'));
-                      setCarryNote(null);
-                    }}
-                  >
-                    12.19.19.17.19
-                  </button>
-                  <button
-                    className={preset}
-                    onClick={() => {
-                      setDayCount(parseLongCount('13.0.0.0.0'));
-                      setCarryNote(null);
-                    }}
-                  >
-                    13.0.0.0.0
-                  </button>
-                  <button
-                    className={preset}
-                    onClick={() => {
-                      const now = new Date();
-                      setDayCount(
-                        Math.min(
-                          MAX_DAY,
-                          Math.max(
-                            0,
-                            dayCountFromGregorian({
-                              year: now.getFullYear(),
-                              month: now.getMonth() + 1,
-                              day: now.getDate()
-                            })
+                <ControlDeck title="Jump to a date">
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    <button className={BTN} onClick={() => jumpTo(0)}>
+                      0.0.0.0.0
+                    </button>
+                    <StartHere active={!touched} label="Start here">
+                      <button
+                        className={BTN}
+                        onClick={() => jumpTo(parseLongCount('12.19.19.17.19'))}
+                      >
+                        12.19.19.17.19
+                      </button>
+                    </StartHere>
+                    <button className={BTN} onClick={() => jumpTo(parseLongCount('13.0.0.0.0'))}>
+                      13.0.0.0.0
+                    </button>
+                    <button
+                      className={BTN}
+                      onClick={() => {
+                        const now = new Date();
+                        jumpTo(
+                          Math.min(
+                            MAX_DAY,
+                            Math.max(
+                              0,
+                              dayCountFromGregorian({
+                                year: now.getFullYear(),
+                                month: now.getMonth() + 1,
+                                day: now.getDate()
+                              })
+                            )
                           )
-                        )
-                      );
-                      setCarryNote(null);
-                    }}
-                  >
-                    Today
-                  </button>
-                </div>
+                        );
+                        award('today');
+                      }}
+                    >
+                      Today
+                    </button>
+                  </div>
+                </ControlDeck>
                 <p className="text-[12px] text-maya-textDim leading-relaxed">
-                  From 12.19.19.17.19, press +1 on the <em>k’in</em> row to watch four places roll
-                  over at once — the odometer carries from k’in to winal to tun to k’atun to
-                  b’ak’tun.
+                  Press 12.19.19.17.19, then press the glowing + on the <em>k’in</em> row to watch
+                  four places roll over at once — the odometer carries from k’in to winal to tun to
+                  k’atun to b’ak’tun.
                 </p>
               </>
             )}
 
             {topic.id === 'monuments' && (
               <>
-                <ul className="space-y-1.5" aria-label="Monument dates">
-                  {MONUMENT_DATES.map((m) => (
-                    <li key={m.id}>
-                      <button
-                        onClick={() => setMonumentId(m.id)}
-                        aria-pressed={m.id === monumentId}
-                        className={`w-full text-left rounded-lg border px-3 py-1.5 transition-colors cursor-pointer ${
-                          m.id === monumentId
-                            ? 'border-maya-gold/70 bg-maya-gold/15'
-                            : 'border-white/10 bg-maya-surface/60 hover:border-maya-gold/40'
-                        }`}
-                      >
-                        <span className="block text-[12px] font-semibold text-maya-cream">
-                          {m.title}
-                        </span>
-                        <span className="block text-[10px] font-mono text-maya-textDim">
-                          {m.place} · {m.longCount}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                <ControlDeck title="Pick a monument">
+                  <ul className="space-y-1.5 pt-2" aria-label="Monument dates">
+                    {MONUMENT_DATES.map((m) => (
+                      <li key={m.id}>
+                        <button
+                          onClick={() => {
+                            setTouched(true);
+                            setMonumentId(m.id);
+                            setVisited((v) => new Set(v).add(m.id));
+                          }}
+                          aria-pressed={m.id === monumentId}
+                          className={`w-full text-left rounded-lg border px-3 py-1.5 transition-colors cursor-pointer ${
+                            m.id === monumentId
+                              ? 'border-maya-gold/70 bg-maya-gold/15'
+                              : 'border-maya-gold/30 bg-maya-surface/60 hover:border-maya-gold hover:bg-maya-gold/10'
+                          }`}
+                        >
+                          <span className="block text-[12px] font-semibold text-maya-cream">
+                            {m.title}
+                          </span>
+                          <span className="block text-[10px] font-mono text-maya-textDim">
+                            {m.place} · {m.longCount}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </ControlDeck>
                 <div className="space-y-2">
                   <p className="text-[12px] text-maya-text leading-relaxed">{monument.summary}</p>
                   <ClaimList claims={monument.claims} />
@@ -356,6 +480,7 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
 
         {/* Copy */}
         <aside className="flex-1 min-w-0 border-l border-maya-gold/15 bg-maya-surface/60 overflow-y-auto custom-scrollbar p-4 space-y-3">
+          {missions.length > 0 && <MissionPanel missions={missions} done={done} />}
           <h2 className="font-serif text-base font-bold text-maya-cream">{topic.title}</h2>
           <p className="text-[13px] text-maya-text leading-relaxed">{topic.summary}</p>
           {topic.claims && <ClaimList claims={topic.claims} />}

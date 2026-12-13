@@ -69,7 +69,7 @@ export const lesson05Config: InstrumentLessonConfig = {
           },
           {
             status: 'documented',
-            text: 'In the 1930s the excavators of Uaxactún reported that from the western pyramid the sunrise lines up roughly with the platform’s north building near the June solstice, its middle building near the equinoxes and its south building near the December solstice. Later work finds the fit approximate rather than exact.'
+            text: 'Early twentieth-century excavators of Uaxactún reported that from the western pyramid the sunrise lines up roughly with the platform’s north building near the June solstice, its middle building near the equinoxes and its south building near the December solstice. Later work finds the fit approximate rather than exact.'
           },
           {
             status: 'interpretation',

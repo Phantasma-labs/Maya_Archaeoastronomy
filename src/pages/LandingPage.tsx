@@ -63,8 +63,8 @@ export const LandingPage: React.FC = () => {
 
           <p className="text-xs sm:text-sm md:text-base text-maya-text max-w-2xl mx-auto leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
             Step into cinematic 3D reconstructions of Maya monuments and turn the working models of
-            their calendars. Investigate how the ancient Maya synchronized architecture with
-            equinox shadows, calendar rounds, the Long Count, and the cycles of Venus.
+            their calendars. Investigate how the ancient Maya synchronized architecture with equinox
+            shadows, calendar rounds, the Long Count, and the cycles of Venus.
           </p>
         </div>
       </section>

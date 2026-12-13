@@ -88,8 +88,8 @@ assert.deepEqual(jdnToJulian(gregorianToJdn(g(1582, 10, 15))), g(1582, 10, 5));
     return mayaDateFromDayCount(longCountToDayCount({ baktun, katun, tun, winal, kin }));
   };
   const cr = (d: ReturnType<typeof lc>) => `${formatTzolkin(d.tzolkin)} ${formatHaab(d.haab)}`;
-  assert.equal(cr(lc('9.8.9.13.0')), "8 Ajaw 13 Pop", 'Pakal birth (Palenque)');
-  assert.equal(cr(lc('9.9.2.4.8')), "5 Lamat 1 Mol", 'Pakal accession (Palenque)');
+  assert.equal(cr(lc('9.8.9.13.0')), '8 Ajaw 13 Pop', 'Pakal birth (Palenque)');
+  assert.equal(cr(lc('9.9.2.4.8')), '5 Lamat 1 Mol', 'Pakal accession (Palenque)');
   assert.equal(cr(lc('9.12.11.5.18')), "6 Etz'nab' 11 Yax", 'Pakal death (Palenque)');
   assert.equal(cr(lc('8.12.14.8.15')), '13 Men 3 Sip', 'Tikal Stela 29');
   assert.equal(cr(lc('7.16.3.2.13')), "6 B'en 16 Xul", 'Chiapa de Corzo Stela 2');
@@ -175,7 +175,9 @@ assert.equal(
   assert.equal(8 * 365, 2920);
   near2(5 * SYNODIC_PERIOD, 2920, 0.5, 'five synodic periods ≈ 8 × 365 days');
   // Conjunctions step round Earth's orbit by ≈ 144° — the pentagram.
-  const step = ((conjunctionLongitude(1) - conjunctionLongitude(0) + 2 * Math.PI) % (2 * Math.PI)) * (180 / Math.PI);
+  const step =
+    ((conjunctionLongitude(1) - conjunctionLongitude(0) + 2 * Math.PI) % (2 * Math.PI)) *
+    (180 / Math.PI);
   near2(step, 215.5, 0.1, 'conjunction step (= −144.5°)');
   // Dresden Codex arithmetic
   assert.equal(236 + 90 + 250 + 8, 584);

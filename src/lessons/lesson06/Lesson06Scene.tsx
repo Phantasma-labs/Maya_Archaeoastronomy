@@ -7,7 +7,7 @@ import { AtmosphereSample, LessonConfig, ModelAsset } from '../../core/types/les
 import { sunLightRotation } from '../../core/utils/sunrise';
 import { KEY_DATES, SUN_ELEVATION_DEG, activeKeyDate, positionToAzimuthDeg } from './sunPath';
 import { lesson06Config } from './config';
-import { StandInBuildings } from './StandInBuildings';
+import { GroupEBuildings } from './GroupEBuildings';
 import { SunDisc } from './SunDisc';
 
 interface Lesson06SceneProps {
@@ -36,6 +36,16 @@ export const Lesson06Scene: React.FC<Lesson06SceneProps> = ({ config, atmosphere
     );
   }
 
+  const buildingAsset: ModelAsset | undefined = config.assets.models.find(
+    (m) => m.id === 'building'
+  );
+  if (!buildingAsset) {
+    throw new Error(
+      'Lesson06Scene: required model "building" is missing from config.assets.models. ' +
+        'The lesson config and scene assembly are out of sync.'
+    );
+  }
+
   const azimuthDeg = positionToAzimuthDeg(position);
   const lightRotation = useMemo(
     () => sunLightRotation(azimuthDeg, SUN_ELEVATION_DEG),
@@ -56,7 +66,7 @@ export const Lesson06Scene: React.FC<Lesson06SceneProps> = ({ config, atmosphere
       />
       <group name="Lesson06_Root">
         <ModelLoader asset={siteAsset} />
-        <StandInBuildings activeId={activeId} />
+        <GroupEBuildings url={buildingAsset.url} activeId={activeId} />
         <SunDisc azimuthDeg={azimuthDeg} elevationDeg={SUN_ELEVATION_DEG} />
       </group>
     </>

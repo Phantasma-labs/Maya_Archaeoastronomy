@@ -24,7 +24,7 @@ of what was already done to get here.
 | **V02 Phases A–F** — Foundation, Landing, Lesson UX, 3D presentation, A11y, Performance                        | ✅ Shipped (2026-09-01)                                     | V02_VISION_REVIEW_REPORT.md                                             |
 | **V02 Vision Review pass** — visual audit + responsive fixes                                                   | ✅ Shipped                                                  | V02_VISION_REVIEW_REPORT.md                                             |
 | **Instrument lessons 02–05** — Calendar Machine, Counting Time, Venus Machine, Horizon Observatories (ADR-002) | ✅ Shipped on `feature/instrument-lessons` (2026-12)        | DESIGN_DECISIONS.md ADR-002                                             |
-| **Lesson 06** — Group E at Uaxactún (3D, ported from `feature/lesson02-uaxactun-sunrise`)                      | ✅ Shipped on `feature/lesson06-uaxactun-sunrise` (2026-12) | `docs/superpowers/specs/2026-10-17-lesson06-uaxactun-sunrise-design.md` |
+| **Lesson 06** — Group E at Uaxactún (3D, ported from `feature/lesson02-uaxactun-sunrise`)                      | ⏸ On hold (2026-12): merged but set to `coming-soon` and blocked at the route. Needs better 3D lighting, textures and building models before release. | `docs/superpowers/specs/2026-10-17-lesson06-uaxactun-sunrise-design.md` |
 | **§4** — Future architecture                                                                                   | ⏳ Open                                                     | —                                                                       |
 
 ## §4 — Future architecture (open)

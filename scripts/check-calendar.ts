@@ -19,6 +19,14 @@ import {
   tzolkin,
   haab
 } from '../src/core/calendar/maya.ts';
+import {
+  EARTH_PERIOD,
+  SYNODIC_PERIOD,
+  VENUS_PERIOD,
+  conjunctionLongitude,
+  keyMoments,
+  venusSky
+} from '../src/core/astro/venus.ts';
 
 const g = (year: number, month: number, day: number) => ({ year, month, day });
 const label = (d: ReturnType<typeof mayaDateFromGregorian>) =>
@@ -136,5 +144,39 @@ assert.equal(
   2,
   '2000 is a leap year'
 );
+
+// ── Venus: synodic period, conjunction geometry, Maya 584 / 8-year / 65-cycle arithmetic ──
+{
+  const near2 = (a: number, b: number, eps: number, msg: string) =>
+    assert.ok(Math.abs(a - b) < eps, `${msg}: ${a} !≈ ${b}`);
+  near2(SYNODIC_PERIOD, 583.92, 0.01, 'synodic period');
+  assert.ok(Math.round(SYNODIC_PERIOD) === 584);
+  near2(1 / (1 / VENUS_PERIOD - 1 / EARTH_PERIOD), SYNODIC_PERIOD, 1e-9, 'synodic definition');
+  // Inferior conjunction at t = 0: Venus between Earth and the Sun, lost in the glare.
+  assert.equal(venusSky(0).phase, 'inferior-conjunction');
+  assert.equal(venusSky(SYNODIC_PERIOD / 2).phase, 'superior-conjunction');
+  // Just after inferior conjunction Venus is west of the Sun (morning star); just before, east.
+  assert.equal(venusSky(60).phase, 'morning-star');
+  assert.equal(venusSky(SYNODIC_PERIOD - 60).phase, 'evening-star');
+  // Greatest elongation of a circular orbit = asin(0.7233) ≈ 46.3°
+  const km = keyMoments();
+  near2(Math.abs(venusSky(km.greatestWestern).elongation), 46.3, 0.2, 'greatest elongation');
+  assert.ok(km.greatestWestern < SYNODIC_PERIOD / 2 && km.greatestEastern > SYNODIC_PERIOD / 2);
+  // Five synodic periods ≈ eight years (2920 days = 8 × 365 = 5 × 584).
+  assert.equal(5 * 584, 2920);
+  assert.equal(8 * 365, 2920);
+  near2(5 * SYNODIC_PERIOD, 2920, 0.5, 'five synodic periods ≈ 8 × 365 days');
+  // Conjunctions step round Earth's orbit by ≈ 144° — the pentagram.
+  const step = ((conjunctionLongitude(1) - conjunctionLongitude(0) + 2 * Math.PI) % (2 * Math.PI)) * (180 / Math.PI);
+  near2(step, 215.5, 0.1, 'conjunction step (= −144.5°)');
+  // Dresden Codex arithmetic
+  assert.equal(236 + 90 + 250 + 8, 584);
+  assert.equal(65 * 584, 37960);
+  assert.equal(37960, 2 * CALENDAR_ROUND, '65 Venus cycles = 2 Calendar Rounds');
+  assert.equal(37960 % 260, 0);
+  assert.equal(37960 % 365, 0);
+  assert.equal(584, 8 * 73, '584 = 8 × 73');
+  assert.equal(365, 5 * 73, '365 = 5 × 73');
+}
 
 console.log('check-calendar: all assertions passed');

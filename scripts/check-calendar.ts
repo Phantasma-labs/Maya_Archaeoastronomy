@@ -20,6 +20,14 @@ import {
   haab
 } from '../src/core/calendar/maya.ts';
 import {
+  KEY_DAYS,
+  dayOfYear,
+  declination,
+  noonAltitude,
+  sunriseAzimuth,
+  zenithPassages
+} from '../src/core/astro/sun.ts';
+import {
   EARTH_PERIOD,
   SYNODIC_PERIOD,
   VENUS_PERIOD,
@@ -177,6 +185,42 @@ assert.equal(
   assert.equal(37960 % 365, 0);
   assert.equal(584, 8 * 73, '584 = 8 × 73');
   assert.equal(365, 5 * 73, '365 = 5 × 73');
+}
+
+// ── Sun: declination, sunrise azimuth, zenith passages ──
+{
+  const near3 = (a: number, b: number, eps: number, msg: string) =>
+    assert.ok(Math.abs(a - b) < eps, `${msg}: ${a} !≈ ${b}`);
+  near3(declination(KEY_DAYS.juneSolstice), 23.44, 0.1, 'June solstice declination');
+  near3(declination(KEY_DAYS.decemberSolstice), -23.44, 0.1, 'December solstice declination');
+  near3(declination(KEY_DAYS.marchEquinox), 0, 0.6, 'March equinox declination');
+  near3(declination(KEY_DAYS.septemberEquinox), 0, 0.6, 'September equinox declination');
+  // At the equator on an equinox the Sun rises due east (minus refraction effect < 1°).
+  near3(sunriseAzimuth(0, 0) ?? NaN, 90, 1, 'equatorial equinox sunrise');
+  // Solstice sunrise at 20°N: geometric 64.9°; upper limb at −0.833° rises slightly further north → 64.6°
+  near3(sunriseAzimuth(20, 23.44) ?? NaN, 64.62, 0.05, 'sunrise azimuth 20°N June solstice');
+  // Symmetry about east, up to the −0.833° limb/refraction offset (which shifts both sunrises north)
+  near3(
+    (sunriseAzimuth(20, 23.44) ?? NaN) + (sunriseAzimuth(20, -23.44) ?? NaN),
+    180,
+    1,
+    'solstice sunrise azimuths symmetric about east'
+  );
+  assert.equal(sunriseAzimuth(80, 23.44), null, 'midnight sun at 80°N in June');
+  // Noon altitude 90° exactly at the zenith
+  near3(noonAltitude(20.68, 20.68), 90, 1e-9, 'zenith altitude');
+  // Zenith passages published for Chichén Itzá (≈ 20.7°N): ~23 May and ~21 Jul
+  const chi = zenithPassages(20.68);
+  assert.equal(chi.length, 2);
+  near3(chi[0], dayOfYear(5, 23), 2.5, 'Chichén Itzá first zenith passage');
+  near3(chi[1], dayOfYear(7, 21), 2.5, 'Chichén Itzá second zenith passage');
+  // Malmström: at ≈ 14.9°N zenith passages 30 Apr and 13 Aug lie 260 days apart (Aug 13 → Apr 30)
+  const cop = zenithPassages(14.9);
+  assert.equal(cop.length, 2);
+  near3(cop[0], dayOfYear(4, 30), 2, 'Izapa/Copán first zenith passage');
+  near3(cop[1], dayOfYear(8, 13), 2, 'Izapa/Copán second zenith passage');
+  near3(365 - cop[1] + cop[0], 260, 2.5, '260 days from 13 Aug to 30 Apr');
+  assert.equal(zenithPassages(30).length, 0, 'no zenith passage outside the tropics');
 }
 
 console.log('check-calendar: all assertions passed');

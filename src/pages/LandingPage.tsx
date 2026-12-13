@@ -18,7 +18,7 @@ export const LandingPage: React.FC = () => {
   const lessons = getAllLessons();
 
   return (
-    <div className="h-screen bg-maya-bg text-maya-text flex flex-col selection:bg-maya-gold/30 selection:text-maya-cream overflow-hidden">
+    <div className="relative min-h-screen bg-maya-bg text-maya-text flex flex-col selection:bg-maya-gold/30 selection:text-maya-cream overflow-x-hidden">
       {/* Skip link — keyboard users jump straight to the expedition catalog. */}
       <a
         href="#expeditions"

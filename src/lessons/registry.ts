@@ -10,6 +10,7 @@ import { lesson01Config } from './lesson01/config';
 import { lesson02Config } from './lesson02/config';
 import { lesson03Config } from './lesson03/config';
 import { lesson04Config } from './lesson04/config';
+import { lesson05Config } from './lesson05/config';
 
 // Route-level code splitting (TECH_DEBT H3): the scene/overlay modules pull in
 // the whole three/drei/R3F stack and preload the lesson GLBs at module scope.
@@ -34,6 +35,10 @@ const Lesson03Instrument = lazy(() =>
 
 const Lesson04Instrument = lazy(() =>
   import('./lesson04/Lesson04Instrument').then((m) => ({ default: m.Lesson04Instrument }))
+);
+
+const Lesson05Instrument = lazy(() =>
+  import('./lesson05/Lesson05Instrument').then((m) => ({ default: m.Lesson05Instrument }))
 );
 
 /** A 3D scene lesson (R3F canvas + overlay). */
@@ -100,6 +105,11 @@ export const LESSON_REGISTRY: Record<string, LessonEntry> = {
     kind: 'instrument',
     config: lesson04Config,
     InstrumentComponent: Lesson04Instrument
+  },
+  '05': {
+    kind: 'instrument',
+    config: lesson05Config,
+    InstrumentComponent: Lesson05Instrument
   }
 };
 

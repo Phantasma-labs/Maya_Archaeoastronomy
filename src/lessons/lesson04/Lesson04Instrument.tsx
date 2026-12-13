@@ -139,16 +139,15 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
   useEffect(() => {
     if (!playing || topic.id !== 'pentagram') return;
     const id = window.setInterval(() => {
-      setConjunctions((c) => {
-        if (c >= MAX_CONJ) {
-          setPlaying(false);
-          return c;
-        }
-        return c + 1;
-      });
+      setConjunctions((c) => Math.min(MAX_CONJ, c + 1));
     }, 1100);
     return () => window.clearInterval(id);
   }, [playing, topic.id]);
+
+  // Stop the pentagram auto-play as soon as the last conjunction is drawn.
+  useEffect(() => {
+    if (playing && topic.id === 'pentagram' && conjunctions >= MAX_CONJ) setPlaying(false);
+  }, [playing, topic.id, conjunctions]);
 
   const orbitT = topic.id === 'pentagram' ? conjunctions * SYNODIC_PERIOD : t;
   const sky = venusSky(orbitT);

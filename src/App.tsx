@@ -7,8 +7,8 @@ import { ViewportGuard } from './core/components/ViewportGuard';
 // three/drei/R3F stack via SceneCanvas. Lazy-loading the route keeps the
 // landing page free of the 3D stack — the lesson chunk (and its GLB preload)
 // only loads when the user navigates to /lesson/:id.
-const LessonPage = lazy(() =>
-  import('./pages/LessonPage').then((m) => ({ default: m.LessonPage }))
+const LessonRoute = lazy(() =>
+  import('./pages/LessonRoute').then((m) => ({ default: m.LessonRoute }))
 );
 
 export const App: React.FC = () => {
@@ -21,7 +21,7 @@ export const App: React.FC = () => {
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<LandingPage />} />
-            <Route path="/lesson/:lessonId" element={<LessonPage />} />
+            <Route path="/lesson/:lessonId" element={<LessonRoute />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

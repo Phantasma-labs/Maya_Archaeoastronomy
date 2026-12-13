@@ -3,6 +3,35 @@
 Locked product/architecture decisions, newest first. These override older statements in
 `ARCHITECTURE.md` / `TECH_DEBT.md` until those documents are updated after implementation.
 
+## ADR-002 — A second lesson kind: 2D instrument lessons (2026-12-13)
+
+**Decision**
+
+- A lesson is either `kind: 'scene'` (3D: GLBs, sky timeline, fixed camera — Lesson 01) or
+  `kind: 'instrument'` (2D: DOM/SVG, no WebGL, no GLBs). `LessonConfig` (scene) and
+  `InstrumentLessonConfig` both extend a shared `LessonMeta`; the registry entry is the
+  matching discriminated union (`SceneLessonEntry` | `InstrumentLessonEntry`).
+- `/lesson/:id` renders `LessonRoute`, which resolves the entry and lazy-loads the host that
+  matches its `kind` (`LessonPage` for scenes, `InstrumentLessonPage` for instruments).
+  Not-found and coming-soon live in the route. Branching on the typed `kind` is not lesson
+  special-casing; branching on a lesson id still is, and is forbidden.
+- Instrument lessons share the 16:9 frame and 1280×720 `ViewportScaler` design space with scene
+  lessons, so every lesson has one visual grammar. They must never import three, drei or R3F —
+  verify with `npm run build` that the instrument chunks stay small.
+- Lesson-opening state is config, not page code: `content.defaultTopicId` and
+  `LearningTopic.defaultStep` replace the former hard-coded `'serpent-descent'` / step 3.
+- Copy that makes claims carries evidence tags (`LearningTopic.claims`: documented /
+  interpretation / mixed), rendered by `ClaimList`.
+- Calendar mathematics lives in `src/core/calendar/maya.ts`: pure integer arithmetic through a
+  Julian Day Number (never `Date` parsing, which shifts days across time zones), GMT correlation
+  584283, verified by `npm run check:calendar`.
+
+**Why**
+
+A calendar, a numeral builder or an orbit diagram is best taught by a hands-on instrument, and
+forcing each through a GLB scene would multiply asset cost without teaching more. Keeping the
+host split by `kind` lets those lessons ship without the 3D stack.
+
 ## ADR-001 — Remove dev panel; hardcoded light/env; Atmosphere Timeline slider (2026-08-23)
 
 **Decision**

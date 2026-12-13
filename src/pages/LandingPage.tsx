@@ -18,7 +18,7 @@ export const LandingPage: React.FC = () => {
   const lessons = getAllLessons();
 
   return (
-    <div className="h-screen bg-maya-bg text-maya-text flex flex-col selection:bg-maya-gold/30 selection:text-maya-cream overflow-hidden">
+    <div className="relative min-h-screen bg-maya-bg text-maya-text flex flex-col selection:bg-maya-gold/30 selection:text-maya-cream overflow-x-hidden">
       {/* Skip link — keyboard users jump straight to the expedition catalog. */}
       <a
         href="#expeditions"
@@ -62,9 +62,9 @@ export const LandingPage: React.FC = () => {
           </h2>
 
           <p className="text-xs sm:text-sm md:text-base text-maya-text max-w-2xl mx-auto leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
-            Step into cinematic, high-fidelity 3D reconstructions of Maya monuments. Investigate how
-            the ancient Maya synchronized monumental architecture with equinox solar shadows,
-            calendar rounds, and planetary cycles.
+            Step into cinematic 3D reconstructions of Maya monuments and turn the working models of
+            their calendars. Investigate how the ancient Maya synchronized architecture with equinox
+            shadows, calendar rounds, the Long Count, and the cycles of Venus.
           </p>
         </div>
       </section>
@@ -82,7 +82,7 @@ export const LandingPage: React.FC = () => {
               Expeditions
             </h3>
             <p className="text-[11px] text-maya-text mt-0.5 hidden sm:block">
-              Select an archaeological module to begin the interactive 3D investigation
+              Select a module to begin the interactive investigation
             </p>
           </div>
           <span className="text-[11px] font-mono text-maya-gold">{lessons.length} Modules</span>
@@ -147,7 +147,7 @@ export const LandingPage: React.FC = () => {
                   <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[10px] text-maya-textDim font-mono">
                     <span className="flex items-center gap-1.5">
                       <Layers className="w-3 h-3 text-maya-gold" />
-                      {lesson.content.topics.length} Alignments
+                      {lesson.content.topics.length} Topics
                     </span>
                     <span>{lesson.duration}</span>
                   </div>

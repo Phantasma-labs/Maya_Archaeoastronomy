@@ -3,6 +3,7 @@ import { LessonConfig } from '../../core/types/lesson.types';
 export const lesson01Config: LessonConfig = {
   id: '01',
   slug: '01',
+  kind: 'scene',
   title: 'The Temple of Kukulkán: Calendars, Shadows, and Solar Alignments',
   subtitle: 'El Castillo at Chichén Itzá, Yucatán',
   tagline:
@@ -176,6 +177,7 @@ export const lesson01Config: LessonConfig = {
   },
 
   content: {
+    defaultTopicId: 'serpent-descent',
     monumentName: 'Temple of Kukulkán (El Castillo)',
     timePeriod: 'Terminal Classic to Early Postclassic (~800–1200 CE)',
     culture: 'Maya-Toltec civilization',

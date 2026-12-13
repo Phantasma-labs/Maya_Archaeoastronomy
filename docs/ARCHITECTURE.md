@@ -7,8 +7,15 @@ index.html
 └── src/main.tsx                     React root, StrictMode
     └── App.tsx                      BrowserRouter
         ├── /          → pages/LandingPage.tsx     lesson catalog
-        └── /lesson/:id → pages/LessonPage.tsx     3D experience host
+        └── /lesson/:id → pages/LessonRoute.tsx    resolves the lesson, routes by `kind`
+            ├── kind 'scene'      → pages/LessonPage.tsx            3D experience host
+            └── kind 'instrument' → pages/InstrumentLessonPage.tsx  16:9 frame + ViewportScaler,
+                                                                    renders the lesson's InstrumentComponent
 ```
+
+Instrument lessons (02–05) share `core/components/instrument/` (`InstrumentShell`, `MayaNumeral`,
+`ClaimList`) and import pure maths from `core/calendar` and `core/astro`. They never import three.js, so
+their chunks stay small and the landing page stays three-free.
 
 `LessonPage` is the composition root for a lesson. It resolves the lesson through the
 registry, owns all runtime state, and stacks three layers:
@@ -28,19 +35,21 @@ LessonPage
 
 ## Modules and boundaries
 
-| Module                         | Responsibility                                                                                                                              | Depends on                     |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `core/types/lesson.types.ts`   | All domain types: `LessonConfig`, `SkyKeyframe`, `EnvironmentConfig`, `CameraConfig`, `LightingConfig`, `LearningTopic`, `AtmosphereSample` | react (types only)             |
-| `core/components/`             | Lesson-agnostic scene/UI infrastructure (canvas, camera, environment, lighting, model loading, loading/error screens, AtmosphereTimeline)   | R3F, drei, three               |
-| `core/utils/atmosphere.ts`     | `sampleAtmosphere()` — pure timeline sampler (keyframe lerp + mix)                                                                          | core types only                |
-| `core/utils/tour.ts`           | `sampleTour()` / `projectToScreen()` / `tourSettle()` — pure tour sampler, world→screen projection, "camera at rest" factor                 | core types only                |
-| `core/utils/stairs.ts`         | `stairStepSlots()` — pure horizontal placement of a stairway's step lines (blueprint view)                                                  | core types only                |
-| `core/utils/edges.ts`          | `isStrayEdge()` / `axisMisalignmentDeg()` — pure classification of mesh-noise edges vs real structure (blueprint view)                      | none                           |
-| `core/utils/ruler.ts`          | `rulerSegments()` — pure geometry of a schematic count ruler (baseline + evenly spaced ticks) drawn while a tour step is active             | core types only                |
-| `lessons/registry.ts`          | `LESSON_REGISTRY` id→{config, SceneComponent, OverlayComponent}; `getAllLessons`, `getLessonEntry`                                          | static imports of every lesson |
-| `lessons/<id>/config.ts`       | Static, typed lesson definition (assets, camera, lighting, pedagogical content)                                                             | core types only                |
-| `lessons/<id>/*Scene/*Overlay` | Lesson-specific scene assembly and learner UI                                                                                               | core components                |
-| `pages/`                       | Route-level composition; `LessonPage` owns the single runtime value (`sliderPosition`)                                                      | registry, core                 |
+| Module                         | Responsibility                                                                                                                                                    | Depends on                     |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `core/types/lesson.types.ts`   | All domain types: `LessonConfig`, `SkyKeyframe`, `EnvironmentConfig`, `CameraConfig`, `LightingConfig`, `LearningTopic`, `AtmosphereSample`                       | react (types only)             |
+| `core/components/`             | Lesson-agnostic scene/UI infrastructure (canvas, camera, environment, lighting, model loading, loading/error screens, AtmosphereTimeline)                         | R3F, drei, three               |
+| `core/utils/atmosphere.ts`     | `sampleAtmosphere()` — pure timeline sampler (keyframe lerp + mix)                                                                                                | core types only                |
+| `core/utils/tour.ts`           | `sampleTour()` / `projectToScreen()` / `tourSettle()` — pure tour sampler, world→screen projection, "camera at rest" factor                                       | core types only                |
+| `core/utils/stairs.ts`         | `stairStepSlots()` — pure horizontal placement of a stairway's step lines (blueprint view)                                                                        | core types only                |
+| `core/utils/edges.ts`          | `isStrayEdge()` / `axisMisalignmentDeg()` — pure classification of mesh-noise edges vs real structure (blueprint view)                                            | none                           |
+| `core/utils/ruler.ts`          | `rulerSegments()` — pure geometry of a schematic count ruler (baseline + evenly spaced ticks) drawn while a tour step is active                                   | core types only                |
+| `lessons/registry.ts`          | `LESSON_REGISTRY` id→ scene entry {config, SceneComponent, OverlayComponent} or instrument entry {config, InstrumentComponent}; `getAllLessons`, `getLessonEntry` | static imports of every lesson |
+| `core/calendar/maya.ts`        | Pure calendar engine: GMT correlation, Tzolk'in/Haab'/Long Count, Calendar Round, Gregorian/Julian conversion                                                     | none                           |
+| `core/astro/{venus,sun}.ts`    | Pure astronomy for the instruments: Earth–Venus synodic model; solar declination, sunrise azimuth, zenith days                                                    | none                           |
+| `lessons/<id>/config.ts`       | Static, typed lesson definition (assets, camera, lighting, pedagogical content)                                                                                   | core types only                |
+| `lessons/<id>/*Scene/*Overlay` | Lesson-specific scene assembly and learner UI                                                                                                                     | core components                |
+| `pages/`                       | Route-level composition; `LessonPage` owns the single runtime value (`sliderPosition`)                                                                            | registry, core                 |
 
 ## State and data flow
 

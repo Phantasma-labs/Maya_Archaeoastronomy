@@ -1,33 +1,34 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useParams, Link, useSearchParams } from 'react-router-dom';
-import { getLessonEntry } from '../lessons/registry';
+import { useSearchParams } from 'react-router-dom';
+import type { SceneLessonEntry } from '../lessons/registry';
 import { SceneCanvas } from '../core/components/SceneCanvas';
 import { ViewportScaler } from '../core/components/ViewportScaler';
 import { sampleAtmosphere } from '../core/utils/atmosphere';
 import { useLessonAssetCleanup } from '../core/utils/useLessonAssetCleanup';
-import { ArrowLeft, AlertCircle, Clock } from 'lucide-react';
 
 /** Eased sweep duration for step-marker clicks (ADR-001), in ms. */
 const SWEEP_MS = 600;
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-export const LessonPage: React.FC = () => {
-  const { lessonId = '01' } = useParams<{ lessonId: string }>();
-  const lessonEntry = useMemo(() => getLessonEntry(lessonId), [lessonId]);
+interface LessonPageProps {
+  /** The resolved 3D scene lesson (LessonRoute guarantees kind === 'scene'). */
+  entry: SceneLessonEntry;
+}
 
+/**
+ * Host for 3D scene lessons (ADR-001). Instrument lessons use
+ * InstrumentLessonPage instead — LessonRoute picks between them by `kind`.
+ */
+export const LessonPage: React.FC<LessonPageProps> = ({ entry: lessonEntry }) => {
   // Evict this lesson's GLBs + equirect skies from drei's caches on unmount
   // (TECH_DEBT L6). Without this, each visited lesson leaves ~8.4 MB of
   // decoded panorama + ~8 MB of PMREM result resident in GPU memory. The
   // hook's cleanup fires on unmount OR when the url set reference changes.
   // We collect EVERY sky url (lesson default + any topic-owned timeline) so
   // a topic switch can't strand a topic-only keyframe in cache.
-  const gltfUrls = useMemo(
-    () => lessonEntry?.config.assets.models.map((m) => m.url) ?? [],
-    [lessonEntry]
-  );
+  const gltfUrls = useMemo(() => lessonEntry.config.assets.models.map((m) => m.url), [lessonEntry]);
   const equirectUrls = useMemo(() => {
-    if (!lessonEntry) return [];
     const lessonUrls = lessonEntry.config.assets.environment.skyTimeline.map((k) => k.url);
     const topicUrls = lessonEntry.config.content.topics
       .flatMap((t) => t.skyTimeline ?? [])
@@ -44,28 +45,27 @@ export const LessonPage: React.FC = () => {
    *
    * URL state seed — ?topic=<id>&step=<n> drive the opening overlay state,
    * so lesson states are linkable/shareable. Unset params fall back to the
-   * focused serpent-descent opening (position 1).
+   * lesson's `defaultTopicId` (or its first topic) at the topic's default step.
    */
   const [searchParams] = useSearchParams();
   const urlTopicId = searchParams.get('topic');
   const initialTopic = useMemo(() => {
-    if (!lessonEntry) return undefined;
-    const byId = lessonEntry.config.content.topics.find((t) => t.id === urlTopicId);
-    if (byId) return byId;
+    const { topics, defaultTopicId } = lessonEntry.config.content;
     return (
-      lessonEntry.config.content.topics.find((t) => t.id === 'serpent-descent') ??
-      lessonEntry.config.content.topics[0]
+      topics.find((t) => t.id === urlTopicId) ??
+      topics.find((t) => t.id === defaultTopicId) ??
+      topics[0]
     );
   }, [lessonEntry, urlTopicId]);
 
   const [sliderPosition, setSliderPosition] = useState<number>(() => {
-    if (!lessonEntry || !initialTopic) return 1;
+    if (!initialTopic) return 1;
     const n =
       initialTopic.tour?.length ??
       (initialTopic.skyTimeline ?? lessonEntry.config.assets.environment.skyTimeline).length;
     const step = Number(searchParams.get('step'));
     if (Number.isFinite(step) && step >= 1) return Math.min(Math.round(step), n);
-    return initialTopic.skyTimeline || initialTopic.tour ? 1 : 3;
+    return Math.min(initialTopic.defaultStep ?? 1, n);
   });
 
   // Mirror of the latest position for the sweep driver — lets the rAF
@@ -77,27 +77,25 @@ export const LessonPage: React.FC = () => {
   /**
    * The selected topic id is lifted here so the page can swap the active
    * skyTimeline and reset the slider position when the user navigates
-   * between topics. Defaults to Serpent Descent (the focused opening view),
-   * or the URL ?topic= seed when one is provided.
+   * between topics. Defaults to the lesson's opening topic, or the URL
+   * ?topic= seed when one is provided.
    */
   const [selectedTopicId, setSelectedTopicId] = useState<string>(() => initialTopic?.id ?? '');
 
   // The active skyTimeline is the selected topic's own (if it owns one)
-  // or the lesson's default 3-step timeline. Serpent Descent owns a
-  // 2-step focused timeline; the Calendar & Architecture topic owns a tour
-  // (its sky is unused — sampleAtmosphere clamps out-of-range positions).
+  // or the lesson's default timeline. A topic that owns a tour keeps the
+  // default sky (unused — sampleAtmosphere clamps out-of-range positions).
   const activeSkyTimeline = useMemo(() => {
-    if (!lessonEntry) return [];
     const topic =
       lessonEntry.config.content.topics.find((t) => t.id === selectedTopicId) ??
       lessonEntry.config.content.topics[0];
     return topic?.skyTimeline ?? lessonEntry.config.assets.environment.skyTimeline;
   }, [lessonEntry, selectedTopicId]);
 
-  const atmosphere = useMemo(() => {
-    if (!lessonEntry || activeSkyTimeline.length === 0) return null;
-    return sampleAtmosphere(activeSkyTimeline, sliderPosition);
-  }, [activeSkyTimeline, sliderPosition, lessonEntry]);
+  const atmosphere = useMemo(
+    () => sampleAtmosphere(activeSkyTimeline, sliderPosition),
+    [activeSkyTimeline, sliderPosition]
+  );
 
   // Eased sweep tween toward a clicked step marker (~0.6 s). The sweep visibly
   // passes through the in-between states — that transition IS the feature.
@@ -150,16 +148,15 @@ export const LessonPage: React.FC = () => {
   // old topic's position and the sweep driver's `positionRef` cannot go
   // stale (a stale ref made a tour's Next button a no-op and let an
   // in-flight sweep write the old topic's position into the new one).
-  // Topics that own a skyTimeline or a tour start at step 1; topics using
-  // the lesson default start at step 3 (the zenith keyframe; the default
-  // timeline always has N=3). The initial mount does NOT reset — the ?step=
-  // URL seed (or the topic default) already set the opening position.
-  // Re-selecting the current topic (re-opening a collapsed panel) is a no-op.
+  // Each topic opens on its own `defaultStep` (1 when unset). The initial
+  // mount does NOT reset — the ?step= URL seed (or the topic default) already
+  // set the opening position. Re-selecting the current topic (re-opening a
+  // collapsed panel) is a no-op.
   const handleSelectTopic = useCallback(
     (id: string) => {
       if (id === selectedTopicId) return;
-      const topic = lessonEntry?.config.content.topics.find((t) => t.id === id);
-      const start = topic?.skyTimeline || topic?.tour ? 1 : 3;
+      const topic = lessonEntry.config.content.topics.find((t) => t.id === id);
+      const start = topic?.defaultStep ?? 1;
       cancelSweep();
       positionRef.current = start;
       setSliderPosition(start);
@@ -170,52 +167,6 @@ export const LessonPage: React.FC = () => {
 
   // Cancel an in-flight sweep on unmount.
   useEffect(() => () => cancelSweep(), [cancelSweep]);
-
-  if (!lessonEntry || !atmosphere) {
-    return (
-      <div className="min-h-screen bg-maya-bg text-maya-text flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-16 h-16 rounded-full bg-amber-950/40 border border-maya-gold/30 flex items-center justify-center mb-6 text-maya-gold">
-          <AlertCircle className="w-8 h-8" />
-        </div>
-        <h1 className="font-serif text-2xl font-bold text-maya-cream mb-2">Lesson Not Found</h1>
-        <p className="text-sm text-maya-textDim max-w-md mb-6">
-          Lesson "{lessonId}" is not registered in the lesson catalog.
-        </p>
-        <Link
-          to="/"
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-maya-gold text-black font-semibold text-xs tracking-wider uppercase hover:brightness-110 transition-all shadow-lg"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Return to Lesson Catalog
-        </Link>
-      </div>
-    );
-  }
-
-  // Coming-soon lessons never reach the placeholder scene — Lesson01Scene
-  // assumes its own model ids and would crash on an empty models array.
-  if (lessonEntry.config.status === 'coming-soon') {
-    return (
-      <div className="min-h-screen bg-maya-bg text-maya-text flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-16 h-16 rounded-full bg-amber-950/40 border border-maya-gold/30 flex items-center justify-center mb-6 text-maya-gold">
-          <Clock className="w-8 h-8" />
-        </div>
-        <h1 className="font-serif text-2xl font-bold text-maya-cream mb-2">
-          {lessonEntry.config.title}
-        </h1>
-        <p className="text-sm text-maya-textDim max-w-md mb-6">
-          This module is still in production — assets and curriculum are being authored.
-        </p>
-        <Link
-          to="/"
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-maya-gold text-black font-semibold text-xs tracking-wider uppercase hover:brightness-110 transition-all shadow-lg"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Return to Lesson Catalog
-        </Link>
-      </div>
-    );
-  }
 
   const { config, SceneComponent, OverlayComponent } = lessonEntry;
 

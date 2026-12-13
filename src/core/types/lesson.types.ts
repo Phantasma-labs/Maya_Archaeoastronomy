@@ -58,6 +58,12 @@ export interface TourCameraPose {
  */
 export type TourEvidence = 'documented' | 'interpretation' | 'mixed';
 
+/** One evidence-tagged statement of lesson copy (instrument lessons). */
+export interface Claim {
+  text: string;
+  status: TourEvidence;
+}
+
 /** On-screen content for a tour stop. */
 export interface TourStopInfo {
   headline: string;
@@ -249,6 +255,16 @@ export interface LearningTopic {
    * each stop's `info`. Used by Calendar & Architecture.
    */
   tour?: TourStop[];
+  /**
+   * Optional slider/tour step the topic opens on (1-based). Defaults to 1.
+   */
+  defaultStep?: number;
+  /**
+   * Evidence-tagged statements shown beside an instrument. Every claim says
+   * whether it is documented, an interpretation, or a documented fact with an
+   * interpreted link (the project's scholarly-caution rule).
+   */
+  claims?: Claim[];
 }
 
 export interface LessonContent {
@@ -258,6 +274,8 @@ export interface LessonContent {
   overview: string;
   topics: LearningTopic[];
   archaeologicalNotes: string;
+  /** Topic the lesson opens on. Defaults to the first topic. */
+  defaultTopicId?: string;
 }
 
 /**
@@ -296,9 +314,10 @@ export interface BlueprintConfig {
 }
 
 /**
- * Complete Lesson Specification
+ * Fields every lesson carries, whatever it is rendered with. The landing page
+ * catalog only ever needs this much (ADR-002).
  */
-export interface LessonConfig {
+export interface LessonMeta {
   id: string;
   slug: string;
   title: string;
@@ -308,7 +327,15 @@ export interface LessonConfig {
   status: 'available' | 'coming-soon';
   difficulty: 'Introductory' | 'Intermediate' | 'Advanced';
   duration: string;
+  content: LessonContent;
+}
 
+/**
+ * A 3D scene lesson: fixed cinematic camera over GLB models and a sky
+ * timeline (Lesson 01). Complete Lesson Specification.
+ */
+export interface LessonConfig extends LessonMeta {
+  kind: 'scene';
   assets: {
     models: ModelAsset[];
     environment: EnvironmentConfig;
@@ -316,10 +343,19 @@ export interface LessonConfig {
 
   camera: CameraConfig;
   lighting: LightingConfig;
-  content: LessonContent;
   /** Optional data for the blueprint view of topics that own a `tour`. */
   blueprint?: BlueprintConfig;
 }
+
+/**
+ * A 2D interactive-instrument lesson: pure DOM/SVG, no WebGL, no GLBs. The
+ * lesson's component owns all of its state; the config is catalog + copy only.
+ */
+export interface InstrumentLessonConfig extends LessonMeta {
+  kind: 'instrument';
+}
+
+export type AnyLessonConfig = LessonConfig | InstrumentLessonConfig;
 
 /**
  * Sampled atmosphere state for a continuous Atmosphere Timeline position

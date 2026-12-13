@@ -1,13 +1,23 @@
 import React, { lazy } from 'react';
-import { AtmosphereSample, LessonConfig, SkyKeyframe } from '../core/types/lesson.types';
+import {
+  AtmosphereSample,
+  InstrumentLessonConfig,
+  LessonConfig,
+  LessonMeta,
+  SkyKeyframe
+} from '../core/types/lesson.types';
 import { lesson01Config } from './lesson01/config';
 import { lesson02Config } from './lesson02/config';
+import { lesson03Config } from './lesson03/config';
+import { lesson04Config } from './lesson04/config';
+import { lesson05Config } from './lesson05/config';
 
 // Route-level code splitting (TECH_DEBT H3): the scene/overlay modules pull in
 // the whole three/drei/R3F stack and preload the lesson GLBs at module scope.
 // Lazy-loading them keeps the landing page free of the 3D stack — importing
 // this registry (as LandingPage does) only loads the small config modules.
-// The scene/overlay chunks load on first visit to a lesson route.
+// The scene/overlay chunks load on first visit to a lesson route. Instrument
+// lessons (ADR-002) are DOM/SVG only and must never import three.
 const Lesson01Scene = lazy(() =>
   import('./lesson01/Lesson01Scene').then((m) => ({ default: m.Lesson01Scene }))
 );
@@ -15,7 +25,25 @@ const Lesson01Overlay = lazy(() =>
   import('./lesson01/Lesson01Overlay').then((m) => ({ default: m.Lesson01Overlay }))
 );
 
-export interface LessonEntry {
+const Lesson02Instrument = lazy(() =>
+  import('./lesson02/Lesson02Instrument').then((m) => ({ default: m.Lesson02Instrument }))
+);
+
+const Lesson03Instrument = lazy(() =>
+  import('./lesson03/Lesson03Instrument').then((m) => ({ default: m.Lesson03Instrument }))
+);
+
+const Lesson04Instrument = lazy(() =>
+  import('./lesson04/Lesson04Instrument').then((m) => ({ default: m.Lesson04Instrument }))
+);
+
+const Lesson05Instrument = lazy(() =>
+  import('./lesson05/Lesson05Instrument').then((m) => ({ default: m.Lesson05Instrument }))
+);
+
+/** A 3D scene lesson (R3F canvas + overlay). */
+export interface SceneLessonEntry {
+  kind: 'scene';
   config: LessonConfig;
   SceneComponent: React.ComponentType<{
     config: LessonConfig;
@@ -43,26 +71,52 @@ export interface LessonEntry {
   }>;
 }
 
+/** A 2D instrument lesson (DOM/SVG only — never imports three). */
+export interface InstrumentLessonEntry {
+  kind: 'instrument';
+  config: InstrumentLessonConfig;
+  InstrumentComponent: React.ComponentType<{ config: InstrumentLessonConfig }>;
+}
+
+export type LessonEntry = SceneLessonEntry | InstrumentLessonEntry;
+
 /**
  * Global Lesson Registry
- * Adding a new lesson (e.g. Lesson 02) requires only registering its entry here.
+ * Adding a new lesson requires only registering its entry here.
  */
 export const LESSON_REGISTRY: Record<string, LessonEntry> = {
   '01': {
+    kind: 'scene',
     config: lesson01Config,
     SceneComponent: Lesson01Scene,
     OverlayComponent: Lesson01Overlay
   },
   '02': {
+    kind: 'instrument',
     config: lesson02Config,
-    SceneComponent: Lesson01Scene // Placeholder scene component until custom assets are added
+    InstrumentComponent: Lesson02Instrument
+  },
+  '03': {
+    kind: 'instrument',
+    config: lesson03Config,
+    InstrumentComponent: Lesson03Instrument
+  },
+  '04': {
+    kind: 'instrument',
+    config: lesson04Config,
+    InstrumentComponent: Lesson04Instrument
+  },
+  '05': {
+    kind: 'instrument',
+    config: lesson05Config,
+    InstrumentComponent: Lesson05Instrument
   }
 };
 
 /**
  * Fetch all registered lessons for the catalog/landing page
  */
-export function getAllLessons(): LessonConfig[] {
+export function getAllLessons(): LessonMeta[] {
   return Object.values(LESSON_REGISTRY).map((entry) => entry.config);
 }
 

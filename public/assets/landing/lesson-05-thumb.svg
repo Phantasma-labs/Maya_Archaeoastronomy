@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1428"/><stop offset="0.65" stop-color="#3b2f4f"/><stop offset="1" stop-color="#d98f4a"/></linearGradient></defs>
+  <rect width="480" height="250" fill="url(#sky)"/>
+  <rect y="249" width="480" height="111" fill="#0a0d14"/>
+  <path d="M60 230 Q240 75 420 230" fill="none" stroke="#f3e5ab" stroke-opacity="0.35" stroke-dasharray="4 6" stroke-width="1.5"/>
+  <circle cx="120" cy="222" r="16" fill="#ffd27a" opacity="0.9"/><circle cx="240" cy="222" r="16" fill="#ffd27a" opacity="0.55"/><circle cx="360" cy="222" r="16" fill="#ffd27a" opacity="0.9"/>
+  <path d="M0 250 L0 242 L0 238 L5 242 L10 236 L15 240 L20 234 L25 238 L30 232 L35 236 L40 237 L45 241 L50 235 L55 239 L60 233 L65 237 L70 238 L75 242 L80 236 L85 240 L90 234 L95 238 L100 232 L105 236 L110 237 L115 241 L120 235 L125 239 L130 233 L135 237 L140 238 L145 242 L150 236 L155 240 L160 234 L165 238 L170 232 L175 236 L180 237 L185 241 L190 235 L195 239 L200 233 L205 237 L210 238 L215 242 L220 236 L225 240 L230 234 L235 238 L240 232 L245 236 L250 237 L255 241 L260 235 L265 239 L270 233 L275 237 L280 238 L285 242 L290 236 L295 240 L300 234 L305 238 L310 232 L315 236 L320 237 L325 241 L330 235 L335 239 L340 233 L345 237 L350 238 L355 242 L360 236 L365 240 L370 234 L375 238 L380 232 L385 236 L390 237 L395 241 L400 235 L405 239 L410 233 L415 237 L420 238 L425 242 L430 236 L435 240 L440 234 L445 238 L450 232 L455 236 L460 237 L465 241 L470 235 L475 239 L480 233 L485 237 L480 242 L480 250 Z" fill="#0a0d14"/>
+  <rect x="80" y="250" width="320" height="8" fill="#171c29" stroke="#d4af37" stroke-opacity="0.45"/>
+  <path d="M98 250 L102 216 L112 216 L115 202 L125 202 L128 216 L138 216 L142 250 Z" fill="#171c29" stroke="#d4af37" stroke-opacity="0.7" stroke-width="1.5"/><path d="M218 250 L222 216 L232 216 L235 202 L245 202 L248 216 L258 216 L262 250 Z" fill="#171c29" stroke="#d4af37" stroke-opacity="0.7" stroke-width="1.5"/><path d="M338 250 L342 216 L352 216 L355 202 L365 202 L368 216 L378 216 L382 250 Z" fill="#171c29" stroke="#d4af37" stroke-opacity="0.7" stroke-width="1.5"/>
+  <rect x="392" y="270" width="0" height="0"/>
+</svg>

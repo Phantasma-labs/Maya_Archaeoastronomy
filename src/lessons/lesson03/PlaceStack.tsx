@@ -1,6 +1,7 @@
 import React from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { MayaNumeral } from '../../core/components/instrument/MayaNumeral';
+import { StartHere } from '../../core/components/instrument/ControlDeck';
 
 export interface PlaceRowSpec {
   key: string;
@@ -21,13 +22,16 @@ export interface PlaceRowSpec {
 }
 
 const stepBtn =
-  'w-7 h-7 flex items-center justify-center rounded-md border border-maya-gold/25 bg-maya-surfaceHover/70 text-maya-text hover:border-maya-gold/60 hover:text-maya-cream disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer';
+  'w-8 h-8 flex items-center justify-center rounded-md border border-maya-gold/55 bg-maya-gold/10 text-maya-cream shadow-[0_2px_0_rgba(212,175,55,0.25)] hover:bg-maya-gold/25 hover:border-maya-gold hover:-translate-y-px active:translate-y-px active:shadow-none disabled:opacity-30 disabled:cursor-not-allowed disabled:shadow-none transition-all cursor-pointer';
 
 /**
  * A vertical stack of numeral cells, highest place at the top — the way Long
  * Count numbers are written. Pure view: callers own the digits.
  */
-export const PlaceStack: React.FC<{ rows: PlaceRowSpec[] }> = ({ rows }) => (
+export const PlaceStack: React.FC<{ rows: PlaceRowSpec[]; startHereKey?: string }> = ({
+  rows,
+  startHereKey
+}) => (
   <ol className="space-y-2" aria-label="Place values, highest place first">
     {rows.map((row) => (
       <li
@@ -69,14 +73,16 @@ export const PlaceStack: React.FC<{ rows: PlaceRowSpec[] }> = ({ rows }) => (
 
         {(row.onUp || row.onDown) && (
           <div className="ml-auto flex flex-col gap-1">
-            <button
-              className={stepBtn}
-              onClick={row.onUp}
-              disabled={row.upDisabled}
-              aria-label={`Add one ${row.label}`}
-            >
-              <Plus className="w-3.5 h-3.5" />
-            </button>
+            <StartHere active={row.key === startHereKey} label="Press +">
+              <button
+                className={stepBtn}
+                onClick={row.onUp}
+                disabled={row.upDisabled}
+                aria-label={`Add one ${row.label}`}
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            </StartHere>
             <button
               className={stepBtn}
               onClick={row.onDown}

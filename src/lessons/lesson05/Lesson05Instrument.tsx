@@ -2,6 +2,10 @@ import React, { useMemo, useState } from 'react';
 import type { InstrumentLessonConfig } from '../../core/types/lesson.types';
 import { InstrumentShell } from '../../core/components/instrument/InstrumentShell';
 import { ClaimList } from '../../core/components/instrument/ClaimList';
+import { ControlDeck, StartHere } from '../../core/components/instrument/ControlDeck';
+import { MissionPanel } from '../../core/components/instrument/Missions';
+import { useMissions, type Mission } from '../../core/components/instrument/useMissions';
+import { BTN, BTN_ON } from '../../core/components/instrument/controlStyles';
 import {
   KEY_DAYS,
   declination,
@@ -31,16 +35,98 @@ const SITES: Site[] = [
 
 const SUN_WIDTH_HALF = 0.27; // degrees: half the Sun's apparent diameter
 
-const btn =
-  'px-2.5 py-1.5 rounded-md border border-maya-gold/25 bg-maya-surfaceHover/70 text-xs font-mono text-maya-text hover:border-maya-gold/60 hover:text-maya-cream transition-colors cursor-pointer';
-const btnOn = 'border-maya-gold/80 text-maya-cream bg-maya-gold/15';
-
 const KEY_BUTTONS: { label: string; day: number }[] = [
   { label: 'March equinox', day: KEY_DAYS.marchEquinox },
   { label: 'June solstice', day: KEY_DAYS.juneSolstice },
   { label: 'Sept equinox', day: KEY_DAYS.septemberEquinox },
   { label: 'Dec solstice', day: KEY_DAYS.decemberSolstice }
 ];
+
+interface MissionCtx {
+  day: number;
+  latitude: number;
+  horizon: number;
+  nearest: { label: string; offset: number } | null;
+  zen: number[];
+}
+
+type MissionDef = Omit<Mission, 'test'> & { test: (c: MissionCtx) => boolean };
+
+const MISSIONS: Record<string, MissionDef[]> = {
+  sunrise: [
+    {
+      id: 'sun-solstice',
+      title: 'Catch the June solstice sunrise',
+      hint: 'Press June solstice and watch the Sun slide to its northern-most rising point.',
+      reward:
+        'At the solstice the Sun rises as far north of east as it ever does, then turns back.',
+      test: (c) => c.day === KEY_DAYS.juneSolstice
+    },
+    {
+      id: 'sun-chichen',
+      title: 'Travel to Chichén Itzá',
+      hint: 'Press Chichén Itzá and compare the sunrise point with Uaxactún’s.',
+      reward: 'Change latitude and every sunrise point on the horizon shifts with it.',
+      test: (c) => Math.abs(c.latitude - 20.68) < 0.05
+    },
+    {
+      id: 'sun-hill',
+      title: 'Raise the horizon',
+      hint: 'Drag Horizon height up to 2° or more, as if a hill or trees stood there.',
+      reward:
+        'A raised horizon means the Sun clears it later, so the rising point changes a little.',
+      test: (c) => c.horizon >= 2
+    }
+  ],
+  egroup: [
+    {
+      id: 'eg-equinox',
+      title: 'Put the Sun on the middle marker',
+      hint: 'Press March equinox: the Sun rises at the centre marker.',
+      reward: 'The equinox sunrise falls close to due east, the line to the middle marker.',
+      test: (c) => c.nearest?.label === 'Equinox' && Math.abs(c.nearest.offset) < 0.3
+    },
+    {
+      id: 'eg-dec',
+      title: 'Swing to the southern marker',
+      hint: 'Press Dec solstice and watch the Sun reach the other end.',
+      reward: 'Six months from the June marker, the Sun reaches the opposite end of the horizon.',
+      test: (c) => c.nearest?.label === 'Dec solstice' && Math.abs(c.nearest.offset) < 0.3
+    },
+    {
+      id: 'eg-between',
+      title: 'Find a day on no marker',
+      hint: 'Drag the Date slider to a day between the markers.',
+      reward: 'Most days the Sun rises between the markers. Only a few dates line up with one.',
+      test: (c) => c.nearest !== null && Math.abs(c.nearest.offset) > 1
+    }
+  ],
+  zenith: [
+    {
+      id: 'zen-second',
+      title: 'Find the second zenith day',
+      hint: 'Press Zenith day 2: the Sun is overhead again on the way back south.',
+      reward:
+        'Between the tropics the Sun passes overhead twice a year, on the way north and the way back.',
+      test: (c) => c.zen.length === 2 && Math.abs(c.day - Math.round(c.zen[1])) <= 1
+    },
+    {
+      id: 'zen-tropic',
+      title: 'Leave the tropics',
+      hint: 'Slide Latitude above 23.5°N.',
+      reward: 'North of the Tropic of Cancer the Sun is never directly overhead.',
+      test: (c) => c.zen.length === 0
+    },
+    {
+      id: 'zen-260',
+      title: 'Find the 260-day gap',
+      hint: 'Press Copán (about 14.8°N) and read the days “back round”.',
+      reward:
+        'There the Sun is overhead twice a year, about 260 days apart the long way round. Some researchers propose a link to the 260-day count; that is debated.',
+      test: (c) => c.zen.length === 2 && Math.abs(365 - Math.round(c.zen[1] - c.zen[0]) - 260) <= 2
+    }
+  ]
+};
 
 const Slider: React.FC<{
   label: string;
@@ -63,7 +149,7 @@ const Slider: React.FC<{
       step={step}
       value={value}
       onChange={(e) => onChange(Number(e.target.value))}
-      className="w-full accent-[#d4af37]"
+      className="w-full accent-[#d4af37] cursor-pointer"
       aria-valuetext={text}
     />
   </label>
@@ -79,6 +165,19 @@ export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }
   const [day, setDay] = useState<number>(KEY_DAYS.marchEquinox + 30);
   const [latitude, setLatitude] = useState<number>(17.4);
   const [horizon, setHorizon] = useState<number>(0);
+  const [touched, setTouched] = useState(false);
+  const chooseDay = (d: number) => {
+    setTouched(true);
+    setDay(d);
+  };
+  const chooseLatitude = (l: number) => {
+    setTouched(true);
+    setLatitude(l);
+  };
+  const chooseHorizon = (h: number) => {
+    setTouched(true);
+    setHorizon(h);
+  };
 
   const isZenith = topic.id === 'zenith';
   const isEGroup = topic.id === 'egroup';
@@ -125,6 +224,7 @@ export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }
 
   const selectTopic = (id: string) => {
     setTopicId(id);
+    setTouched(false);
     if (id === 'egroup') {
       setLatitude(17.4);
       setHorizon(0);
@@ -135,6 +235,22 @@ export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }
     }
   };
 
+  const missions: Mission[] = (MISSIONS[topic.id] ?? []).map(
+    (m): Mission => ({
+      ...m,
+      test: () =>
+        m.test({
+          day,
+          latitude,
+          horizon,
+          nearest: nearest ? { label: nearest.marker.label, offset: nearest.offset } : null,
+          zen
+        })
+    })
+  );
+  const { done } = useMissions(missions, touched);
+
+  const startKey = topic.id === 'egroup' ? 'March equinox' : 'June solstice';
   const northOfEast = az === null ? 0 : 90 - az;
   const dateLabel = formatDayOfYear(day);
 
@@ -214,31 +330,34 @@ export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }
           </div>
 
           {/* Controls */}
-          <div className="space-y-2 border-t border-white/5 pt-2">
+          <ControlDeck title="Try it">
             <Slider
               label="Date"
               value={day}
               min={1}
               max={365}
               step={1}
-              onChange={setDay}
+              onChange={chooseDay}
               text={`${dateLabel} · day ${day}`}
             />
             <div className="flex flex-wrap gap-1.5">
               {KEY_BUTTONS.map((k) => (
-                <button
-                  key={k.label}
-                  className={`${btn} ${day === k.day ? btnOn : ''}`}
-                  onClick={() => setDay(k.day)}
-                >
-                  {k.label}
-                </button>
+                <StartHere key={k.label} label="" active={!touched && k.label === startKey}>
+                  <button
+                    className={`${BTN} ${day === k.day ? BTN_ON : ''}`}
+                    onClick={() => chooseDay(k.day)}
+                  >
+                    {k.label}
+                  </button>
+                </StartHere>
               ))}
               {isZenith &&
                 zen.map((z, i) => (
-                  <button key={z} className={btn} onClick={() => setDay(Math.round(z))}>
-                    Zenith day {i + 1}
-                  </button>
+                  <StartHere key={z} label="" active={!touched && i === 1}>
+                    <button className={BTN} onClick={() => chooseDay(Math.round(z))}>
+                      Zenith day {i + 1}
+                    </button>
+                  </StartHere>
                 ))}
             </div>
             <Slider
@@ -247,15 +366,15 @@ export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }
               min={0}
               max={30}
               step={0.1}
-              onChange={setLatitude}
+              onChange={chooseLatitude}
               text={`${latitude.toFixed(1)}°N`}
             />
             <div className="flex flex-wrap gap-1.5">
               {SITES.map((s) => (
                 <button
                   key={s.name}
-                  className={`${btn} ${Math.abs(latitude - s.lat) < 0.05 ? btnOn : ''}`}
-                  onClick={() => setLatitude(s.lat)}
+                  className={`${BTN} ${Math.abs(latitude - s.lat) < 0.05 ? BTN_ON : ''}`}
+                  onClick={() => chooseLatitude(s.lat)}
                 >
                   {s.name} ≈ {s.lat.toFixed(1)}°
                 </button>
@@ -268,14 +387,15 @@ export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }
                 min={0}
                 max={5}
                 step={0.1}
-                onChange={setHorizon}
+                onChange={chooseHorizon}
                 text={`${horizon.toFixed(1)}°`}
               />
             )}
-          </div>
+          </ControlDeck>
         </div>
 
         <aside className="flex-1 min-w-0 border-l border-maya-gold/15 bg-maya-surface/60 overflow-y-auto custom-scrollbar p-4 space-y-3">
+          {missions.length > 0 && <MissionPanel missions={missions} done={done} />}
           <h2 className="font-serif text-base font-bold text-maya-cream">{topic.title}</h2>
           <p className="text-[13px] text-maya-text leading-relaxed">{topic.summary}</p>
           {topic.claims && <ClaimList claims={topic.claims} />}

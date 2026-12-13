@@ -2,7 +2,7 @@ import { InstrumentLessonConfig } from '../../core/types/lesson.types';
 
 /**
  * Lesson 02 — the Calendar Machine. Source text: LearningMaterial/lesson_02.md.
- * Every claim is tagged Documented / Interpretation (see lesson_01 tone rule).
+ * Every claim carries an evidence status (see lesson_01 tone rule); documented claims show no chip, interpretations do.
  */
 export const lesson02Config: InstrumentLessonConfig = {
   id: '02',

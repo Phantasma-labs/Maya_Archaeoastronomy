@@ -3,6 +3,10 @@ import { Pause, Play } from 'lucide-react';
 import type { InstrumentLessonConfig } from '../../core/types/lesson.types';
 import { InstrumentShell } from '../../core/components/instrument/InstrumentShell';
 import { ClaimList } from '../../core/components/instrument/ClaimList';
+import { ControlDeck, StartHere } from '../../core/components/instrument/ControlDeck';
+import { MissionPanel } from '../../core/components/instrument/Missions';
+import { useMissions, type Mission } from '../../core/components/instrument/useMissions';
+import { BTN, BTN_ON, SELECT } from '../../core/components/instrument/controlStyles';
 import {
   GLARE_DEGREES,
   MAYA_VENUS_CYCLE,
@@ -39,8 +43,86 @@ const MAX_CONJ = 10;
 const prefersReducedMotion = (): boolean =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const btn =
-  'px-2.5 py-1.5 rounded-md border border-maya-gold/25 bg-maya-surfaceHover/70 text-xs font-mono text-maya-text hover:border-maya-gold/60 hover:text-maya-cream transition-colors cursor-pointer';
+interface MissionCtx {
+  phase: VenusPhase;
+  played: number;
+  conjunctions: number;
+  cycles: number;
+}
+
+type MissionDef = Omit<Mission, 'test'> & { test: (c: MissionCtx) => boolean };
+
+const MISSIONS: Record<string, MissionDef[]> = {
+  orbits: [
+    {
+      id: 'evening',
+      title: 'Find the evening star',
+      hint: 'Press Max east: Venus stands east of the Sun and shines after sunset.',
+      reward: 'Venus sets after the Sun and is bright in the west at dusk.',
+      test: (c) => c.phase === 'evening-star'
+    },
+    {
+      id: 'vanish',
+      title: 'Make Venus vanish',
+      hint: 'Press Inferior: Venus sits between Earth and the Sun.',
+      reward: 'Too close to the Sun to see. Venus disappears twice in every cycle.',
+      test: (c) => c.phase === 'inferior-conjunction' || c.phase === 'superior-conjunction'
+    },
+    {
+      id: 'cycle',
+      title: 'Watch a whole cycle',
+      hint: 'Press Play at 120 days/s and wait for one full lap.',
+      reward: 'About 584 days from one inferior conjunction to the next: the synodic period.',
+      test: (c) => c.played >= SYNODIC_PERIOD
+    }
+  ],
+  pentagram: [
+    {
+      id: 'pent-three',
+      title: 'Mark three conjunctions',
+      hint: 'Drag the slider to 3 and see where Earth is each time.',
+      reward: 'Each conjunction steps about 144.5° round Earth’s orbit, far from where it began.',
+      test: (c) => c.conjunctions === 3
+    },
+    {
+      id: 'pent-five',
+      title: 'Close the star at five',
+      hint: 'Press “5 = 8 years”.',
+      reward: 'Five points, eight Haab’ years. The fifth lands almost on the first.',
+      test: (c) => c.conjunctions === 5
+    },
+    {
+      id: 'pent-ten',
+      title: 'Draw it all the way',
+      hint: 'Press Draw the star and let it run to ten.',
+      reward: 'Past five, the pattern retraces the same star.',
+      test: (c) => c.conjunctions === MAX_CONJ
+    }
+  ],
+  dresden: [
+    {
+      id: 'dres-five',
+      title: 'Chain five cycles',
+      hint: 'Press 5 and compare the total with eight Haab’ years.',
+      reward: '5 × 584 = 2,920 days, the same as 8 × 365.',
+      test: (c) => c.cycles === 5
+    },
+    {
+      id: 'dres-thirteen',
+      title: 'Count thirteen cycles',
+      hint: 'Press 13 and read the day total.',
+      reward: '13 × 584 = 7,592 days.',
+      test: (c) => c.cycles === 13
+    },
+    {
+      id: 'dres-sixtyfive',
+      title: 'Go to sixty-five',
+      hint: 'Press 65 and watch the bar run to the end of two Calendar Rounds.',
+      reward: '65 × 584 = 37,960 days: exactly two Calendar Rounds of 18,980 days.',
+      test: (c) => c.cycles === 65
+    }
+  ]
+};
 
 /** Elongation gauge: where Venus stands relative to the Sun in the sky. */
 const ElongationGauge: React.FC<{ elongation: number }> = ({ elongation }) => {
@@ -113,6 +195,9 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
   const [conjunctions, setConjunctions] = useState(2);
   // Dresden topic: how many cycles are chained.
   const [cycles, setCycles] = useState(13);
+  // Playful layer.
+  const [touched, setTouched] = useState(false);
+  const [played, setPlayed] = useState(0);
 
   const moments = useMemo(keyMoments, []);
 
@@ -129,6 +214,7 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
       lastFrame.current = now;
       const dt = (now - prev) / 1000;
       setT((cur) => (cur + dt * speed) % SYNODIC_PERIOD);
+      setPlayed((p) => p + dt * speed);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -153,9 +239,18 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
   const sky = venusSky(orbitT);
 
   const jump = (day: number) => {
+    setTouched(true);
     setPlaying(false);
     setT(day);
   };
+
+  const missions: Mission[] = (MISSIONS[topic.id] ?? []).map(
+    (m): Mission => ({
+      ...m,
+      test: () => m.test({ phase: sky.phase, played, conjunctions, cycles })
+    })
+  );
+  const { done } = useMissions(missions, touched);
 
   const conjLon = (conjunctionLongitude(conjunctions) * 180) / Math.PI;
   const days = conjunctions * SYNODIC_PERIOD;
@@ -166,6 +261,7 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
       selectedTopicId={topicId}
       onSelectTopic={(id) => {
         setTopicId(id);
+        setTouched(false);
         setPlaying(false);
       }}
     >
@@ -199,58 +295,65 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
                       {Math.abs(sky.elongation).toFixed(0)}° {sky.elongation < 0 ? 'west' : 'east'}{' '}
                       of the Sun · day {Math.round(t)} of {SYNODIC_PERIOD.toFixed(1)}
                     </p>
-                    <label className="block text-[10px] font-mono text-maya-textDim">
-                      Day in the cycle
-                      <input
-                        type="range"
-                        min={0}
-                        max={Math.round(SYNODIC_PERIOD)}
-                        value={Math.round(t)}
-                        onChange={(e) => jump(Number(e.target.value))}
-                        className="w-full accent-[#d4af37]"
-                        aria-valuetext={`day ${Math.round(t)}, ${PHASE_LABEL[sky.phase]}`}
-                      />
-                    </label>
-                    <div className="flex flex-wrap gap-1.5">
-                      <button className={btn} onClick={() => jump(moments.inferiorConjunction)}>
-                        Inferior
-                      </button>
-                      <button className={btn} onClick={() => jump(moments.greatestWestern)}>
-                        Max west
-                      </button>
-                      <button className={btn} onClick={() => jump(moments.superiorConjunction)}>
-                        Superior
-                      </button>
-                      <button className={btn} onClick={() => jump(moments.greatestEastern)}>
-                        Max east
-                      </button>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        className={`${btn} flex items-center gap-1 ${playing ? 'border-maya-gold/70 text-maya-cream' : ''}`}
-                        onClick={() => setPlaying((p) => !p)}
-                        aria-pressed={playing}
-                      >
-                        {playing ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-                        {playing ? 'Pause' : 'Play'}
-                      </button>
-                      <label className="text-[10px] font-mono text-maya-textDim">
-                        <span className="sr-only">Speed in days per second</span>
-                        <select
-                          value={speed}
-                          onChange={(e) =>
-                            setSpeed(Number(e.target.value) as (typeof SPEEDS)[number])
-                          }
-                          className="bg-maya-bg/70 border border-white/15 rounded-md px-1 py-1 text-xs text-maya-text"
-                        >
-                          {SPEEDS.map((s) => (
-                            <option key={s} value={s}>
-                              {s} days/s
-                            </option>
-                          ))}
-                        </select>
+                    <ControlDeck title="Try it">
+                      <label className="block text-[10px] font-mono text-maya-textDim">
+                        Day in the cycle
+                        <input
+                          type="range"
+                          min={0}
+                          max={Math.round(SYNODIC_PERIOD)}
+                          value={Math.round(t)}
+                          onChange={(e) => jump(Number(e.target.value))}
+                          className="w-full accent-[#d4af37] cursor-pointer"
+                          aria-valuetext={`day ${Math.round(t)}, ${PHASE_LABEL[sky.phase]}`}
+                        />
                       </label>
-                    </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        <button className={BTN} onClick={() => jump(moments.inferiorConjunction)}>
+                          Inferior
+                        </button>
+                        <button className={BTN} onClick={() => jump(moments.greatestWestern)}>
+                          Max west
+                        </button>
+                        <button className={BTN} onClick={() => jump(moments.superiorConjunction)}>
+                          Superior
+                        </button>
+                        <button className={BTN} onClick={() => jump(moments.greatestEastern)}>
+                          Max east
+                        </button>
+                      </div>
+                      <div className="flex items-center gap-1.5 mt-6">
+                        <StartHere active={!touched} label="Press Play">
+                          <button
+                            className={`${BTN} flex items-center gap-1 ${playing ? BTN_ON : ''}`}
+                            onClick={() => {
+                              setTouched(true);
+                              setPlaying((p) => !p);
+                            }}
+                            aria-pressed={playing}
+                          >
+                            {playing ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                            {playing ? 'Pause' : 'Play'}
+                          </button>
+                        </StartHere>
+                        <label className="text-[10px] font-mono text-maya-textDim">
+                          <span className="sr-only">Speed in days per second</span>
+                          <select
+                            value={speed}
+                            onChange={(e) =>
+                              setSpeed(Number(e.target.value) as (typeof SPEEDS)[number])
+                            }
+                            className={SELECT}
+                          >
+                            {SPEEDS.map((s) => (
+                              <option key={s} value={s}>
+                                {s} days/s
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      </div>
+                    </ControlDeck>
                     {reduced && (
                       <p className="text-[10px] font-mono text-maya-textDim">
                         Reduced motion is on: playback still advances, but you can also scrub.
@@ -273,37 +376,49 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
                         on its orbit
                       </p>
                     </div>
-                    <label className="block text-[10px] font-mono text-maya-textDim">
-                      Conjunctions marked
-                      <input
-                        type="range"
-                        min={0}
-                        max={MAX_CONJ}
-                        value={conjunctions}
-                        onChange={(e) => {
-                          setPlaying(false);
-                          setConjunctions(Number(e.target.value));
-                        }}
-                        className="w-full accent-[#d4af37]"
-                        aria-valuetext={`${conjunctions} conjunctions`}
-                      />
-                    </label>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        className={`${btn} flex items-center gap-1`}
-                        onClick={() => {
-                          if (conjunctions >= MAX_CONJ) setConjunctions(0);
-                          setPlaying((p) => !p);
-                        }}
-                        aria-pressed={playing}
-                      >
-                        {playing ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-                        {playing ? 'Pause' : 'Draw the star'}
-                      </button>
-                      <button className={btn} onClick={() => setConjunctions(5)}>
-                        5 = 8 years
-                      </button>
-                    </div>
+                    <ControlDeck title="Try it">
+                      <label className="block text-[10px] font-mono text-maya-textDim">
+                        Conjunctions marked
+                        <input
+                          type="range"
+                          min={0}
+                          max={MAX_CONJ}
+                          value={conjunctions}
+                          onChange={(e) => {
+                            setTouched(true);
+                            setPlaying(false);
+                            setConjunctions(Number(e.target.value));
+                          }}
+                          className="w-full accent-[#d4af37] cursor-pointer"
+                          aria-valuetext={`${conjunctions} conjunctions`}
+                        />
+                      </label>
+                      <div className="flex items-center gap-1.5 mt-6">
+                        <StartHere active={!touched} label="Start here">
+                          <button
+                            className={`${BTN} flex items-center gap-1`}
+                            onClick={() => {
+                              setTouched(true);
+                              if (conjunctions >= MAX_CONJ) setConjunctions(0);
+                              setPlaying((p) => !p);
+                            }}
+                            aria-pressed={playing}
+                          >
+                            {playing ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                            {playing ? 'Pause' : 'Draw the star'}
+                          </button>
+                        </StartHere>
+                        <button
+                          className={BTN}
+                          onClick={() => {
+                            setTouched(true);
+                            setConjunctions(5);
+                          }}
+                        >
+                          5 = 8 years
+                        </button>
+                      </div>
+                    </ControlDeck>
                     <p className="text-[12px] text-maya-textDim leading-relaxed bg-maya-surface/60 border border-white/10 rounded-lg px-3 py-2">
                       {conjunctions === 5
                         ? `Five conjunctions: ${(5 * SYNODIC_PERIOD).toFixed(1)} days against 8 × 365 = 2,920. The fifth point lands almost exactly on the first.`
@@ -316,30 +431,44 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
           ) : (
             <div className="flex-1 min-w-0 self-center space-y-5">
               <DresdenTable cycles={cycles} />
-              <label className="block text-[10px] font-mono text-maya-textDim">
-                Chain Venus cycles (1–65)
-                <input
-                  type="range"
-                  min={1}
-                  max={65}
-                  value={cycles}
-                  onChange={(e) => setCycles(Number(e.target.value))}
-                  className="w-full accent-[#d4af37]"
-                  aria-valuetext={`${cycles} cycles, ${cycles * MAYA_VENUS_CYCLE} days`}
-                />
-              </label>
-              <div className="flex flex-wrap gap-1.5">
-                {[1, 5, 13, 65].map((n) => (
-                  <button key={n} className={btn} onClick={() => setCycles(n)}>
-                    {n}
-                  </button>
-                ))}
-              </div>
+              <ControlDeck title="Try it">
+                <label className="block text-[10px] font-mono text-maya-textDim">
+                  Chain Venus cycles (1–65)
+                  <input
+                    type="range"
+                    min={1}
+                    max={65}
+                    value={cycles}
+                    onChange={(e) => {
+                      setTouched(true);
+                      setCycles(Number(e.target.value));
+                    }}
+                    className="w-full accent-[#d4af37] cursor-pointer"
+                    aria-valuetext={`${cycles} cycles, ${cycles * MAYA_VENUS_CYCLE} days`}
+                  />
+                </label>
+                <div className="flex flex-wrap gap-1.5 mt-6">
+                  {[1, 5, 13, 65].map((n) => (
+                    <StartHere key={n} active={!touched && n === 5} label="Start here">
+                      <button
+                        className={BTN}
+                        onClick={() => {
+                          setTouched(true);
+                          setCycles(n);
+                        }}
+                      >
+                        {n}
+                      </button>
+                    </StartHere>
+                  ))}
+                </div>
+              </ControlDeck>
             </div>
           )}
         </div>
 
         <aside className="flex-1 min-w-0 border-l border-maya-gold/15 bg-maya-surface/60 overflow-y-auto custom-scrollbar p-4 space-y-3">
+          {missions.length > 0 && <MissionPanel missions={missions} done={done} />}
           <h2 className="font-serif text-base font-bold text-maya-cream">{topic.title}</h2>
           <p className="text-[13px] text-maya-text leading-relaxed">{topic.summary}</p>
           {topic.claims && <ClaimList claims={topic.claims} />}

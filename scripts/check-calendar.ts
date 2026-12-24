@@ -24,6 +24,7 @@ import {
   dayOfYear,
   declination,
   noonAltitude,
+  OBLIQUITY,
   sunriseAzimuth,
   zenithPassages
 } from '../src/core/astro/sun.ts';
@@ -222,6 +223,12 @@ assert.equal(
   near3(cop[0], dayOfYear(4, 30), 2, 'Izapa/Copán first zenith passage');
   near3(cop[1], dayOfYear(8, 13), 2, 'Izapa/Copán second zenith passage');
   near3(365 - cop[1] + cop[0], 260, 2.5, '260 days from 13 Aug to 30 Apr');
+  // Tangent root at each tropic, and narrow pairs immediately inside it.
+  for (const latitude of [OBLIQUITY, -OBLIQUITY, OBLIQUITY - 1e-6, -OBLIQUITY + 1e-6]) {
+    const days = zenithPassages(latitude);
+    assert.equal(days.length, Math.abs(latitude) === OBLIQUITY ? 1 : 2);
+    for (const day of days) near3(declination(day), latitude, 1e-8, 'near-tropic zenith');
+  }
   assert.equal(zenithPassages(30).length, 0, 'no zenith passage outside the tropics');
 }
 

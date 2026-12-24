@@ -1,11 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
-  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1428"/><stop offset="0.65" stop-color="#3b2f4f"/><stop offset="1" stop-color="#d98f4a"/></linearGradient></defs>
-  <rect width="480" height="250" fill="url(#sky)"/>
-  <rect y="249" width="480" height="111" fill="#0a0d14"/>
-  <path d="M60 230 Q240 75 420 230" fill="none" stroke="#f3e5ab" stroke-opacity="0.35" stroke-dasharray="4 6" stroke-width="1.5"/>
-  <circle cx="120" cy="222" r="16" fill="#ffd27a" opacity="0.9"/><circle cx="240" cy="222" r="16" fill="#ffd27a" opacity="0.55"/><circle cx="360" cy="222" r="16" fill="#ffd27a" opacity="0.9"/>
-  <path d="M0 250 L0 242 L0 238 L5 242 L10 236 L15 240 L20 234 L25 238 L30 232 L35 236 L40 237 L45 241 L50 235 L55 239 L60 233 L65 237 L70 238 L75 242 L80 236 L85 240 L90 234 L95 238 L100 232 L105 236 L110 237 L115 241 L120 235 L125 239 L130 233 L135 237 L140 238 L145 242 L150 236 L155 240 L160 234 L165 238 L170 232 L175 236 L180 237 L185 241 L190 235 L195 239 L200 233 L205 237 L210 238 L215 242 L220 236 L225 240 L230 234 L235 238 L240 232 L245 236 L250 237 L255 241 L260 235 L265 239 L270 233 L275 237 L280 238 L285 242 L290 236 L295 240 L300 234 L305 238 L310 232 L315 236 L320 237 L325 241 L330 235 L335 239 L340 233 L345 237 L350 238 L355 242 L360 236 L365 240 L370 234 L375 238 L380 232 L385 236 L390 237 L395 241 L400 235 L405 239 L410 233 L415 237 L420 238 L425 242 L430 236 L435 240 L440 234 L445 238 L450 232 L455 236 L460 237 L465 241 L470 235 L475 239 L480 233 L485 237 L480 242 L480 250 Z" fill="#0a0d14"/>
-  <rect x="80" y="250" width="320" height="8" fill="#171c29" stroke="#d4af37" stroke-opacity="0.45"/>
-  <path d="M98 250 L102 216 L112 216 L115 202 L125 202 L128 216 L138 216 L142 250 Z" fill="#171c29" stroke="#d4af37" stroke-opacity="0.7" stroke-width="1.5"/><path d="M218 250 L222 216 L232 216 L235 202 L245 202 L248 216 L258 216 L262 250 Z" fill="#171c29" stroke="#d4af37" stroke-opacity="0.7" stroke-width="1.5"/><path d="M338 250 L342 216 L352 216 L355 202 L365 202 L368 216 L378 216 L382 250 Z" fill="#171c29" stroke="#d4af37" stroke-opacity="0.7" stroke-width="1.5"/>
-  <rect x="392" y="270" width="0" height="0"/>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1124"/><stop offset=".68" stop-color="#3b2f4f"/><stop offset="1" stop-color="#e3a564"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffd391" stop-opacity=".65"/><stop offset="1" stop-color="#ffd391" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4af37" stop-opacity=".20"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+    </linearGradient>
+    <path id="tree" d="M-15 0 -7 -9 -3 -16 3 -12 8 -18 15 0Z"/>
+  </defs>
+  <rect width="480" height="360" fill="#0b0e16"/>
+  <rect width="480" height="211" fill="url(#sky)"/>
+  <!-- The three key sunrises move sideways along the horizon, not up an arc. -->
+  <g fill="url(#glow)">
+    <circle cx="89" cy="189" r="44"/><circle cx="240" cy="189" r="48"/><circle cx="391" cy="189" r="44"/>
+  </g>
+  <g fill="#ffdb8c" stroke="#f6dcaa" stroke-width="1.5">
+    <circle cx="89" cy="189" r="15" opacity=".86"/><circle cx="240" cy="189" r="17"/><circle cx="391" cy="189" r="15" opacity=".86"/>
+  </g>
+  <g stroke="#ffe0a0" stroke-opacity=".50" stroke-dasharray="3 5" stroke-width="1.6">
+    <path d="M89 52V169M240 52V169M391 52V169"/>
+  </g>
+  <g fill="#ffeac4" font-family="monospace" font-size="11" text-anchor="middle">
+    <text x="89" y="43">JUN</text><text x="240" y="43">EQUINOX</text><text x="391" y="43">DEC</text>
+  </g>
+  <path d="M0 211V204L20 192 34 201 52 187 72 204 86 203 103 197 125 208 144 193 166 204 181 189 203 205 223 199 244 207 268 195 282 185 305 204 325 196 346 208 368 198 385 201 403 195 419 207 437 192 460 205 480 196V211Z" fill="#171926"/>
+  <g fill="#0b0e16">
+    <use href="#tree" x="12" y="210"/><use href="#tree" x="42" y="210"/><use href="#tree" x="65" y="212"/>
+    <use href="#tree" x="137" y="209"/><use href="#tree" x="165" y="212"/><use href="#tree" x="188" y="210"/>
+    <use href="#tree" x="297" y="212"/><use href="#tree" x="325" y="211"/><use href="#tree" x="350" y="213"/>
+    <use href="#tree" x="419" y="212"/><use href="#tree" x="452" y="213"/><use href="#tree" x="477" y="212"/>
+  </g>
+  <path d="M48 214H432" stroke="#d4af37" stroke-opacity=".57" stroke-width="1.4"/>
+  <g fill="#d7bd83" font-family="monospace" font-size="12" text-anchor="middle">
+    <text x="89" y="233">≈65°</text><text x="240" y="233" fill="#f3e5ab">E 90°</text><text x="391" y="233">≈115°</text>
+  </g>
+  <g stroke="#a28b50" stroke-opacity=".22" stroke-width="1">
+    <path d="M44 255H436M44 289H436M44 323H436M44 255V323M142 255V323M240 255V323M338 255V323M436 255V323"/>
+  </g>
+  <!-- The annual azimuth curve is a separate schematic, below the horizon. -->
+  <path d="M44 318C107 318 142 262 240 262S373 318 436 318V323H44Z" fill="url(#chart)"/>
+  <path d="M44 318C107 318 142 262 240 262S373 318 436 318" stroke="#f3e5ab" stroke-width="2.5" fill="none"/>
+  <g fill="#d4af37" stroke="#f3e5ab" stroke-width="1"><circle cx="44" cy="318" r="4"/><circle cx="240" cy="262" r="5"/><circle cx="436" cy="318" r="4"/></g>
+  <g fill="#8e8b87" font-family="monospace" font-size="10" text-anchor="middle"><text x="44" y="341">JAN</text><text x="240" y="341">JUN</text><text x="436" y="341">DEC</text></g>
 </svg>

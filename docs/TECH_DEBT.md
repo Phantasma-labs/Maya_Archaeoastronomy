@@ -12,8 +12,6 @@ history.
 - **V3-1 — Landing thumbnails for lessons 02–05 are generated SVG, not rendered art.**
   Consistent and tiny, but a Klein/Blender painted backdrop per lesson would lift
   the catalog. Optional polish.
-- **V3-2 — Instrument lessons have no automated UI test.** The maths is covered by
-  `npm run check:calendar`; the interaction layer is verified by hand in `dev`.
 - **V3-4 — Two sunrise-azimuth helpers.** `core/utils/sunrise.ts` (Lesson 06: pure geometric,
   no refraction, plus 3D sun direction/light rotation) and `core/astro/sun.ts` (Lesson 05: upper
   limb + refraction, horizon height, zenith days). They differ by about 0.7° on purpose but
@@ -22,6 +20,16 @@ history.
   would improve Lesson 02's cogs.
 
 ## Resolved (historical)
+
+### Resolved in the six-lesson completion branch (2026-12-24)
+
+- **V3-2 — Instrument lessons had no automated UI test.** Optional Playwright
+  checks in `scripts/check-instruments.py` verify all 36 missions, inputs, tab
+  switching, key recurrence and astronomy interactions, and supported viewport
+  rendering. No runtime dependencies or CI changes.
+- **Zenith passage numerical edge case.** Invert the teaching solar model instead
+  of daily sign-change scanning, preserving exact-tropic tangent roots and the
+  fixed-year boundary. Added calendar assertion coverage.
 
 ### Resolved by the instrument-lessons work (2026-12)
 

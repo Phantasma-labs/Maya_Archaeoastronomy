@@ -35,8 +35,7 @@ const COPY = {
   prompt:
     'Where will the Sun rise on the longest day? Tap the map’s horizon, or use arrow keys and Enter.',
   skip: 'Skip',
-  evidence:
-    'The alignment is illustrated, not an exact reconstruction. Group E’s ceremonial and astronomical roles are debated.',
+  evidence: 'Illustration, not a survey model. Group E’s function is debated.',
   verdicts: {
     'right-on': 'Right on!',
     close: 'Close!',

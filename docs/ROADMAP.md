@@ -63,8 +63,9 @@ future work — no pipeline exists yet.
 
 - **Asset budget CI check** — GLB/texture size ceilings enforced in CI (current
   Draco compression is human-driven).
-- **Smoke test for registry integrity** — every lesson resolves, every referenced
-  asset exists on disk, every `SkyKeyframe` has a unique id.
+- ✅ **Smoke test for registry integrity** — `npm run check:lessons` checks catalog and
+  route resolution, registered lesson IDs, topics and defaults, local asset presence,
+  evidence-tagged instrument claims, and unique IDs within each sky timeline.
 - **R3F v9 / React 19 evaluation** — only when a concrete need appears (e.g. a
   v9-only feature or a breaking change in a dep we depend on).
 

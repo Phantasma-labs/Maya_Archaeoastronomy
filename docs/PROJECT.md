@@ -43,6 +43,7 @@ Vetted source text for lessons 02–05 is in `LearningMaterial/lesson_0N.md`.
 
 Scripts: `dev` (vite, port 3000), `build` (`tsc --noEmit && vite build` — tsc
 type-checks only, no emit), `preview`, `typecheck` (alias for `tsc --noEmit`), `check:calendar` / `check:sunrise` (dev-only assertions for the calendar, astronomy and sun-path maths),
+`check:lessons` (catalog, topic and local asset integrity),
 `lint` / `lint:fix` (ESLint 9 flat config, `typescript-eslint` +
 `eslint-plugin-react-hooks` + `eslint-plugin-react-refresh`),
 `format` / `format:check` (Prettier 3). **No test scripts. No CI.**

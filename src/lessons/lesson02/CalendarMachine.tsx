@@ -28,6 +28,7 @@ const TOOTH = 5;
 
 interface CogProps {
   teeth: number;
+  hubLabel: string;
   cx: number;
   cy: number;
   /** Unwrapped rotation in degrees (CSS rotate: positive = clockwise). */
@@ -47,6 +48,7 @@ interface CogProps {
 
 const Cog: React.FC<CogProps> = ({
   teeth,
+  hubLabel,
   cx,
   cy,
   angle,
@@ -80,12 +82,13 @@ const Cog: React.FC<CogProps> = ({
       >
         <path
           d={gearPath(teeth, root, tip)}
-          fill="#121622"
-          stroke="#8b6b23"
-          strokeWidth={1.2}
+          fill="url(#lesson02-gear-face)"
+          className="stroke-maya-goldDark"
+          strokeWidth={1.4}
           transform={`rotate(${toothPhase})`}
         />
-        <circle r={root * 0.26} fill="#0d1018" stroke="#8b6b23" strokeWidth={1} />
+        <circle r={root - 3} fill="none" className="stroke-maya-goldDark/40" strokeWidth={0.8} />
+        <circle r={root * 0.32} fill="none" className="stroke-maya-goldDark/40" strokeWidth={0.8} />
         {slots.map((i) => (
           <g
             key={i}
@@ -93,10 +96,33 @@ const Cog: React.FC<CogProps> = ({
             opacity={dimmed?.(i) ? 0.25 : i === active ? 1 : 0.78}
           >
             {renderSlot(i, i === active)}
+            {/* A fine engraved divider between teeth makes each slot distinct. */}
+            <line
+              x1={polar(root * 0.38, step / 2).x}
+              y1={polar(root * 0.38, step / 2).y}
+              x2={polar(root - 6, step / 2).x}
+              y2={polar(root - 6, step / 2).y}
+              className="stroke-maya-goldDark/40"
+              strokeWidth={0.6}
+            />
           </g>
         ))}
       </g>
       <path d={wedge} fill="#d4af37" fillOpacity={0.16} stroke="#d4af37" strokeOpacity={0.55} />
+      {/* Fixed hub labels explain the two factors without obscuring the rotating slots. */}
+      <circle r={root * 0.27} className="fill-maya-bg stroke-maya-goldDark" strokeWidth={1} />
+      <text
+        y={-2}
+        textAnchor="middle"
+        className="font-mono fill-maya-goldLight"
+        fontSize={14}
+        fontWeight={700}
+      >
+        {teeth}
+      </text>
+      <text y={8} textAnchor="middle" fontSize={6.8} className="font-mono fill-maya-textDim">
+        {hubLabel}
+      </text>
       {/* Reading pointer */}
       <path
         d={`M -6 ${-tip - 9} L 6 ${-tip - 9} L 0 ${-tip - 1} Z`}
@@ -140,7 +166,13 @@ const Readout: React.FC<{
     <text fontFamily="'JetBrains Mono', monospace" fontSize={11} letterSpacing={2} fill="#d4af37">
       {kicker}
     </text>
-    <text y={46} fontFamily="Cinzel, Georgia, serif" fontSize={28} fontWeight={700} fill="#f5ecd7">
+    <text
+      y={46}
+      fontFamily="Cinzel, Georgia, serif"
+      fontSize={big.length > 15 ? 22 : 28}
+      fontWeight={700}
+      fill="#f5ecd7"
+    >
       {big}
     </text>
     <text y={74} fontFamily="'Plus Jakarta Sans', sans-serif" fontSize={13} fill="#a39e93">
@@ -167,8 +199,8 @@ export const CalendarMachine: React.FC<CalendarMachineProps> = ({ dayCount, emph
 
   const rowTz = 128;
   const rowHb = 408;
-  const tzOpacity = emphasis === 'haab' ? 0.32 : 1;
-  const hbOpacity = emphasis === 'tzolkin' ? 0.32 : 1;
+  const tzOpacity = emphasis === 'haab' ? 0.5 : 1;
+  const hbOpacity = emphasis === 'tzolkin' ? 0.5 : 1;
 
   const pNum = 13 * K;
   const pName = 20 * K;
@@ -186,10 +218,18 @@ export const CalendarMachine: React.FC<CalendarMachineProps> = ({ dayCount, emph
       role="img"
       aria-label={`Calendar machine reading ${formatTzolkin(tz)}, ${formatHaab(hb)}`}
     >
+      <defs>
+        <radialGradient id="lesson02-gear-face">
+          <stop offset="0%" stopColor="currentColor" className="text-maya-surface" />
+          <stop offset="60%" stopColor="currentColor" className="text-maya-surfaceHover" />
+          <stop offset="100%" stopColor="currentColor" className="text-maya-surface" />
+        </radialGradient>
+      </defs>
       {/* Tzolk'in — two cogs, both advance every day */}
       <g opacity={tzOpacity} style={{ transition: 'opacity 0.4s' }}>
         <Cog
           teeth={13}
+          hubLabel="NUM"
           cx={xA}
           cy={rowTz}
           angle={aNum}
@@ -204,6 +244,7 @@ export const CalendarMachine: React.FC<CalendarMachineProps> = ({ dayCount, emph
         />
         <Cog
           teeth={20}
+          hubLabel="NAME"
           cx={xB}
           cy={rowTz}
           angle={aName}
@@ -218,8 +259,8 @@ export const CalendarMachine: React.FC<CalendarMachineProps> = ({ dayCount, emph
           y={rowTz - 52}
           kicker="TZOLK'IN · 13 × 20 = 260"
           big={formatTzolkin(tz)}
-          small={`“${TZOLKIN_GLOSS[tz.nameIndex]}” — conventional gloss`}
-          tiny={`day ${tz.position + 1} of 260`}
+          small={`“${TZOLKIN_GLOSS[tz.nameIndex]}”`}
+          tiny={`conventional gloss · day ${tz.position + 1} of 260`}
         />
       </g>
 
@@ -227,6 +268,7 @@ export const CalendarMachine: React.FC<CalendarMachineProps> = ({ dayCount, emph
       <g opacity={hbOpacity} style={{ transition: 'opacity 0.4s' }}>
         <Cog
           teeth={20}
+          hubLabel="DAY"
           cx={xC}
           cy={rowHb}
           angle={aMonthDay}
@@ -242,6 +284,7 @@ export const CalendarMachine: React.FC<CalendarMachineProps> = ({ dayCount, emph
         />
         <Cog
           teeth={19}
+          hubLabel="MONTH"
           cx={xD}
           cy={rowHb}
           angle={aMonth}
@@ -255,7 +298,7 @@ export const CalendarMachine: React.FC<CalendarMachineProps> = ({ dayCount, emph
           x={486}
           y={rowHb - 52}
           kicker="HAAB’ · 18 × 20 + 5 = 365"
-          big={`${hb.day} ${HAAB_NAMES[hb.monthIndex]}`}
+          big={formatHaab(hb)}
           small={`month ${hb.monthIndex + 1} of 19${hb.day === 0 ? ' · day 0 = the “seating”' : ''}`}
           tiny={`day ${hb.position + 1} of 365`}
         />

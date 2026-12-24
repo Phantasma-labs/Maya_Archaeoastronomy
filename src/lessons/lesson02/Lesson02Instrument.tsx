@@ -119,7 +119,7 @@ const MISSIONS: Record<string, MissionDef[]> = {
     {
       id: 'wayeb',
       title: 'Reach the Wayeb’',
-      hint: 'Press +20 until you land in the five short days at the end of the year.',
+      hint: 'Use +20 to reach Kumk’u, the last full month. Then press +1 until Wayeb’ begins.',
       reward: 'Eighteen months of 20 days leave five days over: the Wayeb’.',
       test: (c) => c.date.haab.monthIndex === 18
     },
@@ -136,7 +136,8 @@ const MISSIONS: Record<string, MissionDef[]> = {
       id: 'birthday',
       title: 'Look up your birthday',
       hint: 'Type your birth date into Year, Month and Day, then press Go.',
-      reward: 'Every day has its own pair of names. That pair belonged to the day you were born.'
+      reward:
+        'Every day has a pair of names. The calendar machine now shows the pair for your chosen date.'
     },
     {
       id: 'round',
@@ -164,6 +165,11 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(5);
   const [draft, setDraft] = useState<{ y: string; m: string; d: string } | null>(null);
   const [dateError, setDateError] = useState<string | null>(null);
+  // A long lookup/jump should land on the new date rather than spin the
+  // cogs hundreds of revolutions in a fraction of a second.
+  const [animateTurn, setAnimateTurn] = useState(true);
+  // The previous day is only a comparison reference, never a calendar writer.
+  const [comparisonDay, setComparisonDay] = useState<number | null>(null);
   // Playful layer: has the learner touched anything yet, and how far have they got.
   const [touched, setTouched] = useState(false);
   const [presses, setPresses] = useState(0);
@@ -194,13 +200,23 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
   );
   const { done, award } = useMissions(missions, touched);
 
+  const clearDraft = () => {
+    setDraft(null);
+    setDateError(null);
+  };
+
   /** Every press on the transport buttons goes through here. */
   const press = (delta: number) => {
+    setPlaying(false);
+    clearDraft();
     setTouched(true);
+    setAnimateTurn(Math.abs(delta) <= 20);
+    setComparisonDay([260, 365, CALENDAR_ROUND].includes(delta) ? dayCount : null);
     step(delta);
-    if (Math.abs(delta) === 1) setPresses((n) => n + 1);
-    if (delta === 260) award('plus260');
-    if (delta === 365) award('year365');
+    // Only +1 presses count toward the forward-cog mission.
+    if (delta === 1) setPresses((n) => n + 1);
+    if (delta === 260 && topic.id === 'tzolkin') award('plus260');
+    if (delta === 365 && topic.id === 'haab') award('year365');
     if (delta === CALENDAR_ROUND) award('round');
   };
 
@@ -215,14 +231,16 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
     return () => window.clearInterval(id);
   }, [playing, speed, step]);
 
-  const turnMs = reduced ? 0 : playing ? Math.min(600, (1000 / speed) * 0.9) : 600;
+  const turnMs = reduced || !animateTurn ? 0 : playing ? Math.min(600, (1000 / speed) * 0.9) : 600;
 
   const commitDraft = () => {
-    if (!draft) return;
-    const year = Number(draft.y);
-    const month = Number(draft.m);
-    const day = Number(draft.d);
+    const year = Number(shown.y);
+    const month = Number(shown.m);
+    const day = Number(shown.d);
     const valid =
+      /^-?\d+$/.test(shown.y.trim()) &&
+      /^\d+$/.test(shown.m.trim()) &&
+      /^\d+$/.test(shown.d.trim()) &&
       Number.isInteger(year) &&
       Number.isInteger(month) &&
       Number.isInteger(day) &&
@@ -233,7 +251,9 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
       day >= 1 &&
       day <= daysInGregorianMonth(year, month);
     if (!valid) {
-      setDateError('Enter a real date (year −3113 to 9999, month 1–12, day in range).');
+      setDateError(
+        'Enter a real date (year −3113 to 9999, month 1–12, day in range). Year 0 means 1 BCE.'
+      );
       return;
     }
     const n = dayCountFromGregorian({ year, month, day });
@@ -243,15 +263,22 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
       );
       return;
     }
-    setDateError(null);
-    setDraft(null);
+    setPlaying(false);
+    clearDraft();
+    setAnimateTurn(false);
+    setComparisonDay(null);
     setDayCount(n);
     setTouched(true);
-    award('birthday');
+    if (topic.id === 'calendar-round') award('birthday');
   };
 
   const shown = draft ?? { y: String(civil.year), m: String(civil.month), d: String(civil.day) };
-  const editField = (key: 'y' | 'm' | 'd', value: string) => setDraft({ ...shown, [key]: value });
+  const editField = (key: 'y' | 'm' | 'd', value: string) => {
+    setPlaying(false);
+    setDraft({ ...shown, [key]: value });
+    setDateError(null);
+  };
+  const comparison = comparisonDay === null ? null : mayaDateFromDayCount(comparisonDay);
 
   return (
     <InstrumentShell
@@ -261,17 +288,30 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
         setTopicId(id);
         setTouched(false);
         setPresses(0);
+        setAutoTicks(0);
         setPlaying(false);
+        setComparisonDay(null);
       }}
     >
       <div className="absolute inset-0 flex">
         {/* The machine */}
-        <div className="w-[800px] flex-shrink-0 px-5 py-3">
+        <div className="relative w-[800px] flex-shrink-0 px-5 py-3">
+          <div className="absolute top-4 left-5">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-maya-gold">
+              The calendar machine
+            </p>
+            <p className="mt-1 text-[12px] text-maya-text">
+              Read the current slots under the gold pointers.
+            </p>
+          </div>
           <CalendarMachine
             dayCount={dayCount}
             emphasis={EMPHASIS[topic.id] ?? 'both'}
             turnMs={turnMs}
           />
+          <p className="absolute bottom-2 inset-x-5 text-center text-[11px] text-maya-textDim">
+            Illustrative cogs for learning the counts, not a historical Maya mechanism.
+          </p>
         </div>
 
         {/* Readout, controls, missions, copy */}
@@ -296,14 +336,23 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
                 )}
               </div>
             </div>
-            <p className="text-[12px] font-mono text-maya-text">
+            <p
+              aria-live={playing ? 'off' : 'polite'}
+              aria-atomic="true"
+              className="text-[12px] font-mono text-maya-text"
+            >
               {formatTzolkin(date.tzolkin)} · {formatHaab(date.haab)} · Round day{' '}
               {fmt(date.roundPosition + 1)} / {fmt(CALENDAR_ROUND)}
             </p>
 
             <ControlDeck title="Try it">
               <div className="flex flex-wrap items-center gap-1.5 pt-3">
-                <button className={BTN} onClick={() => press(-1)} aria-label="Back one day">
+                <button
+                  className={BTN}
+                  onClick={() => press(-1)}
+                  aria-label="Back one day"
+                  disabled={dayCount === MIN_DAY}
+                >
                   −1
                 </button>
                 <StartHere active={!touched} label="Press +1">
@@ -324,7 +373,10 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
                 <button
                   className={`${BTN} flex items-center gap-1 ${playing ? BTN_ON : ''}`}
                   onClick={() => {
+                    clearDraft();
                     setTouched(true);
+                    setComparisonDay(null);
+                    setAnimateTurn(true);
                     setPlaying((p) => !p);
                   }}
                   aria-pressed={playing}
@@ -355,16 +407,19 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
                   commitDraft();
                 }}
               >
-                <p className="text-[11px] text-maya-textDim">Type any date to see its Maya names</p>
+                <p className="text-[11px] text-maya-textDim">
+                  Type a date, then press Go. Year 0 means 1 BCE.
+                </p>
                 <div className="flex items-end gap-1.5">
                   <label className="flex-[1.4] text-[10px] font-mono text-maya-textDim">
                     Year
                     <input
                       className={FIELD}
-                      inputMode="numeric"
+                      inputMode="text"
                       value={shown.y}
+                      onFocus={() => setPlaying(false)}
                       onChange={(e) => editField('y', e.target.value)}
-                      onBlur={commitDraft}
+                      aria-invalid={!!dateError}
                     />
                   </label>
                   <label className="flex-1 text-[10px] font-mono text-maya-textDim">
@@ -373,8 +428,9 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
                       className={FIELD}
                       inputMode="numeric"
                       value={shown.m}
+                      onFocus={() => setPlaying(false)}
                       onChange={(e) => editField('m', e.target.value)}
-                      onBlur={commitDraft}
+                      aria-invalid={!!dateError}
                     />
                   </label>
                   <label className="flex-1 text-[10px] font-mono text-maya-textDim">
@@ -383,8 +439,9 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
                       className={FIELD}
                       inputMode="numeric"
                       value={shown.d}
+                      onFocus={() => setPlaying(false)}
                       onChange={(e) => editField('d', e.target.value)}
-                      onBlur={commitDraft}
+                      aria-invalid={!!dateError}
                     />
                   </label>
                   <button type="submit" className={BTN}>
@@ -394,8 +451,10 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
                     type="button"
                     className={`${BTN} flex items-center gap-1`}
                     onClick={() => {
-                      setDraft(null);
-                      setDateError(null);
+                      clearDraft();
+                      setPlaying(false);
+                      setAnimateTurn(false);
+                      setComparisonDay(null);
                       setDayCount(Math.max(MIN_DAY, todayDayCount()));
                     }}
                     title="Jump to today"
@@ -413,6 +472,29 @@ export const Lesson02Instrument: React.FC<Lesson02InstrumentProps> = ({ config }
           </div>
 
           <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-4 space-y-3">
+            {comparison && (
+              <div
+                role="status"
+                className="rounded-lg border border-maya-gold/25 bg-maya-gold/10 p-3 space-y-1"
+              >
+                <p className="text-[11px] font-mono uppercase text-maya-gold">
+                  Compare the jump · +{fmt(dayCount - comparison.dayCount)} days
+                </p>
+                <p className="text-[12px] text-maya-text leading-relaxed">
+                  Before: {formatTzolkin(comparison.tzolkin)} · {formatHaab(comparison.haab)}
+                </p>
+                <p className="text-[12px] text-maya-cream leading-relaxed">
+                  After: {formatTzolkin(date.tzolkin)} · {formatHaab(date.haab)}
+                </p>
+                <p className="text-[12px] text-maya-goldLight leading-relaxed">
+                  {dayCount - comparison.dayCount === CALENDAR_ROUND
+                    ? 'Both names repeat, but the Long Count has advanced.'
+                    : dayCount - comparison.dayCount === 260
+                      ? 'Only the Tzolk’in name repeats.'
+                      : 'Only the Haab’ name repeats.'}
+                </p>
+              </div>
+            )}
             {missions.length > 0 && <MissionPanel missions={missions} done={done} />}
             <h2 className="font-serif text-base font-bold text-maya-cream">{topic.title}</h2>
             <p className="text-[13px] text-maya-text leading-relaxed">{topic.summary}</p>

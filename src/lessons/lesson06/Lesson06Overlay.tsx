@@ -3,6 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Home } from 'lucide-react';
 import { LessonConfig, SkyKeyframe } from '../../core/types/lesson.types';
 import { AtmosphereTimeline } from '../../core/components/AtmosphereTimeline';
+import { projectToScreen } from '../../core/utils/tour';
+import { BUILDINGS, OBSERVER_XZ, OBSERVER_Y } from './site';
 import { PlanView } from './PlanView';
 import type { PredictionResult } from './sunPath';
 import {
@@ -29,11 +31,12 @@ type Phase = 'predicting' | 'exploring';
 
 // Kid-level copy (from LearningMaterial/lesson_06.md). Everything the child reads that is not in config.ts.
 const COPY = {
-  intro: 'Stand on the pyramid in the west and look east. Watch the Sun rise over three buildings.',
-  prompt: 'On the longest day of the year, where will the Sun rise? Tap the horizon.',
+  intro: 'Stand on the western pyramid and watch the rising Sun move between three temples.',
+  prompt:
+    'Where will the Sun rise on the longest day? Tap the map’s horizon, or use arrow keys and Enter.',
   skip: 'Skip',
   evidence:
-    'Scientists still discuss whether Group E was used to watch the sky or as a stage for ceremonies.',
+    'The alignment is illustrated, not an exact reconstruction. Group E’s ceremonial and astronomical roles are debated.',
   verdicts: {
     'right-on': 'Right on!',
     close: 'Close!',
@@ -107,7 +110,7 @@ export const Lesson06Overlay: React.FC<Lesson06OverlayProps> = ({
       </header>
 
       {/* Info panel (left) */}
-      <aside className="pointer-events-auto mt-4 w-[21rem] p-4 space-y-3 bg-maya-surface/90 backdrop-blur-xl border border-maya-gold/30 rounded-lg shadow-xl">
+      <aside className="pointer-events-auto mt-4 w-[22rem] p-3 space-y-2 bg-maya-surface/90 backdrop-blur-xl border border-maya-gold/30 rounded-lg shadow-xl">
         <h2 className="font-serif text-[15.75px] font-bold text-maya-cream">
           {config.content.topics[0].title}
         </h2>
@@ -116,6 +119,35 @@ export const Lesson06Overlay: React.FC<Lesson06OverlayProps> = ({
           {COPY.evidence}
         </p>
       </aside>
+
+      {/* Direct labels are projected onto the same fixed 16:9 camera, making
+          the 3D temples and plan map correspond without guessing from colour. */}
+      {!predicting &&
+        BUILDINGS.map((building) => {
+          const point = projectToScreen(
+            {
+              eye: [OBSERVER_XZ[0], OBSERVER_Y, OBSERVER_XZ[1]],
+              target: [OBSERVER_XZ[0] + 1, OBSERVER_Y, OBSERVER_XZ[1]]
+            },
+            config.camera.fov,
+            16 / 9,
+            [building.xz[0], 2.8, building.xz[1]]
+          );
+          return point.visible ? (
+            <span
+              key={building.id}
+              aria-hidden="true"
+              className={`absolute -translate-x-1/2 rounded px-2 py-1 text-xs font-mono font-semibold border shadow-md ${
+                activeBuilding === building.id
+                  ? 'text-maya-cream border-maya-gold bg-maya-surface'
+                  : 'text-maya-textDim border-maya-gold/30 bg-maya-surface/85'
+              }`}
+              style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%` }}
+            >
+              {building.id}
+            </span>
+          ) : null;
+        })}
 
       {/* Plan view: one instance. Large while predicting (the arc is the tap
           target), mini-map in the corner while exploring. */}
@@ -198,7 +230,8 @@ export const Lesson06Overlay: React.FC<Lesson06OverlayProps> = ({
                   ))}
                 </div>
                 <span className="ml-auto text-xs font-mono text-maya-gold">
-                  {dateLabel(positionToDay(sliderPosition))}
+                  {dateLabel(positionToDay(sliderPosition))} ·{' '}
+                  {positionToAzimuthDeg(sliderPosition).toFixed(1)}°
                 </span>
               </div>
             </div>

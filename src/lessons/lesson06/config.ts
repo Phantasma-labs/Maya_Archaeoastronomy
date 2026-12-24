@@ -48,7 +48,7 @@ const SUNRISE_KEYFRAMES: SkyKeyframe[] = KEY_DATES.map((key, i) => {
     name: `Step ${i + 1} · ${copy.headline}`,
     url: '/assets/lesson_06/dawn_v001.webp',
     lightRotation: sunLightRotation(positionToAzimuthDeg(i + 1), SUN_ELEVATION_DEG),
-    iblIntensity: 0.5,
+    iblIntensity: 1.45,
     meta: { dateLabel: key.label },
     callout: {
       label: copy.headline,
@@ -68,7 +68,7 @@ export const lesson06Config: LessonConfig = {
   tagline:
     'Stand on the western pyramid and watch the Sun rise over three buildings as the year turns from solstice to equinox to solstice.',
   thumbnail: '/assets/landing/lesson-06-thumb.webp',
-  status: 'coming-soon',
+  status: 'available',
   difficulty: 'Introductory',
   duration: '10 min interactive study',
 
@@ -77,23 +77,23 @@ export const lesson06Config: LessonConfig = {
       {
         id: 'site',
         name: 'Group E, Uaxactún',
-        url: '/assets/lesson_06/Uaxactun_v003.glb',
+        url: '/assets/lesson_06/Uaxactun_v004.glb',
         castShadow: true,
         receiveShadow: true
       },
       {
         id: 'building',
-        name: 'Group E temple (illustrative, used for E-I, E-II, E-III)',
-        url: '/assets/lesson_06/GroupE_Building_v001.glb',
+        name: 'Group E temples (illustrative E-I, E-II and E-III)',
+        url: '/assets/lesson_06/GroupE_Temples_v002.glb',
         castShadow: true,
         receiveShadow: true
       }
     ],
     environment: {
       skyTimeline: SUNRISE_KEYFRAMES,
-      scale: 0.52,
-      panY: -0.029,
-      rotation: [0.09, -1.7, 0.05],
+      scale: 1.0,
+      panY: 0,
+      rotation: [0, -1.7, 0],
       intensity: 1.0,
       backgroundEnabled: true
     }
@@ -110,8 +110,8 @@ export const lesson06Config: LessonConfig = {
 
   lighting: {
     directional: {
-      intensity: 3.2,
-      color: '#ffe2bd',
+      intensity: 2.1,
+      color: '#ffcf9c',
       castShadow: true
     }
   },
@@ -141,6 +141,6 @@ export const lesson06Config: LessonConfig = {
       }
     ],
     archaeologicalNotes:
-      'E-VII-sub is an archaeological discovery: excavation of the ruined later pyramid, E-VII, revealed this earlier, well-preserved building inside it. It dates to the Late Preclassic (Aveni gives roughly 0–200 CE), was covered in white lime plaster and was decorated with sixteen large stucco masks flanking its four stairways; Michael Coe has suggested the masks may represent the jaguar god of the underworld and sky serpents, an iconographic reading rather than a certainty. Šprajc argues that the classic sightlines connect buildings from different periods, and other scholars, including James Aimers and Prudence Rice, interpret E Groups primarily as ritual and public spaces whose layout referred symbolically to the solar cycle. The summary best supported by the evidence is that Group E is an architectural complex built around the Sun’s movement along the horizon; whether it was a working observatory, a ceremonial stage or both remains a subject of scholarly discussion. The three buildings shown in the 3D scene are simplified illustrations of E-I, E-II and E-III, placed on the sunrise bearings; they are not survey-accurate reconstructions. This lesson separates archaeological evidence, astronomical calculation and scholarly interpretation.'
+      'E-VII-sub is an archaeological discovery: excavation of the ruined later pyramid, E-VII, revealed this earlier, well-preserved building inside it. It dates to the Late Preclassic (Aveni gives roughly 0–200 CE), was covered in white lime plaster and was decorated with sixteen large stucco masks flanking its four stairways; Michael Coe has suggested the masks may represent the jaguar god of the underworld and sky serpents, an iconographic reading rather than a certainty. Šprajc argues that the classic sightlines connect buildings from different periods, and other scholars, including James Aimers and Prudence Rice, interpret E Groups primarily as ritual and public spaces whose layout referred symbolically to the solar cycle. The summary best supported by the evidence is that Group E is an architectural complex built around the Sun’s movement along the horizon; whether it was a working observatory, a ceremonial stage or both remains a subject of scholarly discussion. The three buildings are simplified illustrations of E-I, E-II and E-III. Their relative footprints and stair layouts are informed by the 2014 SAHI-Uaxactún photogrammetric plans (figures XVII-4–6), but upper volumes, textures and exact placement on the idealized sunrise bearings are interpretive, not survey-accurate reconstructions. The Sun is shown larger and above the horizon for clarity. This lesson separates archaeological evidence, astronomical calculation and scholarly interpretation.'
   }
 };

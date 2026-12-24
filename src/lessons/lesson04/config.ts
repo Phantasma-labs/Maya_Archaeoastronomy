@@ -58,7 +58,7 @@ export const lesson04Config: InstrumentLessonConfig = {
         id: 'pentagram',
         title: 'Five cycles, eight years',
         summary:
-          'Five Venus cycles last almost exactly eight solar years. Mark where Earth stands at each inferior conjunction and a five-pointed star appears.',
+          'Five Venus cycles last almost exactly eight 365-day Haab’ years. Mark where Earth stands at each inferior conjunction and a five-pointed star appears.',
         details: [
           '5 × 584 = 2,920 = 8 × 365.',
           'Each conjunction falls about 144.5° back round Earth’s orbit from the last.'

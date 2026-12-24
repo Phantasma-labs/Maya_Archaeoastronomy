@@ -17,7 +17,7 @@ const AZ_MAX = 130;
 const W = 760;
 const PAD = 30;
 const azX = (az: number): number => PAD + ((az - AZ_MIN) / (AZ_MAX - AZ_MIN)) * (W - 2 * PAD);
-const BASE_Y = 196; // ground line at 0° horizon altitude
+const BASE_Y = 150; // ground line at 0° horizon altitude
 const DEG_PX = 11; // vertical pixels per degree of altitude
 
 export interface Marker {
@@ -49,8 +49,8 @@ export const HorizonPanorama: React.FC<HorizonPanoramaProps> = ({
 
   return (
     <svg
-      viewBox={`0 0 ${W} 250`}
-      className="w-full"
+      viewBox={`0 0 ${W} 204`}
+      className="w-full block"
       role="img"
       aria-label={
         az === null
@@ -78,7 +78,7 @@ export const HorizonPanorama: React.FC<HorizonPanoramaProps> = ({
             textAnchor="middle"
             fontSize={11}
             fontFamily={MONO}
-            fill={a === 90 ? '#f3e5ab' : '#6f6a60'}
+            fill={a === 90 ? '#f3e5ab' : '#a39e93'}
           >
             {a === 90 ? 'E 90°' : `${a}°`}
           </text>
@@ -96,6 +96,17 @@ export const HorizonPanorama: React.FC<HorizonPanoramaProps> = ({
         fill="#a39e93"
       >
         south of east →
+      </text>
+
+      <text
+        x={W / 2}
+        y={BASE_Y + 40}
+        textAnchor="middle"
+        fontSize={9}
+        fontFamily={MONO}
+        fill="#a39e93"
+      >
+        Sun icon enlarged
       </text>
 
       {/* Treeline silhouette (raised by the horizon-altitude control) */}
@@ -191,7 +202,7 @@ interface YearChartProps {
 }
 
 export const YearChart: React.FC<YearChartProps> = ({ latitude, day, horizonAltitude }) => {
-  const H = 120;
+  const H = 108;
   const yOf = (az: number): number => 12 + ((az - 55) / 70) * (H - 28);
   const xOf = (d: number): number => PAD + ((d - 1) / 364) * (W - 2 * PAD);
   const pts: string[] = [];
@@ -204,28 +215,32 @@ export const YearChart: React.FC<YearChartProps> = ({ latitude, day, horizonAlti
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
-      className="w-full"
+      className="w-full block"
       role="img"
-      aria-label="Sunrise azimuth through the year"
+      aria-label={`Sunrise azimuth through the year; current date ${formatDayOfYear(day)}${cur === null ? '' : `, azimuth ${cur.toFixed(1)} degrees`}`}
     >
-      <line
-        x1={PAD}
-        y1={yOf(90)}
-        x2={W - PAD}
-        y2={yOf(90)}
-        stroke="#2a3550"
-        strokeDasharray="2 4"
-      />
-      <text
-        x={PAD - 4}
-        y={yOf(90) + 3}
-        textAnchor="end"
-        fontSize={9}
-        fontFamily={MONO}
-        fill="#6f6a60"
-      >
-        E
-      </text>
+      {[60, 90, 120].map((angle) => (
+        <g key={angle}>
+          <line
+            x1={PAD}
+            y1={yOf(angle)}
+            x2={W - PAD}
+            y2={yOf(angle)}
+            stroke="#2a3550"
+            strokeDasharray={angle === 90 ? '2 4' : undefined}
+          />
+          <text
+            x={PAD - 4}
+            y={yOf(angle) + 3}
+            textAnchor="end"
+            fontSize={9}
+            fontFamily={MONO}
+            fill="#a39e93"
+          >
+            {angle === 90 ? 'E 90°' : `${angle}°`}
+          </text>
+        </g>
+      ))}
       {Object.values(KEY_DAYS).map((d) => (
         <line
           key={d}
@@ -246,7 +261,7 @@ export const YearChart: React.FC<YearChartProps> = ({ latitude, day, horizonAlti
           textAnchor="middle"
           fontSize={9}
           fontFamily={MONO}
-          fill="#6f6a60"
+          fill="#a39e93"
         >
           {m}
         </text>
@@ -309,7 +324,7 @@ export const ZenithView: React.FC<ZenithViewProps> = ({ latitude, day }) => {
         >
           overhead (90°)
         </text>
-        {[50, 60, 70, 80].map((a) => (
+        {[40, 50, 60, 70, 80].map((a) => (
           <g key={a}>
             <line
               x1={PAD}
@@ -325,7 +340,7 @@ export const ZenithView: React.FC<ZenithViewProps> = ({ latitude, day }) => {
               textAnchor="end"
               fontSize={9}
               fontFamily={MONO}
-              fill="#6f6a60"
+              fill="#a39e93"
             >
               {a}°
             </text>
@@ -340,17 +355,17 @@ export const ZenithView: React.FC<ZenithViewProps> = ({ latitude, day }) => {
             textAnchor="middle"
             fontSize={9}
             fontFamily={MONO}
-            fill="#6f6a60"
+            fill="#a39e93"
           >
             {m}
           </text>
         ))}
-        {zen.map((z) => (
+        {zen.map((z, i) => (
           <g key={z}>
             <circle cx={xOf(z)} cy={yOf(90)} r={6} fill="#d4af37" stroke="#090b10" />
             <text
               x={xOf(z)}
-              y={yOf(90) + 20}
+              y={yOf(90) + 20 + (zen.length === 2 && zen[1] - zen[0] < 28 && i === 1 ? 14 : 0)}
               textAnchor="middle"
               fontSize={10}
               fontFamily={MONO}
@@ -376,10 +391,10 @@ export const ZenithView: React.FC<ZenithViewProps> = ({ latitude, day }) => {
         }
       >
         <rect x={0} y={80} width={W} height={30} fill="#0a0d14" />
-        <text x={PAD} y={100} fontSize={10} fontFamily={MONO} fill="#6f6a60">
+        <text x={PAD} y={100} fontSize={10} fontFamily={MONO} fill="#a39e93">
           N
         </text>
-        <text x={W - PAD} y={100} textAnchor="end" fontSize={10} fontFamily={MONO} fill="#6f6a60">
+        <text x={W - PAD} y={100} textAnchor="end" fontSize={10} fontFamily={MONO} fill="#a39e93">
           S
         </text>
         <line
@@ -397,8 +412,8 @@ export const ZenithView: React.FC<ZenithViewProps> = ({ latitude, day }) => {
             y1={80}
             x2={W / 2 + (sunSouth ? -shadow : shadow)}
             y2={80}
-            stroke="#000"
-            strokeOpacity={0.75}
+            stroke="#6f6a60"
+            strokeOpacity={0.9}
             strokeWidth={6}
             strokeLinecap="round"
           />

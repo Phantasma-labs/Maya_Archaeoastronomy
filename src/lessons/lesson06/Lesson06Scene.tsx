@@ -46,6 +46,10 @@ export const Lesson06Scene: React.FC<Lesson06SceneProps> = ({ config, atmosphere
     );
   }
 
+  // The sunrise direction changes, but every keyframe shares one dawn sky.
+  // Holding its sample on the cached PMREM avoids regenerating the identical
+  // panorama at every slider tick; no shared environment changes are needed.
+  const dawnAtmosphere: AtmosphereSample = { ...atmosphere, indexA: 0, indexB: 0, mix: 0 };
   const azimuthDeg = positionToAzimuthDeg(position);
   const lightRotation = useMemo(
     () => sunLightRotation(azimuthDeg, SUN_ELEVATION_DEG),
@@ -57,7 +61,7 @@ export const Lesson06Scene: React.FC<Lesson06SceneProps> = ({ config, atmosphere
   return (
     <>
       <FixedGlbCamera config={config.camera} />
-      <SceneEnvironment config={config.assets.environment} sample={atmosphere} />
+      <SceneEnvironment config={config.assets.environment} sample={dawnAtmosphere} />
       <SceneLighting
         rotation={lightRotation}
         intensity={config.lighting.directional.intensity}

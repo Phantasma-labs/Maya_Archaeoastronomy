@@ -62,6 +62,12 @@ interface MissionCtx {
 type MissionDef = Omit<Mission, 'test'> & { test?: (c: MissionCtx) => boolean };
 
 const EARLIEST_MONUMENT_DAY = Math.min(...MONUMENT_DATES.map((m) => parseLongCount(m.longCount)));
+const pakalBirth = MONUMENT_DATES.find((m) => m.id === 'pakal-birth');
+const pakalDeath = MONUMENT_DATES.find((m) => m.id === 'pakal-death');
+const pakalLifetime =
+  pakalBirth && pakalDeath
+    ? parseLongCount(pakalDeath.longCount) - parseLongCount(pakalBirth.longCount)
+    : null;
 
 const MISSIONS: Record<string, MissionDef[]> = {
   numerals: [
@@ -82,9 +88,9 @@ const MISSIONS: Record<string, MissionDef[]> = {
     },
     {
       id: 'age',
-      title: 'Write your age',
-      hint: 'Type your age in the box and press Enter.',
-      reward: 'That is your age as a Maya scribe would have written it, in dots and bars.'
+      title: 'Write your own number',
+      hint: 'Type a whole number from 0 to 7,999 in the box and press Enter.',
+      reward: 'Your number is now written in dots, bars and the shell-like zero.'
     }
   ],
   'long-count': [
@@ -110,7 +116,7 @@ const MISSIONS: Record<string, MissionDef[]> = {
   monuments: [
     {
       id: 'visit3',
-      title: 'Open three monuments',
+      title: 'Open three dates',
       hint: 'Click any three dates in the list.',
       reward: 'Each date is a count of days since the same starting point: 0.0.0.0.0.',
       test: (c) => c.visited.size >= 3
@@ -144,6 +150,7 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
   // Topic 1 state: a plain number 0..7999.
   const [value, setValue] = useState(2012 % (MAX_NUMERAL + 1));
   const [valueDraft, setValueDraft] = useState<string | null>(null);
+  const [valueError, setValueError] = useState(false);
 
   // Topic 2 state: a day count (the odometer). Digits are derived from it.
   const [dayCount, setDayCount] = useState(parseLongCount('13.0.0.0.0'));
@@ -232,15 +239,24 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
   const setNumeral = (n: number) => {
     setTouched(true);
     setValue(Math.max(0, Math.min(MAX_NUMERAL, n)));
+    setValueError(false);
+    setValueDraft(null);
   };
   const commitValueDraft = () => {
     if (valueDraft === null) return;
-    const n = Number(valueDraft.replace(/,/g, ''));
-    if (Number.isInteger(n)) {
-      setNumeral(n);
-      award('age');
+    const draft = valueDraft.trim();
+    const n = Number(draft.replace(/,/g, ''));
+    if (
+      !/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(draft) ||
+      !Number.isInteger(n) ||
+      n < 0 ||
+      n > MAX_NUMERAL
+    ) {
+      setValueError(true);
+      return;
     }
-    setValueDraft(null);
+    setNumeral(n);
+    award('age');
   };
 
   let rows: PlaceRowSpec[];
@@ -288,12 +304,16 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
         setTouched(false);
         setPulse([]);
         setCarryNote(null);
+        setValueDraft(null);
+        setValueError(false);
       }}
     >
       <div className="absolute inset-0 flex">
         {/* Instrument: numeral stack + results */}
         <div className="w-[800px] flex-shrink-0 px-6 py-4 flex gap-5 overflow-hidden">
-          <div className="w-[420px] flex-shrink-0 overflow-y-auto custom-scrollbar pr-1">
+          <div
+            className={`w-[420px] flex-shrink-0 overflow-y-auto custom-scrollbar pr-1 ${topic.id === 'numerals' ? 'self-center max-h-full' : ''}`}
+          >
             <PlaceStack
               rows={rows}
               startHereKey={
@@ -308,14 +328,19 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
             />
           </div>
 
-          <div className="flex-1 min-w-0 space-y-3 overflow-y-auto custom-scrollbar pr-1">
+          <div
+            className={`flex-1 min-w-0 space-y-3 overflow-y-auto custom-scrollbar pr-1 ${topic.id === 'numerals' ? 'self-center max-h-full' : ''}`}
+          >
             {topic.id === 'numerals' && (
               <>
                 <div>
                   <p className="text-[10px] font-mono uppercase tracking-widest text-maya-gold">
                     Value
                   </p>
-                  <p className="font-serif text-4xl font-bold text-maya-cream tabular-nums">
+                  <p
+                    className="font-serif text-4xl font-bold text-maya-cream tabular-nums"
+                    aria-live="polite"
+                  >
                     {fmt(value)}
                   </p>
                   <p className="text-xs font-mono text-maya-textDim mt-1">
@@ -330,11 +355,25 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
                       className={`mt-1 ${FIELD} text-sm py-1.5`}
                       inputMode="numeric"
                       value={valueDraft ?? String(value)}
-                      onChange={(e) => setValueDraft(e.target.value)}
+                      onChange={(e) => {
+                        setValueDraft(e.target.value);
+                        setValueError(false);
+                      }}
+                      aria-invalid={valueError}
+                      aria-describedby={valueError ? 'numeral-input-error' : undefined}
                       onBlur={commitValueDraft}
                       onKeyDown={(e) => e.key === 'Enter' && commitValueDraft()}
                     />
                   </label>
+                  {valueError && (
+                    <p
+                      id="numeral-input-error"
+                      className="text-[11px] text-maya-goldLight"
+                      role="alert"
+                    >
+                      Enter a whole number from 0 to {fmt(MAX_NUMERAL)}.
+                    </p>
+                  )}
                   <div className="flex flex-wrap gap-1.5" aria-label="Examples">
                     {EXAMPLES.map((n) => (
                       <button key={n} className={BTN} onClick={() => setNumeral(n)}>
@@ -357,7 +396,9 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
                   <p className="text-[10px] font-mono uppercase tracking-widest text-maya-gold">
                     Long Count
                   </p>
-                  <p className="font-mono text-3xl text-maya-cream">{formatLongCount(lc)}</p>
+                  <p className="font-mono text-3xl text-maya-cream" aria-live="polite">
+                    {formatLongCount(lc)}
+                  </p>
                   <p className="text-[11px] font-mono text-maya-textDim">
                     {fmt(activeDayCount)} days since 0.0.0.0.0
                   </p>
@@ -433,9 +474,9 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
                   </div>
                 </ControlDeck>
                 <p className="text-[12px] text-maya-textDim leading-relaxed">
-                  Press 12.19.19.17.19, then press the glowing + on the <em>k’in</em> row to watch
-                  four places roll over at once — the odometer carries from k’in to winal to tun to
-                  k’atun to b’ak’tun.
+                  Press 12.19.19.17.19, then press + on the <em>k’in</em> row to watch four places
+                  roll over at once — the odometer carries from k’in to winal to tun to k’atun to
+                  b’ak’tun.
                 </p>
               </>
             )}
@@ -470,6 +511,25 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
                     ))}
                   </ul>
                 </ControlDeck>
+                {pakalLifetime !== null &&
+                  visited.has('pakal-birth') &&
+                  visited.has('pakal-death') && (
+                    <div
+                      className="rounded-lg border border-maya-gold/30 bg-maya-gold/10 px-3 py-2 space-y-1"
+                      aria-live="polite"
+                    >
+                      <p className="text-[10px] font-mono uppercase tracking-widest text-maya-gold">
+                        Pakal’s lifetime
+                      </p>
+                      <p className="font-serif text-xl font-bold text-maya-cream">
+                        {fmt(pakalLifetime)} days
+                      </p>
+                      <p className="text-[11px] text-maya-textDim leading-snug">
+                        Death minus birth: {pakalDeath?.longCount} − {pakalBirth?.longCount}. That
+                        is about {(pakalLifetime / 365.25).toFixed(1)} years.
+                      </p>
+                    </div>
+                  )}
                 <div className="space-y-2">
                   <p className="text-[12px] text-maya-text leading-relaxed">{monument.summary}</p>
                   <ClaimList claims={monument.claims} />

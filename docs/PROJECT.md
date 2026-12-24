@@ -7,7 +7,7 @@ astronomical / calendrical alignments through cinematic, fixed-camera WebGL scen
 There are two kinds of lesson (ADR-002), both registered the same way:
 
 - **Scene lessons** (`kind: 'scene'`) — **Lesson 06, Group E at Uaxactún** (predict where the
-  solstice sun will rise, then sweep five key sunrises over three stand-in buildings; plan view +
+  solstice sun will rise, then sweep five key sunrises over three distinct illustrative temple models; plan view +
   3D scene; `check:sunrise` asserts the sun-path maths), and **Lesson 01, Temple of Kukulkán (El Castillo,
   Chichén Itzá)**: a 3D plaza reconstruction (floor, pyramid layout, tree canopy as separate
   Draco-compressed GLBs) under a switchable equirectangular sky, paired with a curriculum
@@ -26,7 +26,7 @@ There are two kinds of lesson (ADR-002), both registered the same way:
 
 Calendar and astronomy maths live in `src/core/calendar/maya.ts` and `src/core/astro/{venus,sun}.ts`
 (pure, integer-first where the calendar needs it) and are asserted by `npm run check:calendar`.
-Vetted source text for lessons 02–05 is in `LearningMaterial/lesson_0N.md`.
+Vetted source text for lessons 02–06 is in `LearningMaterial/lesson_0N.md`.
 
 ## Technology stack
 
@@ -43,9 +43,11 @@ Vetted source text for lessons 02–05 is in `LearningMaterial/lesson_0N.md`.
 
 Scripts: `dev` (vite, port 3000), `build` (`tsc --noEmit && vite build` — tsc
 type-checks only, no emit), `preview`, `typecheck` (alias for `tsc --noEmit`), `check:calendar` / `check:sunrise` (dev-only assertions for the calendar, astronomy and sun-path maths),
+`check:lessons` (catalog, topic and local asset integrity),
 `lint` / `lint:fix` (ESLint 9 flat config, `typescript-eslint` +
 `eslint-plugin-react-hooks` + `eslint-plugin-react-refresh`),
-`format` / `format:check` (Prettier 3). **No test scripts. No CI.**
+`format` / `format:check` (Prettier 3). Optional browser checks for all 36 instrument missions
+are documented in `docs/LESSON_QA.md`. No CI has been added.
 
 ## Major features
 
@@ -65,10 +67,10 @@ type-checks only, no emit), `preview`, `typecheck` (alias for `tsc --noEmit`), `
 
 ## Important constraints
 
-- **Content accuracy matters.** `LearningMaterial/lesson_01.md` is the vetted source text;
+- **Content accuracy matters.** `LearningMaterial/lesson_0N.md` is the vetted source text for each lesson;
   lesson copy deliberately distinguishes archaeological evidence from interpretation.
   Preserve that tone when editing content.
-- Assets live in `public/assets/lesson_01/` (GLBs) with self-hosted Draco decoders in
+- Assets live in `public/assets/lesson_XX/` (GLBs) with self-hosted Draco decoders in
   `public/draco/`. Sky panoramas are **LDR WebP (2048×1024), not HDR** despite UI labels.
 - Fonts are **self-hosted** via `@fontsource/cinzel`, `@fontsource/plus-jakarta-sans`,
   `@fontsource/jetbrains-mono` (only the weights used in the UI). No third-party
@@ -78,7 +80,7 @@ type-checks only, no emit), `preview`, `typecheck` (alias for `tsc --noEmit`), `
 ## Current project status
 
 - Builds clean: `tsc --noEmit` passes, `vite build` succeeds. Route-level code splitting
-  keeps the landing page at ~190 KB JS (62 KB gzip); the three/drei/R3F stack loads only on
+  keeps the initial JS at ~212 KB (71 KB gzip); the three/drei/R3F stack loads only on
   the lesson route. Vite still warns about the three.js chunk size (unavoidable library).
 - ESLint 9 runs clean: 0 errors, 3 pre-existing warnings (all StrictMode-safe
   patterns documented in their files). Prettier is the source of truth for

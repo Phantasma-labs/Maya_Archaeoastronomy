@@ -107,7 +107,17 @@ export function zenithPassages(latitude: number): number[] {
   const out: number[] = [];
   for (const phase of targets) {
     const target = phase + 360 * Math.ceil((first - phase) / 360);
-    if (target >= last) continue;
+    if (target >= last) {
+      // The declination approximation has a 365.24-day mean period, while
+      // this teaching calendar repeats after 365. The tiny New Year gap is
+      // interpolated across Dec 31 and Jan 1 rather than dropping a passage.
+      const before = declination(365) - latitude;
+      const after = declination(1) - latitude;
+      if (before * after <= 0 && before !== after) {
+        out.push(365 + before / (before - after));
+      }
+      continue;
+    }
     let lo = 1;
     let hi = 366;
     for (let i = 0; i < 40; i++) {

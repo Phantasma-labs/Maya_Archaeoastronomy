@@ -229,6 +229,7 @@ assert.equal(
     assert.equal(days.length, Math.abs(latitude) === OBLIQUITY ? 1 : 2);
     for (const day of days) near3(declination(day), latitude, 1e-8, 'near-tropic zenith');
   }
+  assert.equal(zenithPassages(-23.01).length, 2, 'fixed-year wrap keeps both passages');
   assert.equal(zenithPassages(30).length, 0, 'no zenith passage outside the tropics');
 }
 

@@ -82,21 +82,21 @@ const MISSIONS: Record<string, MissionDef[]> = {
     {
       id: 'eg-equinox',
       title: 'Put the Sun on the middle marker',
-      hint: 'Press March equinox: the Sun rises at the centre marker.',
+      hint: 'At Uaxactún with a flat horizon, press March equinox to reach the centre marker.',
       reward: 'The equinox sunrise falls close to due east, the line to the middle marker.',
       test: (c) => c.nearest?.label === 'Equinox' && Math.abs(c.nearest.offset) < 0.3
     },
     {
       id: 'eg-dec',
       title: 'Swing to the southern marker',
-      hint: 'Press Dec solstice and watch the Sun reach the other end.',
+      hint: 'At Uaxactún with a flat horizon, press Dec solstice to reach the other end.',
       reward: 'Six months from the June marker, the Sun reaches the opposite end of the horizon.',
       test: (c) => c.nearest?.label === 'Dec solstice' && Math.abs(c.nearest.offset) < 0.3
     },
     {
       id: 'eg-between',
       title: 'Find a day on no marker',
-      hint: 'Drag the Date slider to a day between the markers.',
+      hint: 'Explore the Date slider to find a day when the Sun is between the markers.',
       reward: 'Most days the Sun rises between the markers. Only a few dates line up with one.',
       test: (c) => c.nearest !== null && Math.abs(c.nearest.offset) > 1
     }
@@ -185,17 +185,21 @@ export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }
   const decl = declination(day);
   const az = sunriseAzimuth(latitude, decl, horizon);
 
-  // Markers use the real solstice/equinox declinations at this latitude and horizon.
+  // The E-Group markers are an idealized fixed alignment at Uaxactún, not measured
+  // building bearings. Leave them fixed while a learner changes latitude/horizon;
+  // otherwise the hypothetical temples would move to meet every new sunrise.
+  const markerLat = isEGroup ? 17.4 : latitude;
+  const markerHorizon = isEGroup ? 0 : horizon;
   const markers: Marker[] = useMemo(() => {
-    const north = sunriseAzimuth(latitude, declination(KEY_DAYS.juneSolstice), horizon);
-    const mid = sunriseAzimuth(latitude, declination(KEY_DAYS.marchEquinox), horizon);
-    const south = sunriseAzimuth(latitude, declination(KEY_DAYS.decemberSolstice), horizon);
+    const north = sunriseAzimuth(markerLat, declination(KEY_DAYS.juneSolstice), markerHorizon);
+    const mid = sunriseAzimuth(markerLat, declination(KEY_DAYS.marchEquinox), markerHorizon);
+    const south = sunriseAzimuth(markerLat, declination(KEY_DAYS.decemberSolstice), markerHorizon);
     const list: Marker[] = [];
     if (north !== null) list.push({ label: 'June solstice', azimuth: north });
     if (mid !== null) list.push({ label: 'Equinox', azimuth: mid });
     if (south !== null) list.push({ label: 'Dec solstice', azimuth: south });
     return list;
-  }, [latitude, horizon]);
+  }, [markerLat, markerHorizon]);
 
   // How many days the Sun spends within half a sun-width of each marker.
   const daysOnMarker = useMemo(
@@ -257,7 +261,7 @@ export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }
   return (
     <InstrumentShell config={config} selectedTopicId={topicId} onSelectTopic={selectTopic}>
       <div className="absolute inset-0 flex">
-        <div className="w-[800px] flex-shrink-0 px-5 py-3 flex flex-col gap-2 overflow-hidden">
+        <div className="w-[800px] flex-shrink-0 px-5 py-3 space-y-2 overflow-y-auto custom-scrollbar">
           {isZenith ? (
             <ZenithView latitude={latitude} day={day} />
           ) : (
@@ -325,6 +329,12 @@ export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }
                     .
                   </p>
                 )}
+                {isEGroup && (
+                  <p className="mt-1 text-[11px] text-maya-textDim">
+                    Schematic: fixed ideal bearings at Uaxactún on a flat horizon, not surveyed
+                    temple positions.
+                  </p>
+                )}
               </>
             )}
           </div>
@@ -346,6 +356,7 @@ export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }
                   <button
                     className={`${BTN} ${day === k.day ? BTN_ON : ''}`}
                     onClick={() => chooseDay(k.day)}
+                    aria-pressed={day === k.day}
                   >
                     {k.label}
                   </button>
@@ -354,7 +365,11 @@ export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }
               {isZenith &&
                 zen.map((z, i) => (
                   <StartHere key={z} label="" active={!touched && i === 1}>
-                    <button className={BTN} onClick={() => chooseDay(Math.round(z))}>
+                    <button
+                      className={`${BTN} ${day === Math.round(z) ? BTN_ON : ''}`}
+                      aria-pressed={day === Math.round(z)}
+                      onClick={() => chooseDay(Math.round(z))}
+                    >
                       Zenith day {i + 1}
                     </button>
                   </StartHere>
@@ -375,6 +390,7 @@ export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }
                   key={s.name}
                   className={`${BTN} ${Math.abs(latitude - s.lat) < 0.05 ? BTN_ON : ''}`}
                   onClick={() => chooseLatitude(s.lat)}
+                  aria-pressed={Math.abs(latitude - s.lat) < 0.05}
                 >
                   {s.name} ≈ {s.lat.toFixed(1)}°
                 </button>

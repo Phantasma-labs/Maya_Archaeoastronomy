@@ -102,7 +102,7 @@ export const lesson03Config: InstrumentLessonConfig = {
         claims: [
           {
             status: 'documented',
-            text: "Each date in the list below is recorded in an inscription together with its Tzolk'in and Haab' names; those names agree with the Long Count."
+            text: "The historical monument dates are recorded with their Tzolk'in and Haab' names; those names agree with the Long Count. The 2012 count reading demonstrates the rollover rather than a newly carved inscription."
           },
           {
             status: 'mixed',

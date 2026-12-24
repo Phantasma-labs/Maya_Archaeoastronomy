@@ -32,14 +32,14 @@ export const lesson05Config: InstrumentLessonConfig = {
         summary:
           'Over a year the Sun rises at a point that swings north and south of due east. The size of the swing depends on your latitude.',
         details: [
-          'The swing is widest at the solstices and passes due east at the equinoxes.',
+          'The swing is widest at the solstices and passes close to due east at the equinoxes.',
           'Raise the horizon to see how hills shift the point.'
         ],
         keyFact: 'At about 20°N the sunrise moves roughly 25° either side of east.',
         claims: [
           {
             status: 'documented',
-            text: 'Seen from a flat horizon, the Sun rises due east at the equinoxes and furthest north and south of east at the June and December solstices. The north–south swing is the same every year, and this is shown here with a standard solar model.'
+            text: 'Seen from a flat horizon, the Sun rises close to due east at the equinoxes and furthest north and south of east at the June and December solstices. The north–south swing is the same every year, and this is shown here with a standard solar model.'
           },
           {
             status: 'documented',
@@ -57,7 +57,7 @@ export const lesson05Config: InstrumentLessonConfig = {
         summary:
           'An E-Group is a plaza with a pyramid on one side and a long platform on the other. Stand on the pyramid at the latitude of Uaxactún and see where the sunrise would fall along the platform.',
         details: [
-          'Three markers show the sunrise on the two solstices and the equinoxes.',
+          'Three idealized markers show the modeled sunrise at the June and December solstices and near the equinoxes, not surveyed building bearings.',
           'Slide the date: how many days does the Sun spend over a solstice marker?'
         ],
         keyFact:
@@ -86,7 +86,8 @@ export const lesson05Config: InstrumentLessonConfig = {
           'The two days are set by latitude alone.',
           'North of 23.4° the Sun is never overhead.'
         ],
-        keyFact: 'At about 15°N the zenith days are 30 April and 13 August — 260 days apart.',
+        keyFact:
+          'At about 15°N the zenith days are near 30 April and 13 August — about 260 days apart the long way round (August to the following April).',
         claims: [
           {
             status: 'documented',
@@ -104,6 +105,6 @@ export const lesson05Config: InstrumentLessonConfig = {
       }
     ],
     archaeologicalNotes:
-      'The model uses a flat true horizon, a fixed 365-day year and a standard low-precision solar formula (declination accurate to about 0.2°). Real alignments depend on local terrain, the exact era (the obliquity of the ecliptic changes slowly) and on how a site was surveyed; treat the dates as approximations of a day or two.'
+      'The model uses a fixed 365-day year, a standard low-precision solar formula, and an adjustable horizon (flat by default) (declination accurate to about 0.2°). Real alignments depend on local terrain, the exact era (the obliquity of the ecliptic changes slowly) and on how a site was surveyed; treat the dates as approximations of a day or two.'
   }
 };

@@ -134,7 +134,11 @@ const ElongationGauge: React.FC<{ elongation: number }> = ({ elongation }) => {
       viewBox={`0 0 ${W} 64`}
       className="w-full"
       role="img"
-      aria-label={`Venus is ${Math.abs(Math.round(elongation))} degrees ${elongation < 0 ? 'west' : 'east'} of the Sun`}
+      aria-label={
+        Math.abs(elongation) < 0.5
+          ? 'Venus is aligned with the Sun'
+          : `Venus is ${Math.abs(Math.round(elongation))} degrees ${elongation < 0 ? 'west' : 'east'} of the Sun`
+      }
     >
       <rect
         x={x(-GLARE_DEGREES)}
@@ -187,7 +191,8 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
   const topic = topics.find((t) => t.id === topicId) ?? topics[0];
   const reduced = useMemo(prefersReducedMotion, []);
 
-  // Orbit topic: t is days since an inferior conjunction (kept within one cycle).
+  // Orbit topic: t is elapsed days since the first inferior conjunction. Do not
+  // wrap the actual orbit time: it would teleport the planets on each new cycle.
   const [t, setT] = useState(61);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(45);
@@ -213,12 +218,15 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
       const prev = lastFrame.current ?? now;
       lastFrame.current = now;
       const dt = (now - prev) / 1000;
-      setT((cur) => (cur + dt * speed) % SYNODIC_PERIOD);
+      setT((cur) => cur + dt * speed);
       setPlayed((p) => p + dt * speed);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      lastFrame.current = null;
+    };
   }, [playing, speed, topic.id]);
 
   // Pentagram auto-play: one new conjunction every 1.1 s, then stop at the last.
@@ -237,11 +245,13 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
 
   const orbitT = topic.id === 'pentagram' ? conjunctions * SYNODIC_PERIOD : t;
   const sky = venusSky(orbitT);
+  const cycleDay = t % SYNODIC_PERIOD;
+  const lastSliderDay = Math.floor(SYNODIC_PERIOD);
 
   const jump = (day: number) => {
     setTouched(true);
     setPlaying(false);
-    setT(day);
+    setT((cur) => Math.floor(cur / SYNODIC_PERIOD) * SYNODIC_PERIOD + day);
   };
 
   const missions: Mission[] = (MISSIONS[topic.id] ?? []).map(
@@ -276,7 +286,7 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
                   conjunctions={conjunctions}
                 />
               </div>
-              <div className="flex-1 min-w-0 space-y-3 self-center">
+              <div className="flex-1 min-w-0 max-h-full space-y-3 self-center overflow-y-auto custom-scrollbar pr-1">
                 {topic.id === 'orbits' && (
                   <>
                     <div>
@@ -292,8 +302,10 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
                     </div>
                     <ElongationGauge elongation={sky.elongation} />
                     <p className="text-[11px] font-mono text-maya-textDim">
-                      {Math.abs(sky.elongation).toFixed(0)}° {sky.elongation < 0 ? 'west' : 'east'}{' '}
-                      of the Sun · day {Math.round(t)} of {SYNODIC_PERIOD.toFixed(1)}
+                      {Math.abs(sky.elongation) < 0.5
+                        ? 'Aligned with the Sun'
+                        : `${Math.abs(sky.elongation).toFixed(0)}° ${sky.elongation < 0 ? 'west' : 'east'} of the Sun`}
+                      {' · '}day {Math.round(cycleDay)} of {SYNODIC_PERIOD.toFixed(1)}
                     </p>
                     <ControlDeck title="Try it">
                       <label className="block text-[10px] font-mono text-maya-textDim">
@@ -301,11 +313,11 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
                         <input
                           type="range"
                           min={0}
-                          max={Math.round(SYNODIC_PERIOD)}
-                          value={Math.round(t)}
+                          max={lastSliderDay}
+                          value={Math.min(lastSliderDay, Math.round(cycleDay))}
                           onChange={(e) => jump(Number(e.target.value))}
                           className="w-full accent-[#d4af37] cursor-pointer"
-                          aria-valuetext={`day ${Math.round(t)}, ${PHASE_LABEL[sky.phase]}`}
+                          aria-valuetext={`day ${Math.round(cycleDay)}, ${PHASE_LABEL[sky.phase]}`}
                         />
                       </label>
                       <div className="flex flex-wrap gap-1.5">
@@ -412,6 +424,7 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
                           className={BTN}
                           onClick={() => {
                             setTouched(true);
+                            setPlaying(false);
                             setConjunctions(5);
                           }}
                         >
@@ -422,14 +435,14 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
                     <p className="text-[12px] text-maya-textDim leading-relaxed bg-maya-surface/60 border border-white/10 rounded-lg px-3 py-2">
                       {conjunctions === 5
                         ? `Five conjunctions: ${(5 * SYNODIC_PERIOD).toFixed(1)} days against 8 × 365 = 2,920. The fifth point lands almost exactly on the first.`
-                        : `Each conjunction steps about 144.5° round Earth’s orbit. After five the pattern is back at the start; going on to ${MAX_CONJ} retraces the same star.`}
+                        : `Each conjunction steps about 144.5° round Earth’s orbit. After five the pattern almost returns to the start; going on to ${MAX_CONJ} retraces the same star.`}
                     </p>
                   </>
                 )}
               </div>
             </>
           ) : (
-            <div className="flex-1 min-w-0 self-center space-y-5">
+            <div className="flex-1 min-w-0 max-h-full self-center space-y-5 overflow-y-auto custom-scrollbar pr-1">
               <DresdenTable cycles={cycles} />
               <ControlDeck title="Try it">
                 <label className="block text-[10px] font-mono text-maya-textDim">

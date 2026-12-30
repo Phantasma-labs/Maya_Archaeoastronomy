@@ -1,0 +1,351 @@
+.ux-dawn {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: theme('colors.maya.bg');
+  color: theme('colors.maya.cream');
+  font:
+    600 18px 'Plus Jakarta Sans',
+    sans-serif;
+}
+.ux-board {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(100vw, 177.77778dvh);
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  & button,
+  & a,
+  & nav,
+  & header,
+  & .ux-controls,
+  & .ux-copy div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.68cqw;
+  }
+  & button:focus-visible,
+  & input:focus-visible,
+  & a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+  }
+  & button:enabled:hover,
+  & a:hover {
+    color: theme('colors.maya.gold');
+  }
+  & svg {
+    width: 1.65cqw;
+    height: 1.65cqw;
+    stroke-width: 1.8;
+  }
+  & header {
+    position: relative;
+    z-index: 3;
+    gap: 1.1cqw;
+    font: 1.53cqw Georgia;
+    background: theme('colors.maya.surface');
+    border-bottom: 1px solid #dfbc645e;
+    height: 3.82cqw;
+    padding: 0 1.87cqw;
+    white-space: nowrap;
+  }
+  & header strong {
+    font-weight: 400;
+  }
+  & header i {
+    height: 1.8cqw;
+    width: 1px;
+    background: #e6dfd38c;
+  }
+  & header span,
+  & [aria-pressed='true'],
+  & .ux-note,
+  & .ux-copy div {
+    color: #efc451;
+  }
+  & header [aria-pressed='true'] {
+    text-decoration: underline;
+    text-underline-offset: 0.46cqw;
+  }
+  & nav {
+    margin-left: auto;
+  }
+  & nav button,
+  & .ux-reset,
+  & .ux-marker {
+    font:
+      700 1.18cqw 'Plus Jakarta Sans',
+      sans-serif;
+    color: theme('colors.maya.goldLight');
+  }
+  & nav button,
+  & .ux-marker {
+    padding: 0.64cqw 1.18cqw;
+    border: 1px solid #80632b;
+    border-radius: 3cqw;
+  }
+  & nav button:disabled {
+    opacity: 0.68;
+    cursor: default;
+  }
+  & nav [aria-current] {
+    background: #393128;
+    border-color: #efc451;
+  }
+  & .ux-view,
+  & .ux-lite,
+  & .ux-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  & .ux-lite img {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60%;
+  }
+  & .ux-view[data-ready='true'] canvas {
+    animation: ux-in 1.2s both;
+  }
+  & .ux-shade {
+    background: linear-gradient(0deg, #090b10eb, transparent 31%);
+  }
+  & .ux-shade::before,
+  & .ux-shade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 58% 54% at 0% 12%,
+      #090b10fa 0%,
+      #0b101bca 40%,
+      transparent 92%
+    );
+    transition: opacity 0.35s;
+  }
+  & .ux-shade::after {
+    transform: scaleX(-1);
+  }
+  & .ux-shade.east::before,
+  & .ux-shade:not(.east)::after {
+    opacity: 0;
+  }
+  & .ux-copy {
+    position: absolute;
+    top: 7.15cqw;
+    left: 4cqw;
+    width: 43cqw;
+    animation: ux-in 400ms both;
+    pointer-events: none;
+  }
+  & .ux-copy.east {
+    left: auto;
+    right: 3cqw;
+    width: 35cqw;
+  }
+  & .ux-copy div {
+    justify-content: flex-start;
+    letter-spacing: 0.17cqw;
+    font-size: 1.18cqw;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  & h1 {
+    font: 5.28cqw/1.04 Georgia;
+    letter-spacing: -0.19cqw;
+    margin: 1.04cqw 0 0.9cqw;
+  }
+  & h1.small {
+    font-size: 3.75cqw;
+    letter-spacing: -0.135cqw;
+  }
+  & .ux-copy p {
+    font-size: 1.6cqw;
+    color: white;
+    line-height: 1.46;
+    max-width: 27cqw;
+    text-wrap: balance;
+    text-shadow: 0 1px 3px #090b1060;
+  }
+  & .ux-marker {
+    position: absolute;
+    top: 13.6cqw;
+    transform: translateX(-50%);
+    background: #121622ef;
+    animation: ux-in 0.4s both;
+  }
+  & .ux-marker:after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    height: 3.25cqw;
+    border-left: 2px dashed #fff1b3;
+    filter: drop-shadow(0 1px 2px #421c0c);
+  }
+  & .ux-note {
+    position: absolute;
+    bottom: 9cqw;
+    right: 3.25cqw;
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    filter: drop-shadow(0 2px 3px black);
+    padding: 0.4cqw;
+  }
+  & .ux-note svg {
+    width: max(28px, 2.36cqw);
+    height: max(28px, 2.36cqw);
+  }
+  & .ux-controls {
+    position: absolute;
+    bottom: 1.73cqw;
+    left: 2.92cqw;
+    right: 2.92cqw;
+    background: #121622fa;
+    border: 1px solid #987627;
+    border-radius: 1.53cqw;
+    height: 6.95cqw;
+    padding: 0 1.6cqw;
+    gap: 4cqw;
+  }
+  & .ux-play {
+    background: theme('colors.maya.goldLight');
+    color: theme('colors.maya.surface');
+    border-radius: 100%;
+    width: 3.9cqw;
+    height: 3.9cqw;
+  }
+  & .ux-play svg {
+    width: 2cqw;
+    height: 2cqw;
+  }
+  & .ux-track {
+    position: relative;
+    flex: 1;
+    height: 4.8cqw;
+  }
+  & .ux-track button {
+    position: absolute;
+    z-index: 1;
+    transform: translateX(-50%);
+    width: 5cqw;
+    height: 2.34cqw;
+    font-size: 1.19cqw;
+    font-weight: 700;
+  }
+  & .ux-track button:after {
+    z-index: 1;
+    pointer-events: none;
+    content: '';
+    width: 0.9cqw;
+    height: 0.9cqw;
+    border-radius: 100%;
+    position: absolute;
+    top: 2.8cqw;
+    background: theme('colors.maya.goldLight');
+  }
+  & .ux-rail {
+    position: absolute;
+    top: 3.09cqw;
+    height: 0.33cqw;
+    width: 100%;
+  }
+  & .ux-rail:after {
+    content: '';
+    position: absolute;
+    inset: 0.94cqw 0 auto;
+    height: 0.5cqw;
+    background: repeating-linear-gradient(to right, #988b5c 0 1px, transparent 1px 1.0416667%);
+  }
+  & input {
+    z-index: 2;
+    appearance: none;
+    position: absolute;
+    top: 2cqw;
+    height: 2.5cqw;
+    left: -0.94cqw;
+    width: calc(100% + 1.88cqw);
+    background: transparent;
+    cursor: pointer;
+    touch-action: none;
+  }
+  & input::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    width: 1.88cqw;
+    height: 1.88cqw;
+    border-radius: 100%;
+    background: #ffda6e;
+    border: 3px solid #121622;
+    outline: 2px solid #efc451;
+  }
+  & input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.88cqw;
+    height: 1.88cqw;
+    border-radius: 100%;
+    background: #ffda6e;
+    border: 3px solid #121622;
+    outline: 2px solid #efc451;
+  }
+  & output {
+    width: 11.8cqw;
+    text-align: center;
+    font: 1.73cqw Georgia;
+    color: theme('colors.maya.goldLight');
+    text-transform: capitalize;
+  }
+  & dialog {
+    margin: auto;
+    width: min(94vw, 580px);
+    padding: 32px;
+    border: 1px solid #987627;
+    background: theme('colors.maya.surface');
+    color: inherit;
+    border-radius: 20px;
+    font-size: clamp(16px, 1.45cqw, 22px);
+  }
+  & dialog::backdrop {
+    background: #070913b0;
+  }
+  & dialog button {
+    float: right;
+    width: 40px;
+    height: 40px;
+  }
+  & dialog svg {
+    width: 24px;
+    height: 24px;
+  }
+  & dialog h2 {
+    font: 1.65em Georgia;
+    color: theme('colors.maya.goldLight');
+  }
+  & dialog p {
+    margin-top: 1em;
+    line-height: 1.55;
+  }
+}
+@keyframes ux-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-board .ux-shade::before,
+  .ux-board .ux-shade::after {
+    transition: none;
+  }
+  .ux-board * {
+    animation: none !important;
+  }
+}

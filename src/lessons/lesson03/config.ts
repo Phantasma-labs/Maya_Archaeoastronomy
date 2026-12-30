@@ -1,5 +1,7 @@
 import { InstrumentLessonConfig } from '../../core/types/lesson.types';
 
+export const numeralStone = '/assets/lesson_01/o1-limestone.webp';
+
 /**
  * Lesson 03 — Counting Time: bar-and-dot numerals, place value and the Long
  * Count. Source text: LearningMaterial/lesson_03.md.
@@ -12,7 +14,7 @@ export const lesson03Config: InstrumentLessonConfig = {
   subtitle: "Base 20, the shell, and the b'ak'tun odometer",
   tagline:
     'Build numbers from bars and dots, discover why the Long Count rolls over at 18, and read the dates carved on real monuments.',
-  thumbnail: '/assets/landing/lesson-03-thumb.svg',
+  thumbnail: '/assets/landing/lesson-03-thumb.webp',
   status: 'available',
   difficulty: 'Introductory',
   duration: '15 min interactive study',

@@ -1,0 +1,60 @@
+header a.next-lesson {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.28em;
+  color: theme('colors.maya.goldLight');
+  border-left: 1px solid theme('colors.maya.gold / 45%');
+  padding: 0.32em 0 0.32em 0.7em;
+  font:
+    700 0.82em 'Plus Jakarta Sans',
+    sans-serif;
+  white-space: nowrap;
+}
+header a.next-lesson svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+header a.next-lesson:is(:hover, :focus-visible) {
+  color: theme('colors.maya.gold');
+}
+@media (max-width: 959px), (max-height: 539px) {
+  header a.next-lesson span {
+    display: none;
+  }
+  header a.next-lesson {
+    padding-left: 0.35em;
+    gap: 0.1em;
+  }
+}
+.tz-study header:has(.next-lesson) i {
+  margin-inline: 4px;
+}
+@media (max-width: 1000px) {
+  .tz-study header .tz-back {
+    font-size: 0;
+    gap: 0;
+  }
+  .tz-study header a.next-lesson {
+    min-height: 70px;
+  }
+}
+@media (max-width: 959px), (max-height: 539px) {
+  .counting header > a:first-child {
+    font-size: 0;
+    gap: 0;
+  }
+  .counting header a.next-lesson {
+    min-height: 70px;
+  }
+}
+@media (max-width: 370px) {
+  .dawn-board header > span,
+  .venus-board header > .gold {
+    display: none;
+  }
+  .dawn-board header:has(.next-lesson) {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+}

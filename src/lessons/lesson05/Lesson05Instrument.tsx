@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { sites as SITES } from './config';
 import type { InstrumentLessonConfig } from '../../core/types/lesson.types';
 import { InstrumentShell } from '../../core/components/instrument/InstrumentShell';
 import { ClaimList } from '../../core/components/instrument/ClaimList';
@@ -18,20 +20,6 @@ import { HorizonPanorama, YearChart, ZenithView, type Marker } from './HorizonVi
 interface Lesson05InstrumentProps {
   config: InstrumentLessonConfig;
 }
-
-interface Site {
-  name: string;
-  /** Approximate latitude, degrees north. */
-  lat: number;
-}
-
-const SITES: Site[] = [
-  { name: 'Copán', lat: 14.84 },
-  { name: 'Tikal', lat: 17.22 },
-  { name: 'Uaxactún', lat: 17.4 },
-  { name: 'Uxmal', lat: 20.36 },
-  { name: 'Chichén Itzá', lat: 20.68 }
-];
 
 const SUN_WIDTH_HALF = 0.27; // degrees: half the Sun's apparent diameter
 
@@ -157,13 +145,23 @@ const Slider: React.FC<{
 
 export const Lesson05Instrument: React.FC<Lesson05InstrumentProps> = ({ config }) => {
   const topics = config.content.topics;
+  const [params] = useSearchParams();
   const [topicId, setTopicId] = useState<string>(
-    () => config.content.defaultTopicId ?? topics[0].id
+    () =>
+      topics.find((t) => t.id === params.get('topic'))?.id ??
+      config.content.defaultTopicId ??
+      topics[0].id
   );
   const topic = topics.find((t) => t.id === topicId) ?? topics[0];
 
-  const [day, setDay] = useState<number>(KEY_DAYS.marchEquinox + 30);
-  const [latitude, setLatitude] = useState<number>(17.4);
+  const [day, setDay] = useState<number>(() =>
+    topicId === 'zenith'
+      ? Math.round(zenithPassages(20.68)[0] ?? 143)
+      : topicId === 'egroup'
+        ? KEY_DAYS.juneSolstice
+        : KEY_DAYS.marchEquinox + 30
+  );
+  const [latitude, setLatitude] = useState<number>(topicId === 'zenith' ? 20.68 : 17.4);
   const [horizon, setHorizon] = useState<number>(0);
   const [touched, setTouched] = useState(false);
   const chooseDay = (d: number) => {

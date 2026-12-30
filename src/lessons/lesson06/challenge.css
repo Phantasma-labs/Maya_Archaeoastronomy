@@ -1,0 +1,74 @@
+.ux-board {
+  & .ux-question {
+    width: 45cqw;
+  }
+  & .ux-question h1 {
+    font-size: 4.24cqw;
+    outline: none;
+  }
+  & .ux-question p {
+    max-width: 35cqw;
+  }
+  & .ux-directions {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: ux-in 0.4s both;
+  }
+  & .ux-directions span {
+    position: absolute;
+    top: 65.6%;
+    transform: translateX(-50%);
+    background: #101421eb;
+    border: 1px solid theme('colors.maya.goldDark');
+    color: theme('colors.maya.goldLight');
+    padding: 0.49cqw 1.46cqw;
+    border-radius: 4cqw;
+    font: 1.46cqw Georgia;
+  }
+  & .ux-directions .ux-gold {
+    color: theme('colors.maya.surface');
+    background: theme('colors.maya.goldLight');
+    animation: ux-glow 0.6s ease-out;
+  }
+  & .ux-answers {
+    gap: 1.4cqw;
+    animation: ux-in 0.4s both;
+  }
+  & .ux-answers button,
+  & .ux-answers a {
+    border-radius: 3cqw;
+    font-size: 1.45cqw;
+    font-weight: 700;
+    color: theme('colors.maya.goldLight');
+    min-height: 3.85cqw;
+    padding: 0 1.75cqw;
+  }
+  & .ux-answers button:not(.ux-again) {
+    width: 17cqw;
+    border: 1px solid theme('colors.maya.goldDark');
+  }
+  & .ux-answers button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  & .ux-answers a {
+    background: theme('colors.maya.goldLight');
+    color: theme('colors.maya.surface');
+  }
+  & .ux-answers a:hover {
+    background: theme('colors.maya.cream');
+    color: theme('colors.maya.bg');
+  }
+}
+@keyframes ux-glow {
+  0% {
+    box-shadow: 0 0 0 0 #f3e5aba8;
+  }
+  42% {
+    box-shadow: 0 0 2cqw 0.4cqw #efc45190;
+  }
+  100% {
+    box-shadow: 0 0 3cqw 1.2cqw transparent;
+  }
+}

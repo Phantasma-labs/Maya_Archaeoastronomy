@@ -1,0 +1,251 @@
+.o1-frame {
+  position: relative;
+  width: min(100vw, 177.777778vh);
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  top: 50vh;
+  left: 50vw;
+  transform: translate(-50%, -50%);
+}
+.o1 {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1920px;
+  height: 1080px;
+  transform: scale(0.666666667);
+  transform-origin: top left;
+  pointer-events: auto;
+  font:
+    500 30px 'Plus Jakarta Sans',
+    sans-serif;
+  color: theme('colors.maya.cream');
+}
+.o1 header,
+.o1 footer,
+.o1 .tag,
+.o1 .knob {
+  display: flex;
+  align-items: center;
+}
+.o1 header {
+  height: 72px;
+  background: theme('colors.maya.surface');
+  border-bottom: 1px solid theme('colors.maya.gold / 30%');
+  padding: 0 52px;
+  gap: 23px;
+  font: 30px Georgia;
+}
+.o1 header strong {
+  font-weight: normal;
+  font-size: 31px;
+}
+.o1 header i {
+  height: 37px;
+  width: 1px;
+  background: theme('colors.maya.cream / 60%');
+  margin: 0 12px;
+}
+.o1 header button[aria-pressed='true'] {
+  color: theme('colors.maya.gold');
+  border-bottom: 3px solid theme('colors.maya.gold');
+  padding: 8px 0 6px;
+}
+.o1 main {
+  position: relative;
+  height: 1008px;
+}
+.o1 .shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.o1 .shade {
+  background: linear-gradient(to top, theme('colors.maya.bg / 65%') 0%, transparent 20%),
+    linear-gradient(
+      to right,
+      theme('colors.maya.bg / 93%') 0%,
+      theme('colors.maya.bg / 74%') 20%,
+      theme('colors.maya.bg / 30%') 36%,
+      transparent 52%
+    );
+}
+.o1 article {
+  position: absolute;
+  left: 92px;
+  top: 157px;
+  text-shadow: 0 2px 9px #0004;
+}
+.o1 .tag {
+  color: theme('colors.maya.gold');
+  letter-spacing: 6px;
+  font-size: 23px;
+  font-weight: 700;
+  gap: 14px;
+}
+.o1 h1 {
+  margin: 33px 0 25px;
+  font: normal 140px/0.94 Georgia;
+  letter-spacing: -6px;
+}
+.o1 p {
+  margin: 0 0 33px;
+  color: white;
+  font-size: 37px;
+  line-height: 1.38;
+  letter-spacing: -0.7px;
+}
+
+.o1 footer {
+  position: absolute;
+  bottom: 38px;
+  left: 32px;
+  right: 32px;
+  height: 104px;
+  border: 1.5px solid theme('colors.maya.gold / 70%');
+  border-radius: 26px;
+  background: theme('colors.maya.surface / 96%');
+  box-shadow: 0 5px 24px #0004;
+  padding: 0 44px 0 16px;
+  gap: 48px;
+  font-size: 30px;
+  font-weight: 600;
+}
+.o1 .play {
+  background: theme('colors.maya.goldLight');
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  color: theme('colors.maya.bg');
+}
+.o1 .play svg {
+  fill: currentColor;
+  margin-left: 5px;
+}
+.o1 .track {
+  height: 8px;
+  border-radius: 10px;
+  flex: auto;
+  background: theme('colors.maya.goldLight');
+  position: relative;
+}
+.o1 .knob {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: theme('colors.maya.gold');
+  background: theme('colors.maya.surface');
+  border-radius: 100%;
+}
+.o1 .knob circle {
+  fill: currentColor;
+}
+.o1 header a,
+.o1 header span,
+.o1 header button {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+.o1 header a:hover,
+.o1 button:hover {
+  color: theme('colors.maya.gold');
+}
+.o1 header strong {
+  color: theme('colors.maya.gold');
+}
+.o1 .tag {
+  text-transform: uppercase;
+}
+.o1 .shade {
+  pointer-events: none;
+}
+.o1 .fill {
+  background: theme('colors.maya.gold');
+  height: 100%;
+  position: relative;
+  border-radius: inherit;
+}
+.o1 .track input {
+  appearance: none;
+  opacity: 0;
+  cursor: pointer;
+  position: absolute;
+  left: -36px;
+  width: calc(100% + 72px);
+  top: -44px;
+  height: 96px;
+  touch-action: pan-y;
+}
+.o1 .track input::-webkit-slider-thumb {
+  appearance: none;
+  width: 72px;
+  height: 96px;
+}
+.o1 .track input::-moz-range-thumb {
+  width: 72px;
+  height: 96px;
+  border: 0;
+}
+.o1 .track:focus-within,
+.o1 a:focus-visible,
+.o1 button:focus-visible {
+  outline: 4px solid white;
+  outline-offset: 6px;
+}
+.o1 .play:hover {
+  color: theme('colors.maya.goldDark');
+}
+.o1 .architecture {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: theme('colors.maya.goldLight');
+  font:
+    600 27px 'Plus Jakarta Sans',
+    sans-serif;
+}
+.o1 .guide {
+  position: absolute;
+  top: 48px;
+  left: 56px;
+  width: 664px;
+  max-height: 780px;
+  overflow: auto;
+  background: theme('colors.maya.surface / 96%');
+  border: 2px solid theme('colors.maya.gold / 55%');
+  border-radius: 28px;
+  padding: 28px 38px 36px;
+}
+.o1 .guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.o1 .guide-bar {
+  font-weight: 700;
+  color: theme('colors.maya.gold');
+  font-size: 27px;
+}
+.o1 .guide-bar button {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 64px;
+}
+.o1 .guide h2 {
+  font: normal 47px/1.04 Georgia;
+  margin: 10px 0 25px;
+}
+.o1 .guide p {
+  font-size: 28px;
+  line-height: 1.35;
+  color: theme('colors.maya.text');
+  margin: 20px 0 0;
+  letter-spacing: 0;
+}

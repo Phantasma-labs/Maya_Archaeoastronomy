@@ -1,5 +1,15 @@
 import { InstrumentLessonConfig } from '../../core/types/lesson.types';
 
+export const horizonImage = '/assets/lesson_01/o1-horizon.webp';
+export const plazaStone = '/assets/lesson_01/o1-limestone.webp';
+export const sites = [
+  { name: 'Copán', lat: 14.84 },
+  { name: 'Tikal', lat: 17.22 },
+  { name: 'Uaxactún', lat: 17.4 },
+  { name: 'Uxmal', lat: 20.36 },
+  { name: 'Chichén Itzá', lat: 20.68 }
+];
+
 /**
  * Lesson 05 — Horizon Observatories. Source text: LearningMaterial/lesson_05.md.
  * The solar geometry is modern astronomy (flat horizon, fixed 365-day year);
@@ -13,7 +23,7 @@ export const lesson05Config: InstrumentLessonConfig = {
   subtitle: 'Where the Sun rises, by date and latitude',
   tagline:
     'Move the date and the latitude and watch the sunrise swing along the horizon. Test the E-Group idea yourself, and find the two days a year when the Sun stands overhead.',
-  thumbnail: '/assets/landing/lesson-05-thumb.svg',
+  thumbnail: '/assets/landing/lesson-05-thumb.webp',
   status: 'available',
   difficulty: 'Advanced',
   duration: '25 min interactive study',

@@ -1,0 +1,298 @@
+.dawn-board .prediction {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(#07142a, #30486b 31%, #af6970 55%, #ffb677 69%, #242738 85%);
+  animation: prediction-in 0.55s ease-out;
+  & .shade {
+    background: linear-gradient(
+      #090e1b 7%,
+      #0a102366 27%,
+      transparent 48%,
+      transparent 63%,
+      #0b101a44 72%,
+      #0b101aef 85%,
+      #0b101a 92%
+    );
+  }
+  & .sky {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  &.revealed .sky {
+    opacity: 1;
+  }
+  & .prompt {
+    position: absolute;
+    top: 12%;
+    width: 100%;
+  }
+  & h1 {
+    min-height: 0;
+    font-size: 3.8cqw;
+    letter-spacing: -0.14cqw;
+    margin: 1cqw auto 0.75cqw;
+  }
+  & p {
+    font-size: 1.48cqw;
+  }
+  & .horizon-rule {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    position: absolute;
+    left: 14.6%;
+    width: 70.8%;
+    top: 71.5%;
+    height: 2.2%;
+    border-bottom: 2px solid #efcf8899;
+  }
+  & .horizon-rule i {
+    width: 1px;
+    background: #ffe09799;
+    height: 46%;
+  }
+  & .horizon-rule i:nth-child(5n) {
+    height: 100%;
+    background: #ffdf8d;
+  }
+  & .prediction-point {
+    position: absolute;
+    top: 36%;
+    height: 44%;
+    width: 18%;
+    transform: translateX(-50%);
+    flex-direction: column;
+    color: inherit;
+    text-shadow: 0 1px 6px #070b14;
+  }
+  & .prediction-point:focus-visible {
+    outline: none;
+  }
+  & .prediction-point:focus-visible span {
+    outline: 3px solid white;
+    outline-offset: 5px;
+  }
+  & .prediction-point span,
+  & .prediction-point b {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 10%;
+    transform: translateY(-50%);
+    width: 4.8cqw;
+    aspect-ratio: 1;
+    border: 2px solid theme('colors.maya.goldLight');
+    border-radius: 50%;
+    background: theme('colors.maya.surface');
+    font: 2.4cqw Georgia;
+  }
+  & .prediction-point i {
+    position: absolute;
+    top: 22%;
+    height: 22%;
+    border-left: 2px dashed #ffe29caa;
+  }
+  & .prediction-point b {
+    top: 54%;
+    width: 3.65cqw;
+    background: #121c2e55;
+  }
+  & .prediction-point b:before,
+  & .prediction-point:after {
+    content: '';
+    background: theme('colors.maya.goldLight');
+    width: 0.65cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  & .prediction-point:after {
+    position: absolute;
+    top: 85.6%;
+    transform: translateY(-50%);
+    width: 0.9cqw;
+  }
+  & .prediction-point strong {
+    position: absolute;
+    top: 90%;
+    font-size: 1.25cqw;
+    text-transform: uppercase;
+  }
+  & .prediction-point[aria-disabled='true'] {
+    cursor: default;
+    color: inherit;
+  }
+  & .prediction-point[aria-disabled='false']:hover span,
+  & .prediction-point[aria-pressed='true'] span {
+    background: theme('colors.maya.goldLight');
+    color: theme('colors.maya.surface');
+    text-shadow: none;
+  }
+  &.revealed .prediction-point:first-of-type b {
+    background: #ffffda;
+    border-color: #fff3ae;
+    box-shadow:
+      0 0 3cqw #ffde70,
+      0 0 7cqw #ffb42d;
+    animation: answer-rise 1.2s ease-out;
+  }
+  &.revealed .prediction-point:first-of-type b:before {
+    display: none;
+  }
+  &.revealed .prediction-point:first-of-type strong {
+    color: #ffdf8d;
+  }
+  & .prediction-result {
+    position: absolute;
+    top: 82%;
+    width: 100%;
+    padding: 0 4%;
+    font: 2cqw Georgia;
+    min-height: 13%;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1cqw;
+  }
+  &.revealed .prediction-result {
+    font:
+      600 1.35cqw 'Plus Jakarta Sans',
+      sans-serif;
+  }
+  & .prediction-result strong {
+    color: theme('colors.maya.goldLight');
+  }
+  & .prediction-result svg {
+    display: inline;
+    width: 1.2em;
+    height: 1.2em;
+  }
+  & .result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1cqw;
+  }
+  & .result-actions > * {
+    border: 1px solid theme('colors.maya.gold');
+    border-radius: 3em;
+    min-height: 44px;
+    padding: 0.6em 1.25em;
+    color: theme('colors.maya.goldLight');
+  }
+  & .result-actions > *:last-child {
+    background: theme('colors.maya.goldLight');
+    color: theme('colors.maya.surface');
+  }
+}
+@keyframes prediction-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes answer-rise {
+  from {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+@media (max-width: 959px), (max-height: 539px) {
+  .dawn-board .prediction {
+    position: relative;
+    inset: auto;
+    min-height: clamp(620px, calc(100dvh - 102px), 800px);
+    & .prompt {
+      top: 5%;
+      padding: 0 4%;
+    }
+    & h1 {
+      font-size: clamp(30px, 7.6vw, 44px);
+      margin: 13px auto;
+      letter-spacing: -1px;
+    }
+    & p {
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    & .tag {
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+    & .prediction-point {
+      width: 25%;
+      top: 33%;
+      height: 36%;
+    }
+    & .prediction-point span {
+      width: 51px;
+      font-size: 26px;
+    }
+    & .prediction-point b {
+      width: 37px;
+    }
+    & .prediction-point b:before,
+    & .prediction-point:after {
+      width: 7px;
+    }
+    & .prediction-point strong {
+      font-size: 13px;
+    }
+    & .horizon-rule {
+      top: 61.6%;
+    }
+    & .horizon-rule i:nth-child(even) {
+      visibility: hidden;
+    }
+    & .shade {
+      background: linear-gradient(
+        #090e1b 7%,
+        #0a102366 32%,
+        transparent 50%,
+        #0b101acc 64%,
+        #0b101a 76%
+      );
+    }
+    & .land {
+      background-position: 64% center;
+      background-size: auto 80%;
+      background-repeat: no-repeat;
+    }
+    & .sky {
+      background: radial-gradient(
+        ellipse 78vw 44% at var(--sun) 54%,
+        #ffec9b,
+        #ff9f43 30%,
+        transparent 78%
+      );
+      transform: none;
+    }
+    & .prediction-result,
+    &.revealed .prediction-result {
+      top: 71%;
+      font-size: 16px;
+      line-height: 1.4;
+      gap: 12px;
+    }
+    & .result-actions {
+      gap: 8px;
+      font-size: 14px;
+    }
+    & .result-actions > * {
+      padding: 0.45em 0.9em;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dawn-board .prediction,
+  .dawn-board .prediction.revealed .prediction-point:first-of-type b {
+    animation: none;
+  }
+  .dawn-board .prediction .sky {
+    transition: none;
+  }
+}

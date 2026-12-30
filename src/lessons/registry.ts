@@ -17,8 +17,7 @@ import { lesson06Config } from './lesson06/config';
 // the whole three/drei/R3F stack and preload the lesson GLBs at module scope.
 // Lazy-loading them keeps the landing page free of the 3D stack — importing
 // this registry (as LandingPage does) only loads the small config modules.
-// The scene/overlay chunks load on first visit to a lesson route. Instrument
-// lessons (ADR-002) are DOM/SVG only and must never import three.
+// Instrument hosts stay DOM/SVG. A separately loaded opening can opt into 3D.
 const Lesson01Scene = lazy(() =>
   import('./lesson01/Lesson01Scene').then((m) => ({ default: m.Lesson01Scene }))
 );
@@ -52,7 +51,10 @@ const Lesson05Instrument = lazy(() =>
 /** A 3D scene lesson (R3F canvas + overlay). */
 export interface SceneLessonEntry {
   kind: 'scene';
+  responsiveOpening?: boolean;
   config: LessonConfig;
+  /** Optional standalone opening. Topic and step links still use the full lesson host. */
+  Opening?: React.ComponentType;
   SceneComponent: React.ComponentType<{
     config: LessonConfig;
     /** Derived sample of the Atmosphere Timeline at the current slider position. */
@@ -82,6 +84,8 @@ export interface SceneLessonEntry {
 /** A 2D instrument lesson (DOM/SVG only — never imports three). */
 export interface InstrumentLessonEntry {
   kind: 'instrument';
+  Opening?: React.ComponentType;
+  responsiveOpening?: boolean;
   config: InstrumentLessonConfig;
   InstrumentComponent: React.ComponentType<{ config: InstrumentLessonConfig }>;
 }
@@ -96,32 +100,44 @@ export const LESSON_REGISTRY: Record<string, LessonEntry> = {
   '01': {
     kind: 'scene',
     config: lesson01Config,
+    Opening: lazy(() => import('./lesson01/Opening')),
+    responsiveOpening: true,
     SceneComponent: Lesson01Scene,
     OverlayComponent: Lesson01Overlay
   },
   '02': {
     kind: 'instrument',
     config: lesson02Config,
+    Opening: lazy(() => import('./lesson02/Opening')),
+    responsiveOpening: true,
     InstrumentComponent: Lesson02Instrument
   },
   '03': {
     kind: 'instrument',
     config: lesson03Config,
+    Opening: lazy(() => import('./lesson03/Opening')),
+    responsiveOpening: true,
     InstrumentComponent: Lesson03Instrument
   },
   '04': {
     kind: 'instrument',
     config: lesson04Config,
+    Opening: lazy(() => import('./lesson04/Opening')),
+    responsiveOpening: true,
     InstrumentComponent: Lesson04Instrument
   },
   '05': {
     kind: 'instrument',
     config: lesson05Config,
+    Opening: lazy(() => import('./lesson05/Opening')),
+    responsiveOpening: true,
     InstrumentComponent: Lesson05Instrument
   },
   '06': {
     kind: 'scene',
     config: lesson06Config,
+    Opening: lazy(() => import('./lesson06/Opening')),
+    responsiveOpening: true,
     SceneComponent: Lesson06Scene,
     OverlayComponent: Lesson06Overlay
   }

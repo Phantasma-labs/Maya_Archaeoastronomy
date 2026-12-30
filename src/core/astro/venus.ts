@@ -22,6 +22,9 @@ export const SYNODIC_PERIOD = 1 / (1 / VENUS_PERIOD - 1 / EARTH_PERIOD);
 /** The Maya (Dresden Codex) round value for the synodic period. */
 export const MAYA_VENUS_CYCLE = 584;
 
+/** Dresden table counts, distinct from the visibility windows in venusSky. */
+export const DRESDEN_INTERVALS = [236, 90, 250, 8] as const;
+
 export interface Vec2 {
   x: number;
   y: number;

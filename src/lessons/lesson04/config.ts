@@ -1,5 +1,8 @@
 import { InstrumentLessonConfig } from '../../core/types/lesson.types';
 
+export const skyHorizon = '/assets/lesson_01/o1-horizon.webp';
+export const codexStone = '/assets/lesson_01/o1-limestone.webp';
+
 /**
  * Lesson 04 — the Venus Machine. Source text: LearningMaterial/lesson_04.md.
  * The orbit model is modern astronomy used to explain what the Maya observed.
@@ -12,7 +15,7 @@ export const lesson04Config: InstrumentLessonConfig = {
   subtitle: 'The synodic cycle and the Dresden Codex Venus table',
   tagline:
     'Watch Earth and Venus chase each other round the Sun, see why Venus vanishes twice per cycle, and discover how the Maya fitted 584 days into their calendar.',
-  thumbnail: '/assets/landing/lesson-04-thumb.svg',
+  thumbnail: '/assets/landing/lesson-04-thumb.webp',
   status: 'available',
   difficulty: 'Intermediate',
   duration: '20 min interactive study',

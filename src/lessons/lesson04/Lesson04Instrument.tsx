@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import type { InstrumentLessonConfig } from '../../core/types/lesson.types';
 import { InstrumentShell } from '../../core/components/instrument/InstrumentShell';
 import { ClaimList } from '../../core/components/instrument/ClaimList';
@@ -185,9 +186,8 @@ const ElongationGauge: React.FC<{ elongation: number }> = ({ elongation }) => {
 
 export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }) => {
   const topics = config.content.topics;
-  const [topicId, setTopicId] = useState<string>(
-    () => config.content.defaultTopicId ?? topics[0].id
-  );
+  const [params, setParams] = useSearchParams();
+  const topicId = params.get('topic') ?? config.content.defaultTopicId ?? topics[0].id;
   const topic = topics.find((t) => t.id === topicId) ?? topics[0];
   const reduced = useMemo(prefersReducedMotion, []);
 
@@ -270,7 +270,7 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
       config={config}
       selectedTopicId={topicId}
       onSelectTopic={(id) => {
-        setTopicId(id);
+        setParams({ topic: id }, { replace: true });
         setTouched(false);
         setPlaying(false);
       }}
@@ -481,6 +481,9 @@ export const Lesson04Instrument: React.FC<Lesson04InstrumentProps> = ({ config }
         </div>
 
         <aside className="flex-1 min-w-0 border-l border-maya-gold/15 bg-maya-surface/60 overflow-y-auto custom-scrollbar p-4 space-y-3">
+          <button className={BTN} onClick={() => setParams({})}>
+            ← El cielo / Sky
+          </button>
           {missions.length > 0 && <MissionPanel missions={missions} done={done} />}
           <h2 className="font-serif text-base font-bold text-maya-cream">{topic.title}</h2>
           <p className="text-[13px] text-maya-text leading-relaxed">{topic.summary}</p>

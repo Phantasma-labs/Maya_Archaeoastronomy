@@ -1,0 +1,784 @@
+.counting .number-figure,
+.counting .number-art {
+  display: contents;
+}
+.counting header nav svg {
+  display: none;
+}
+@media (max-width: 959px), (max-height: 539px) {
+  .counting {
+    --ink: theme('colors.maya.surface');
+    --light: theme('colors.maya.goldLight');
+    --line: theme('colors.maya.gold / 55%');
+    --bar: 52px;
+    --menu: calc(74px + env(safe-area-inset-bottom));
+    --pad: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+    & .number-wrap,
+    & .number-board {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    & .number-board {
+      font-size: 16px;
+      background: radial-gradient(ellipse 85% 41% at 60% 40%, #2c394c, #151c2a 62%, #0b0f19);
+    }
+    & header {
+      height: var(--bar);
+      padding: 0 var(--pad);
+      position: static;
+      gap: 4px;
+      font-size: 16px;
+    }
+    & header .title {
+      margin-right: auto;
+      font-size: 15px;
+    }
+    & header nav + i,
+    & .reset span,
+    & .next-lesson span,
+    & h1 br,
+    & .practice {
+      display: none;
+    }
+    & header i {
+      height: 20px;
+      margin: 0 3px;
+    }
+    & header svg {
+      width: 21px;
+      height: 21px;
+    }
+    & header button,
+    & header a:first-child,
+    & header a.next-lesson {
+      min-width: 32px;
+      min-height: 42px;
+    }
+    & header a:first-child {
+      min-width: 26px;
+    }
+    & header button[aria-pressed='true'] {
+      border: 0;
+      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+    & header a.next-lesson {
+      padding: 0 0 0 9px;
+      gap: 3px;
+      font-size: 15px;
+    }
+    & header .next-lesson svg {
+      width: 17px;
+    }
+    & header nav {
+      position: absolute;
+      inset: auto 0 0;
+      height: var(--menu);
+      background: var(--ink);
+      border-top: 1px solid theme('colors.maya.gold / 30%');
+      padding: 6px max(9px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))
+        max(9px, env(safe-area-inset-left));
+      gap: 3px;
+      z-index: 5;
+      color: inherit;
+    }
+    & header nav a {
+      flex: 1;
+      flex-direction: column;
+      padding: 0;
+      border-radius: 14px;
+      border-color: transparent;
+      font-size: 12.5px;
+      gap: 4px;
+    }
+    & header nav a:nth-child(3) {
+      flex: 1.24;
+    }
+    & header nav svg {
+      display: block;
+      width: 22px;
+      height: 22px;
+    }
+    & header nav [aria-current] {
+      border-color: theme('colors.maya.gold');
+      color: var(--light);
+    }
+    & .number-body {
+      height: calc(100% - var(--bar) - var(--menu));
+      overflow: auto;
+      overflow-x: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 510px);
+      justify-content: center;
+      align-content: safe space-evenly;
+      gap: 13px;
+      padding: 12px var(--pad);
+    }
+    & aside {
+      display: contents;
+    }
+    & .number-prompt {
+      padding: 0 5px;
+    }
+    & .tag,
+    & .caps,
+    & .box .caps {
+      font-size: 11px;
+      letter-spacing: 1.55px;
+      gap: 7px;
+    }
+    & .tag svg {
+      width: 16px;
+      height: 16px;
+    }
+    & h1 {
+      font: bold clamp(29px, 9.7vw, 46px) / 1.06 Georgia;
+      letter-spacing: -1.65px;
+      margin: 8px 0;
+    }
+    & aside p {
+      min-height: 0;
+      line-height: 1.45;
+      font-size: 16px;
+      text-wrap: balance;
+    }
+    & .number-actions {
+      grid-row: 3;
+    }
+    & .box,
+    & .number-actions > .row {
+      padding: 14px 17px 0;
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--ink);
+      border-radius: 18px 18px 0 0;
+      border-bottom: 0;
+      box-shadow: none;
+    }
+    & .number-actions > .row {
+      padding-block: 10px 14px;
+      border-top: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0 0 18px 18px;
+    }
+    & .val,
+    & .monument-controls .val {
+      font: bold 32px/1.12 Georgia;
+      letter-spacing: -0.5px;
+      margin: 4px 0 10px;
+      min-height: 0;
+      white-space: normal;
+    }
+    & .monument-controls .val,
+    & .lc-controls .large-count {
+      font-size: 26px;
+    }
+    & .monument-controls .wide-title {
+      font-size: 22px;
+    }
+    & .row {
+      gap: 10px;
+    }
+    & .box .row {
+      margin: 0;
+    }
+    & .row button {
+      font-size: 15px;
+      height: 46px;
+      gap: 5px;
+      font-weight: 700;
+    }
+    & .row svg {
+      width: 17px;
+    }
+    & .row .add-dot {
+      order: 1;
+      background: var(--light);
+      color: var(--ink);
+    }
+    & .number-actions > .row button {
+      height: 40px;
+      font-size: 14px;
+      border-color: var(--line);
+    }
+    & .sub {
+      margin-top: 5px;
+      min-height: 38px;
+      color: var(--light);
+      font-size: 14px;
+      gap: 8px;
+    }
+    & .sub svg {
+      width: 17px;
+    }
+    & section {
+      position: static;
+      grid-row: 2;
+      width: 100%;
+      height: auto;
+      align-self: center;
+      min-width: 0;
+    }
+    & .number-figure {
+      display: block;
+      position: relative;
+      width: min(67vw, 31dvh);
+      height: var(--art-height);
+    }
+    & .number-art {
+      display: block;
+      position: absolute;
+      width: max-content;
+      transform: scale(var(--art-scale));
+      transform-origin: 0 0;
+    }
+    & section h2 {
+      display: none;
+    }
+    & .rule,
+    & .places .rule,
+    & .long-count .rule {
+      width: 100%;
+      gap: 8px;
+      margin: 15px 0 0;
+      font-size: 22px;
+      line-height: 1.15;
+    }
+    & .places h2 {
+      display: block;
+      font: 600 14px 'Plus Jakarta Sans';
+      margin: 0 0 15px;
+    }
+    & .places .number-figure {
+      width: min(100%, 42dvh);
+    }
+    & .tall .number-figure {
+      width: min(100%, 36dvh);
+    }
+    & .place-caption {
+      font: 700 39px 'Plus Jakarta Sans';
+      text-align: left;
+    }
+    & .place-caption small {
+      font-size: 31px;
+    }
+    & .place-product {
+      text-align: center;
+      font-size: 54px;
+    }
+    & .place-row {
+      grid-template-columns: 268px 436px 268px;
+      gap: 14px;
+    }
+    & .long-count .number-figure {
+      width: min(calc(100% + 14px), 48dvh);
+    }
+    & .lc-stones {
+      margin: 0;
+    }
+    & .lc-unit {
+      display: block;
+      font: bold 44px Georgia;
+      text-align: center;
+      white-space: nowrap;
+      border: 0;
+      padding: 0;
+      color: inherit;
+    }
+    & .lc-unit small {
+      font-size: 32px;
+      letter-spacing: -0.7px;
+    }
+    & .lc-unit .stone {
+      margin: 23px 0 25px;
+    }
+    & .lc-digit {
+      font-size: 73px;
+    }
+    & .lc-reading {
+      font-size: 32px;
+      letter-spacing: 3px;
+      line-height: 38px;
+      min-height: 38px;
+      margin: 4px 0 18px;
+    }
+    & .lc-reading.expanded {
+      font: bold clamp(16px, 4.9vw, 23px) / 38px Georgia;
+      letter-spacing: -0.3px;
+    }
+    & .long-count .rule {
+      font-size: 18px;
+    }
+    & .stone-dates .rule {
+      display: none;
+    }
+    & .date-pair {
+      border-top: 1px solid theme('colors.maya.gold / 35%');
+      width: 100%;
+      justify-content: center;
+      gap: 11px;
+      font-size: 21px;
+      text-align: left;
+      margin-top: 13px;
+      padding-top: 12px;
+    }
+    & .date-pair small {
+      font-size: 12px;
+      margin: 2px 0 0;
+    }
+    & .date-pair i {
+      height: 32px;
+      margin-inline: 10px;
+    }
+    & .date-pair img {
+      width: 38px;
+      height: 36px;
+    }
+    & .date-pair .symbol {
+      font-size: 7px;
+    }
+    /* Keep all five digits and their labels readable while the selected
+       stone grows. The row width stays fixed throughout the transition. */
+    & .lc-stones:has([aria-pressed='true']) .lc-unit {
+      width: 185px;
+    }
+    & .lc-stones:has([aria-pressed='true']) .lc-unit[aria-pressed='true'] {
+      width: 315px;
+    }
+    & .lc-stones:has([aria-pressed='true']) small {
+      font-size: 29px;
+      margin-top: 13px;
+    }
+    & .lc-unit[aria-pressed='true'] .stone {
+      outline: 4px solid var(--light);
+      outline-offset: 4px;
+    }
+    & .lc-unit[aria-pressed='true'] .stone .symbol {
+      transform: scale(1.45);
+    }
+    & .lc-unit[aria-pressed='true'].try-again .stone {
+      outline-style: dashed;
+    }
+    & .lc-unit:focus-visible {
+      outline: 5px solid var(--light);
+    }
+    & dialog {
+      max-height: 92dvh;
+      font-size: 16px;
+      overflow: auto;
+      padding: 18px;
+    }
+    & dialog h2 {
+      font-size: 25px;
+    }
+    & dialog p {
+      font-size: 16px;
+    }
+    & dialog .row button {
+      font-size: 14px;
+    }
+    & .stone-note strong {
+      font-size: 22px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .counting .lc-unit {
+      transition: width 0.2s ease-out;
+    }
+    .counting .lc-unit .symbol {
+      transition: transform 0.2s ease-out;
+    }
+  }
+  @media (max-width: 369px), (orientation: portrait) and (max-height: 740px) {
+    .counting {
+      --bar: 46px;
+      --menu: calc(62px + env(safe-area-inset-bottom));
+      --pad: 10px;
+      & header {
+        gap: 3px;
+        font-size: 15px;
+      }
+      & header i {
+        display: none;
+      }
+      & header .title {
+        font-size: 14px;
+      }
+      & header nav {
+        padding: 4px 5px calc(5px + env(safe-area-inset-bottom));
+      }
+      & header nav a {
+        font-size: 11px;
+        gap: 3px;
+      }
+      & header nav svg {
+        height: 19px;
+      }
+      & .number-body {
+        gap: 9px;
+        padding-block: 7px;
+      }
+      & h1 {
+        font-size: 30px;
+        margin: 4px 0;
+      }
+      & aside p {
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      & .box {
+        padding: 10px 12px 0;
+      }
+      & .number-actions > .row {
+        padding: 8px 12px 10px;
+      }
+      & .val,
+      & .monument-controls .val,
+      & .lc-controls .large-count {
+        font-size: 23px;
+        margin: 3px 0 7px;
+      }
+      & .monument-controls .wide-title {
+        font-size: 19px;
+      }
+      & .row button {
+        height: 40px;
+        font-size: 14px;
+      }
+      & .number-actions > .row button {
+        height: 34px;
+      }
+      & .sub {
+        font-size: 13px;
+        min-height: 31px;
+        margin-top: 2px;
+      }
+      & .places .number-figure {
+        width: min(100%, 45dvh);
+      }
+      & .tall .number-figure {
+        width: min(100%, 36dvh);
+      }
+      & .long-count .number-figure {
+        width: calc(100% + 6px);
+      }
+      & .lc-reading {
+        margin: 0 0 8px;
+        font-size: 26px;
+        line-height: 31px;
+        min-height: 31px;
+      }
+      & .lc-reading.expanded {
+        font-size: 16px;
+        line-height: 31px;
+      }
+      & .date-pair {
+        margin: 6px 0 0;
+        padding-top: 7px;
+        font-size: 17px;
+      }
+      & .date-pair img {
+        width: 32px;
+        height: 30px;
+      }
+      & .rule,
+      & .places .rule,
+      & .long-count .rule {
+        margin-top: 9px;
+        font-size: 17px;
+      }
+      & .places h2 {
+        margin-bottom: 9px;
+      }
+    }
+  }
+  @media (orientation: landscape) and (min-width: 560px) {
+    .counting {
+      --bar: 44px;
+      --menu: calc(50px + env(safe-area-inset-bottom));
+      --pad: max(18px, env(safe-area-inset-left), env(safe-area-inset-right));
+      & .number-board {
+        background: radial-gradient(ellipse 56% 70% at 74% 48%, #2d3b4d, #101624 80%, #0b101b);
+      }
+      & header {
+        gap: 12px;
+      }
+      & header .title {
+        font-size: 19px;
+      }
+      & header nav {
+        padding: 4px 6% calc(4px + env(safe-area-inset-bottom));
+        gap: 10px;
+      }
+      & header nav a {
+        flex-direction: row;
+        gap: 8px;
+        font-size: 14px;
+        border-radius: 28px;
+      }
+      & .number-body {
+        grid-template-columns: minmax(248px, 43%) minmax(0, 1fr);
+        gap: 4px 20px;
+        align-content: safe center;
+        padding-block: 4px;
+      }
+      & .number-actions {
+        grid-row: 2;
+      }
+      & section {
+        grid-row: 1/3;
+        grid-column: 2;
+      }
+      & h1 {
+        font-size: clamp(24px, 3.5vw, 37px);
+        margin: 3px 0 4px;
+      }
+      & aside p {
+        font-size: 14px;
+        line-height: 1.35;
+        text-wrap: pretty;
+      }
+      & .caps,
+      & .tag,
+      & .box .caps {
+        font-size: 10px;
+      }
+      & .box {
+        padding: 9px 14px 0;
+        border-radius: 14px 14px 0 0;
+      }
+      & .number-actions > .row {
+        padding: 8px 14px 9px;
+        border-radius: 0 0 14px 14px;
+      }
+      & .row button {
+        height: 40px;
+        font-size: 15px;
+      }
+      & .number-actions > .row button {
+        height: 34px;
+        font-size: 13px;
+      }
+      & .val,
+      & .monument-controls .val,
+      & .lc-controls .large-count {
+        font-size: 24px;
+        margin: 1px 0 7px;
+      }
+      & .monument-controls .wide-title {
+        font-size: 20px;
+      }
+      & .sub {
+        font-size: 13px;
+        min-height: 32px;
+        margin-top: 1px;
+      }
+      & .number-figure {
+        width: min(85%, max(160px, calc(100dvh - 173px)));
+      }
+      & .places .number-figure {
+        width: min(100%, max(260px, calc((100dvh - 166px) * 1.7)));
+      }
+      & .tall .number-figure {
+        width: min(100%, max(242px, calc((100dvh - 165px) * 1.4)));
+      }
+      & .places h2 {
+        margin-bottom: 10px;
+      }
+      & .long-count .number-figure {
+        width: min(100%, max(288px, calc((100dvh - 198px) * 2.13)));
+      }
+      & .lc-reading {
+        font-size: 28px;
+        line-height: 31px;
+        min-height: 31px;
+        margin: 3px 0 10px;
+      }
+      & .lc-reading.expanded {
+        line-height: 31px;
+        font-size: 18px;
+      }
+      & .stone-dates .caps {
+        display: none;
+      }
+      & .date-pair {
+        margin-top: 7px;
+        padding-top: 7px;
+        font-size: 18px;
+      }
+      & .date-pair img {
+        width: 34px;
+        height: 31px;
+      }
+      & .rule,
+      & .places .rule,
+      & .long-count .rule {
+        font-size: 20px;
+        margin-top: 12px;
+      }
+    }
+  }
+
+  @media (max-width: 355px) {
+    .counting header .title {
+      display: none;
+    }
+    .counting header .reset {
+      margin-left: auto;
+    }
+  }
+  @media (orientation: portrait) and (max-height: 690px),
+    (orientation: landscape) and (max-width: 740px),
+    (orientation: landscape) and (max-height: 359px) {
+    .counting {
+      & .number-actions {
+        position: relative;
+      }
+      & .number-actions > .row {
+        padding-right: 53px;
+      }
+      & .sub {
+        position: absolute;
+        right: 5px;
+        bottom: 6px;
+        width: 44px;
+        height: 40px;
+        min-height: 0;
+        gap: 0;
+        font-size: 0;
+      }
+      & .sub svg {
+        width: 23px;
+        height: 23px;
+      }
+      & .monument-controls .val {
+        font-size: 20px;
+      }
+      & .monument-controls .wide-title {
+        font-size: 18px;
+      }
+      & .row button {
+        font-size: 13px;
+      }
+      & .number-body {
+        gap: 5px 14px;
+        padding-block: 4px;
+      }
+      & .long-count .caps {
+        display: none;
+      }
+      & .number-prompt p {
+        font-size: 13px;
+      }
+    }
+  }
+  @media (orientation: portrait) and (max-height: 620px) {
+    .counting {
+      & .number-prompt .tag,
+      & .box .caps {
+        display: none;
+      }
+      & h1 {
+        font-size: 26px;
+        margin: 2px 0;
+      }
+      & .number-body {
+        gap: 4px;
+        padding-block: 3px;
+      }
+      & .box {
+        padding-top: 6px;
+      }
+      & .number-actions > .row {
+        padding-block: 5px 6px;
+      }
+      & .sub {
+        bottom: 3px;
+      }
+      & .lc-reading {
+        margin: 0 0 4px;
+      }
+    }
+  }
+  @media (orientation: landscape) and (max-width: 640px) {
+    .counting {
+      & header {
+        gap: 5px;
+      }
+      & header nav {
+        padding-inline: 10px;
+        gap: 4px;
+      }
+      & header nav a {
+        font-size: 12px;
+        gap: 5px;
+      }
+      & .number-body {
+        grid-template-columns: 45% minmax(0, 1fr);
+      }
+      & .long-count .number-figure {
+        width: 100%;
+      }
+      & .lc-reading {
+        font-size: 23px;
+      }
+      & .long-count .rule {
+        font-size: 15px;
+      }
+    }
+  }
+  @media (orientation: landscape) and (max-height: 359px) {
+    .counting {
+      & .tag,
+      & .box .caps,
+      & .long-count .caps {
+        display: none;
+      }
+      & .number-body {
+        padding-block: 3px;
+        gap: 3px 14px;
+      }
+      & .box {
+        padding: 6px 9px 0;
+      }
+      & .number-actions > .row {
+        padding-block: 6px;
+      }
+      & .sub {
+        bottom: 3px;
+      }
+      & .lc-reading,
+      & .lc-reading.expanded {
+        font-size: 19px;
+        line-height: 25px;
+        min-height: 25px;
+        margin: 0 0 6px;
+      }
+      & .lc-reading.expanded {
+        font-size: 16px;
+      }
+      & .long-count .number-figure {
+        width: min(100%, 285px);
+      }
+      & .date-pair {
+        margin-top: 4px;
+        padding-top: 4px;
+        font-size: 15px;
+      }
+      & .date-pair small {
+        font-size: 10px;
+      }
+      & .number-figure {
+        width: 155px;
+      }
+      & .places .number-figure {
+        width: min(100%, 260px);
+      }
+      & .tall .number-figure {
+        width: min(100%, 218px);
+      }
+    }
+  }
+}

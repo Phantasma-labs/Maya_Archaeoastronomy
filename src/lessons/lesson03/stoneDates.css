@@ -1,0 +1,90 @@
+.counting .monument-controls .val {
+  font: 43px Georgia;
+  min-height: 50px;
+  white-space: nowrap;
+}
+.counting .monument-controls .wide-title {
+  font-size: 35px;
+  letter-spacing: -1px;
+}
+.counting .stone-dates .lc-unit {
+  display: block;
+  color: theme('colors.maya.cream');
+  border-radius: 18px;
+}
+.counting .stone-dates .lc-unit:hover {
+  color: theme('colors.maya.goldLight');
+}
+.counting .stone-dates .lc-unit:is(:hover, :focus-visible) .stone {
+  outline: 2px solid theme('colors.maya.gold');
+  outline-offset: 4px;
+}
+.counting .stone-dates .try-again .stone {
+  outline: 3px dashed theme('colors.maya.cream');
+  outline-offset: 4px;
+}
+.counting .stone-dates .lit .lc-digit {
+  color: theme('colors.maya.gold');
+}
+.counting .date-turn {
+  display: block;
+}
+.counting .date-pair {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 33px;
+  color: theme('colors.maya.goldLight');
+  font: 46px Georgia;
+}
+.counting .date-pair small {
+  display: block;
+  margin-top: 9px;
+  color: theme('colors.maya.text');
+  font: 600 24px 'Plus Jakarta Sans';
+}
+.counting .date-pair i {
+  height: 76px;
+  margin: 0 42px;
+}
+.counting .date-pair img {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  filter: invert(1) sepia(1) saturate(1.4);
+  mix-blend-mode: screen;
+}
+.counting .date-pair .symbol {
+  font-size: 15px;
+}
+.counting .stone-note strong {
+  display: block;
+  font: 29px Georgia;
+  color: theme('colors.maya.goldLight');
+  margin: 16px 0;
+}
+.counting .stone-note p + p {
+  margin-top: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .counting .stone-dates .date-turn {
+    animation: stone-reading 0.38s var(--delay) backwards;
+  }
+  .counting .stone-dates .lit .stone .incoming-count:after {
+    animation: lc-light 0.5s;
+  }
+  @keyframes stone-reading {
+    from {
+      opacity: 0;
+      transform: translateY(-12px) scale(0.9);
+    }
+    70% {
+      opacity: 1;
+      transform: translateY(2px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

@@ -28,7 +28,8 @@ function uniqueIds(entries, context) {
 
 function asset(url, context) {
   assert.ok(url.startsWith('/assets/'), `${context}: expected a local /assets/ URL: ${url}`);
-  const path = resolve(publicDir, `.${url}`);
+  // Cache versions and fragments belong to the URL, not the filename.
+  const path = resolve(publicDir, `.${url.split(/[?#]/, 1)[0]}`);
   assert.ok(path.startsWith(publicDir + sep), `${context}: URL escapes public directory`);
   const file = statSync(path, { throwIfNoEntry: false });
   assert.ok(file?.isFile() && file.size > 0, `${context}: missing or empty asset ${url}`);
@@ -48,6 +49,12 @@ function timeline(frames, context) {
 }
 
 try {
+  // The projected sunrise and the topic scene use different model versions.
+  const { models, textures, tourTextures } = await server.ssrLoadModule(
+    '/src/lessons/lesson06/config.ts'
+  );
+  for (const url of [...models, ...textures, ...tourTextures]) asset(url, 'Lesson 06 sunrise');
+
   const { LESSON_REGISTRY, getAllLessons, getLessonEntry } = await server.ssrLoadModule(
     '/src/lessons/registry.ts'
   );

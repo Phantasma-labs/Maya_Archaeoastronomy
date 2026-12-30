@@ -1,0 +1,470 @@
+.counting {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100dvh;
+  overflow: auto;
+  background: theme('colors.maya.bg');
+  color: theme('colors.maya.cream');
+  font:
+    600 17px 'Plus Jakarta Sans',
+    sans-serif;
+}
+.number-wrap {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+}
+.number-board {
+  position: absolute;
+  transform-origin: top left;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 1020px 730px at 72% 43%,
+    #344154,
+    #192231 56%,
+    #101522 93%,
+    #0b0f18
+  );
+  font-size: 28px;
+}
+.counting button,
+.counting a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: inherit;
+}
+.counting button:not(:disabled):hover,
+.counting a:hover {
+  color: #ffd96b;
+}
+.counting button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+.counting button:focus-visible,
+.counting a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+.counting header {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 0 36px;
+  font: 30px Georgia;
+  background: theme('colors.maya.surface');
+  border-bottom: 1px solid #d4af3750;
+  height: 72px;
+  position: relative;
+  z-index: 8;
+  white-space: nowrap;
+}
+.counting i {
+  height: 36px;
+  background: #e6dfd390;
+  width: 1px;
+  margin: 0 10px;
+}
+.counting .gold,
+.counting [aria-pressed='true'] {
+  color: theme('colors.maya.gold');
+}
+.counting [aria-pressed='true'] {
+  border-bottom: 3px solid theme('colors.maya.gold');
+  padding: 8px 0 6px;
+}
+.counting header svg {
+  width: 36px;
+  height: 36px;
+}
+.counting header a {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.counting header nav {
+  margin-left: auto;
+  display: flex;
+  gap: 11px;
+}
+.counting header .reset,
+.counting header nav {
+  font: 600 25px 'Plus Jakarta Sans';
+  color: theme('colors.maya.goldLight');
+}
+.counting nav > * {
+  border: 1px solid #d4af3766;
+  border-radius: 40px;
+  padding: 8px 16px;
+  font-size: 23px;
+}
+.counting nav [aria-current] {
+  background: #e4bd4922;
+  border-color: theme('colors.maya.gold');
+  color: #ffe28a;
+}
+.counting aside {
+  position: absolute;
+  top: 160px;
+  left: 80px;
+  width: 527px;
+}
+.counting .tag,
+.counting .caps {
+  color: #dfb940;
+  letter-spacing: 3px;
+  font: 700 22px 'Plus Jakarta Sans';
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.counting .tag svg {
+  width: 34px;
+}
+.counting h1 {
+  font: 94px/0.99 Georgia;
+  letter-spacing: -4px;
+  margin: 25px 0 34px;
+}
+.counting p {
+  font: 600 32px/1.42 'Plus Jakarta Sans';
+  margin: 0;
+  color: #f1eee5;
+}
+.counting em {
+  color: #f3da84;
+  font-style: normal;
+}
+.counting .box {
+  background: linear-gradient(130deg, #1c2435cf, #0f1420cc);
+  padding: 28px 30px;
+  border: 1px solid #d4af3785;
+  border-radius: 28px;
+  margin: 35px 0 25px;
+  box-shadow: 0 22px 55px #0003;
+}
+.counting .row {
+  display: flex;
+  gap: 15px;
+  margin-top: 24px;
+}
+.counting .row button {
+  border: 1.5px solid #d4af37b0;
+  border-radius: 45px;
+  height: 76px;
+  color: theme('colors.maya.goldLight');
+  font: 600 26px 'Plus Jakarta Sans';
+  flex: 1;
+  white-space: nowrap;
+}
+.counting .val {
+  font: 46px Georgia;
+  margin: 12px 0 8px;
+  color: theme('colors.maya.goldLight');
+  display: block;
+  font-size: 58px;
+}
+.counting .box .caps {
+  font-size: 19px;
+}
+.counting .sub {
+  font: 600 24px 'Plus Jakarta Sans';
+  color: #e6dfd3;
+  text-align: center;
+  margin-top: 25px;
+  width: 100%;
+}
+.counting section {
+  position: absolute;
+  left: 652px;
+  width: 1190px;
+  top: 72px;
+  height: 1008px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.counting .stone {
+  position: relative;
+  background:
+    linear-gradient(125deg, #dee7c933, #07192178),
+    var(--tex) var(--pos, 50% 50%) / 920px,
+    #627d7c;
+  background-blend-mode: normal, multiply, normal;
+  box-shadow:
+    inset 1px 2px 3px #fff9,
+    inset -3px -5px 6px #071311bb,
+    inset 0 0 34px #09171099,
+    0 4px 0 #384b48,
+    0 11px 0 #213230,
+    0 14px 2px #0a1516,
+    0 33px 34px #0009;
+  border-radius: 30px;
+  display: grid;
+  place-items: center;
+}
+.counting .stone:before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 3px solid #16232099;
+  box-shadow:
+    0 2px 1px #eee6,
+    inset 0 2px 1px #d7fff744;
+  border-radius: 20px;
+}
+.counting .stone:after {
+  content: '';
+  position: absolute;
+  inset: 23px;
+  border: 2px solid #ffdd8099;
+  border-radius: 14px;
+  border-color: #d6b66677;
+}
+.counting .symbol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.31em;
+  filter: drop-shadow(0.025em 0.085em 0.04em #000b);
+  font-size: 71px;
+}
+.counting .dots {
+  display: flex;
+  gap: 0.26em;
+}
+.counting .dot,
+.counting .bar {
+  background:
+    radial-gradient(ellipse at 33% 19%, #fff5be, #ebbc58 50%, #9a5b16 85%),
+    var(--tex) center/620px;
+  background-blend-mode: multiply;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  box-shadow:
+    inset 1px 2px 3px #fff8,
+    0 0.07em 0 #553a11,
+    0 0.1em 0.08em #160d0b88;
+}
+.counting .bar {
+  width: 5.12em;
+  height: 0.89em;
+  border-radius: 0.3em;
+  background:
+    linear-gradient(170deg, #fff0a7, #edbd5f 54%, #b07826),
+    var(--tex) center/620px;
+  background-blend-mode: multiply;
+  box-shadow:
+    inset 1px 3px 4px #fff9,
+    inset -2px -6px 6px #85481288,
+    0 0.065em 0 #623818,
+    0 0.1em 0.1em #21190777;
+}
+.counting .shell {
+  width: 4.6em;
+  color: #ffda7a;
+  stroke-width: 6;
+  fill: none;
+  stroke-linecap: round;
+  filter: drop-shadow(0 3px 0 #a6732c);
+}
+.counting .rule {
+  display: flex;
+  align-items: center;
+  width: 94%;
+  gap: 24px;
+  font: 34px Georgia;
+  color: theme('colors.maya.goldLight');
+  margin-top: 63px;
+}
+.counting .rule:before,
+.counting .rule:after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #c49937);
+}
+.counting .rule:after {
+  transform: rotate(180deg);
+}
+.counting section h2 {
+  font: 54px Georgia;
+  margin-bottom: 40px;
+}
+.counting .medal {
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #192435,
+    #101623 67%,
+    #a07f38 67.3%,
+    #ffdfa0 67.7%,
+    #0d1017 68%
+  );
+  box-shadow:
+    0 38px 60px #0009,
+    inset 0 0 0 3px #dbb751;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.counting .medal .stone {
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+}
+.counting .medal .stone:after,
+.counting .medal .stone:before {
+  border-radius: 50%;
+}
+.counting .tick {
+  position: absolute;
+  top: 21px;
+  left: 319px;
+  width: 2px;
+  height: 14px;
+  background: #c29d53;
+  transform-origin: 1px 299px;
+}
+.counting header i {
+  margin: 0 5px;
+}
+.counting aside p {
+  min-height: 136px;
+}
+.counting .sub svg {
+  color: theme('colors.maya.gold');
+}
+.counting .merge {
+  position: relative;
+}
+.counting .five {
+  display: none;
+}
+.counting .solved .medal:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 4px #ffdb76,
+    0 0 75px #f4b13b55;
+}
+.counting dialog {
+  margin: auto;
+  width: min(92vw, 460px);
+  background: theme('colors.maya.surface');
+  border: 1px solid theme('colors.maya.gold');
+  padding: 24px;
+  border-radius: 20px;
+  color: inherit;
+  text-align: center;
+}
+.counting dialog::backdrop {
+  background: #090b10cc;
+}
+.counting dialog .shell {
+  width: 120px;
+  margin: 0 auto 24px;
+}
+.counting dialog h2 {
+  font: 29px Georgia;
+  color: theme('colors.maya.goldLight');
+  margin-bottom: 16px;
+}
+.counting dialog p {
+  font-size: 18px;
+}
+.counting dialog .row button {
+  height: 48px;
+  font-size: 17px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .counting .land {
+    animation: piece-land 0.42s;
+  }
+  .counting .merge .bar {
+    animation: make-bar 0.65s;
+  }
+  .counting .five {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    gap: 0.12em;
+    opacity: 0;
+    animation: five-dots 0.65s;
+  }
+  .counting .five .dot {
+    flex: none;
+    width: 0.9em;
+    height: 0.9em;
+  }
+  .counting .five .dot:last-child {
+    animation: piece-land 0.28s;
+  }
+  .counting .solved .medal:before {
+    animation: gold-glow 0.65s;
+  }
+}
+@keyframes piece-land {
+  0% {
+    transform: translateY(-0.85em) scale(0.82);
+    opacity: 0;
+  }
+  54% {
+    transform: translateY(0.05em) scale(1.04);
+    opacity: 1;
+  }
+  76% {
+    transform: translateY(-0.085em);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes make-bar {
+  0%,
+  43% {
+    opacity: 0;
+    transform: scaleY(0.12);
+  }
+  55% {
+    opacity: 1;
+    transform: scaleY(0.65);
+  }
+  80% {
+    transform: scaleY(1.09);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes five-dots {
+  0%,
+  44% {
+    opacity: 1;
+  }
+  53%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes gold-glow {
+  from {
+    opacity: 0;
+  }
+}

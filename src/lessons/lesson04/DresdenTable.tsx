@@ -1,18 +1,18 @@
 import React from 'react';
+import { DRESDEN_INTERVALS, MAYA_VENUS_CYCLE as CYCLE } from '../../core/astro/venus';
 import { CALENDAR_ROUND } from '../../core/calendar/maya';
 
 /** The Dresden Codex canonical intervals, in days (sum = 584). */
 const DRESDEN_PHASES = [
-  { key: 'morning', label: 'Morning star', days: 236, color: '#f3e5ab', text: '#090b10' },
-  { key: 'superior', label: 'Absent (superior)', days: 90, color: '#2a3550', text: '#a39e93' },
-  { key: 'evening', label: 'Evening star', days: 250, color: '#d4af37', text: '#090b10' },
-  { key: 'inferior', label: 'Absent (inferior)', days: 8, color: '#2a3550', text: '#a39e93' }
+  { key: 'morning', label: 'Morning star', color: '#f3e5ab', text: '#090b10' },
+  { key: 'superior', label: 'Absent (superior)', color: '#2a3550', text: '#a39e93' },
+  { key: 'evening', label: 'Evening star', color: '#d4af37', text: '#090b10' },
+  { key: 'inferior', label: 'Absent (inferior)', color: '#2a3550', text: '#a39e93' }
 ] as const;
 
 /** Typical modern durations of the same four phases — vary from cycle to cycle. */
 const MODERN_PHASES = [263, 50, 263, 8] as const;
 
-const CYCLE = 584;
 const fmt = (n: number) => n.toLocaleString('en-US');
 
 const PhaseBar: React.FC<{
@@ -86,7 +86,7 @@ export const DresdenTable: React.FC<DresdenTableProps> = ({ cycles }) => {
       <PhaseBar
         title="Dresden Codex (canonical)"
         note="236 + 90 + 250 + 8 = 584"
-        days={DRESDEN_PHASES.map((p) => p.days)}
+        days={DRESDEN_INTERVALS}
       />
       <PhaseBar
         title="Typical modern durations"

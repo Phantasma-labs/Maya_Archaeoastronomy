@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Clock } from 'lucide-react';
 import { getLessonEntry } from '../lessons/registry';
 
@@ -29,6 +29,7 @@ const BackToCatalog: React.FC = () => (
 export const LessonRoute: React.FC = () => {
   const { lessonId = '01' } = useParams<{ lessonId: string }>();
   const entry = getLessonEntry(lessonId);
+  const [params] = useSearchParams();
 
   if (!entry) {
     return (
@@ -62,7 +63,9 @@ export const LessonRoute: React.FC = () => {
 
   return (
     <Suspense fallback={null}>
-      {entry.kind === 'scene' ? (
+      {entry.Opening && !params.has('topic') && !params.has('step') ? (
+        <entry.Opening key={entry.config.id} />
+      ) : entry.kind === 'scene' ? (
         <SceneLessonPage key={entry.config.id} entry={entry} />
       ) : (
         <InstrumentLessonPage key={entry.config.id} entry={entry} />

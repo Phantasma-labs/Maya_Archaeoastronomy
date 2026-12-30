@@ -1,0 +1,200 @@
+.counting .lc-reading {
+  font: 70px Georgia;
+  letter-spacing: 4px;
+  color: theme('colors.maya.goldLight');
+  margin: 12px 0 28px;
+}
+.counting .lc-stones {
+  display: flex;
+  gap: 18px;
+  margin: 28px 0 50px;
+}
+.counting .lc-unit {
+  width: 211px;
+  font: 37px Georgia;
+  position: relative;
+}
+.counting .lc-unit small {
+  font: 600 22px 'Plus Jakarta Sans';
+  color: theme('colors.maya.text');
+  display: block;
+  margin-top: 9px;
+}
+.counting .lc-unit .stone {
+  height: 279px;
+  margin: 28px 0;
+  border-radius: 22px;
+}
+.counting .lc-unit .stone:before {
+  inset: 10px;
+  border-radius: 15px;
+}
+.counting .lc-unit .stone:after {
+  inset: 16px;
+  border-radius: 12px;
+}
+.counting .lc-unit .symbol {
+  font-size: 28px;
+}
+.counting .lc-digit {
+  font: 65px Georgia;
+  display: grid;
+  color: theme('colors.maya.goldLight');
+}
+.counting .lc-unit .incoming-count,
+.counting .lc-unit .outgoing {
+  grid-area: 1/1;
+}
+.counting .long-count .rule {
+  margin: 0;
+}
+.counting .lc-controls .large-count {
+  font-size: 45px;
+}
+.counting .lc-unit .outgoing {
+  display: none;
+}
+.counting .lc-unit .stone:before {
+  box-shadow:
+    0 2px 1px #eee6,
+    inset 0 2px 1px #d7fff744;
+}
+.counting .lc-unit .stone .incoming-count:after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 3px solid #ffdc7a;
+  border-radius: 28px;
+  box-shadow: 0 0 38px #ffb02a66;
+  opacity: 0;
+  pointer-events: none;
+}
+.counting .lit .stone .incoming-count:after {
+  opacity: 1;
+}
+.counting .lc-help dl {
+  margin: 15px 0;
+}
+.counting .lc-help dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px;
+  border-bottom: 1px solid theme('colors.maya.gold / 30%');
+}
+.counting .lc-help dt {
+  color: theme('colors.maya.goldLight');
+}
+@media (prefers-reduced-motion: no-preference) {
+  .counting .rolling .outgoing {
+    display: block;
+    opacity: 0;
+    animation: lc-leave 0.42s var(--delay) backwards;
+  }
+  .counting .rolling .incoming-count .symbol,
+  .counting .rolling .lc-digit .incoming-count {
+    animation: lc-arrive 0.5s calc(var(--delay) + 0.22s) backwards;
+  }
+  .counting .rolling .lc-digit .incoming-count {
+    animation-timing-function: ease-out;
+  }
+  .counting .rolling .stone .incoming-count:after {
+    animation: lc-pulse 0.78s var(--delay) backwards;
+  }
+  .counting .rolling.lit .stone .incoming-count:after {
+    animation-name: lc-light;
+  }
+  .counting .rolling .stone:after {
+    animation: lc-flare 0.75s var(--delay) backwards;
+  }
+  .counting .rolling:not(:first-child):before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -34px;
+    width: 54px;
+    height: 5px;
+    background: theme('colors.maya.goldLight');
+    box-shadow: 0 0 20px 6px #ffbd4488;
+    z-index: 1;
+    border-radius: 100%;
+    opacity: 0;
+    animation: lc-trail 0.38s calc(var(--delay) + 0.32s);
+  }
+  .counting .lc-stones:not(.backward) .rolling:not(.rolling ~ .rolling):before {
+    display: none;
+  }
+  .counting .backward .rolling:before {
+    left: auto;
+    right: -34px;
+    animation-direction: reverse;
+  }
+  .counting .backward .rolling:last-child:before {
+    display: none;
+  }
+}
+@keyframes lc-leave {
+  0%,
+  16% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.24);
+  }
+}
+@keyframes lc-arrive {
+  0% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lc-light {
+  from {
+    opacity: 0;
+  }
+  45%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes lc-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  72% {
+    opacity: 1;
+  }
+}
+@keyframes lc-flare {
+  0%,
+  100% {
+    background: transparent;
+  }
+  50% {
+    background: #ffdc7a33;
+  }
+}
+@keyframes lc-trail {
+  0% {
+    opacity: 0;
+    transform: translateX(27px) scaleX(0.3);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-27px) scaleX(0.3);
+  }
+}

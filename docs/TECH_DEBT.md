@@ -7,6 +7,23 @@ history.
 
 ## Active issues (2026-09-01)
 
+### P1 — High · V2 classroom review
+
+- **V2-12 — Classroom privacy.** Live RUM beacon and birthday/age prompts. Remove telemetry and use fictional inputs before classroom rollout. See REVIEW_V2.md.
+- **V2-13 — Access.** Whole-app viewport floor excludes portrait tablets. No equivalent lesson path on WebGL failure or in Spanish.
+  - **2026-12-28 retest.** The catalog and openings 02–06 now work below the floor. Opening 01 and legacy topic routes still use the 960 × 540 guard. The primary start link leads to an English-only warning with no in-app exit on phones. See [whole-site review](SITE_REVIEW.md).
+  - **Lesson 01 mobile A.** The registered opening now includes the live temple and all four Architecture chapters on phones. Legacy topic and step links still use the guard.
+- **V2-14 — Evidence.** Reconcile 01 duplicate claims and catalog, distinguish computed from inscribed dates in 03 and idealized sightlines in 06. Verify asset permissions before reuse.
+
+### P2 — Medium · V2 classroom review
+
+- **V2-17 — First Architecture transition.** The first portrait entry showed a 243 ms gap between WebGL draws on the local Intel UHD test. The entry includes a static dissolve. Profile shader startup, loading and compositing on school hardware before assuming this represents visible jank. Keep demand rendering at rest.
+
+- **V2-16 — Touch navigation.** At 1024 × 768 the forward link is 25 CSS px tall on 01, 02, 03 and 05. Increase tap areas and verify both languages without wrapping the header.
+
+- **V2-15 — 06 render cost and occlusion.** Repeated vegetation, same-sky filtering and plan overlap need profiling and composition tests before lifting hold.
+  - **Lesson 06 mobile A, first temple visit.** Local production Chrome at 390 × 844 and 844 × 390 recorded a longest interval of 125 ms and 111 ms respectively between frames with WebGL draws on first entry. About 900 KB of detail assets load on demand. Check the first entry on a physical school device before changing preload policy. The interval includes setup and does not identify a GPU bottleneck.
+
 ### P3 — Low
 
 - **V3-1 — Landing thumbnails for lessons 02–05 are generated SVG, not rendered art.**

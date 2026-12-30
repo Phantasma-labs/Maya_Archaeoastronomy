@@ -1,0 +1,569 @@
+.ux-board header nav svg,
+.ux-phone,
+.ux-board:not(.ux-quiz) .ux-directions {
+  display: none;
+}
+.ux-frame {
+  display: contents;
+}
+@media (max-width: 960px), (max-height: 539px), (orientation: portrait) {
+  .ux-board {
+    --pad: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --menu: calc(74px + env(safe-area-inset-bottom));
+    --light: theme('colors.maya.goldLight');
+    --gold: theme('colors.maya.gold');
+    --ink: theme('colors.maya.surface');
+    --head: 52px;
+    --button: 44px;
+    --panel: 16px;
+    --gap: 12px;
+    --action: 50px;
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: 100dvh;
+    overflow: clip;
+    background: radial-gradient(ellipse at 48% 40%, #25334c, #101827 62%, #090f19);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--head) minmax(min-content, 1fr) min(60.75vw, 36dvh) minmax(
+        min-content,
+        1fr
+      );
+    padding-bottom: var(--menu);
+    & header {
+      position: static;
+      grid-area: 1/1/2/-1;
+      height: 100%;
+      padding: 0 var(--pad);
+      gap: 7px;
+      font-size: 16px;
+    }
+    & header strong {
+      margin-right: auto;
+    }
+    & header i {
+      height: 21px;
+    }
+    & header svg {
+      width: 21px;
+      height: 21px;
+    }
+    & header > button {
+      min-height: 42px;
+      min-width: 30px;
+    }
+    & header [aria-pressed='true'] {
+      text-underline-offset: 5px;
+    }
+    & header > a {
+      min-width: 26px;
+    }
+    & header nav + i,
+    & header b,
+    & .ux-shade,
+    & .ux-temple-shade,
+    & .ux-marker,
+    & .ux-copy:not(.ux-question),
+    & .ux-temples button:is(:first-child, :last-child),
+    & .ux-temples span,
+    & .ux-temple-copy p + p,
+    & output,
+    & .ux-rail:after,
+    & .ux-track button:after {
+      display: none;
+    }
+    & header nav {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 5;
+      height: var(--menu);
+      padding: 6px var(--pad) calc(8px + env(safe-area-inset-bottom));
+      background: var(--ink);
+      border-top: 1px solid theme('colors.maya.gold / 30%');
+      gap: 4px;
+    }
+    & header nav button {
+      height: 100%;
+      flex: 1;
+      flex-direction: column;
+      font-size: 13px;
+      color: inherit;
+      gap: 4px;
+      padding: 0;
+      border-radius: 14px;
+      border-color: transparent;
+    }
+    & header nav [aria-current] {
+      color: var(--light);
+      border-color: var(--gold);
+    }
+    & header nav svg {
+      display: block;
+      width: 23px;
+      height: 23px;
+    }
+    & .ux-phone,
+    &:not(.ux-quiz) .ux-directions {
+      display: block;
+    }
+    & .ux-temple-copy {
+      display: contents;
+    }
+    & .ux-intro,
+    & .ux-question,
+    & .ux-temple-copy > div {
+      grid-area: 2/1;
+      align-self: center;
+      position: relative;
+      inset: auto;
+      width: auto;
+      margin: 14px calc(var(--pad) + 5px);
+      z-index: 1;
+      pointer-events: none;
+    }
+    & .ux-intro div,
+    & .ux-copy div,
+    & .ux-temple-copy span,
+    & .ux-controls small {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 1.35px;
+      font: 700 11px 'Plus Jakarta Sans';
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    & .ux-intro svg,
+    & .ux-copy svg {
+      width: 17px;
+      height: 17px;
+    }
+    & .ux-temple-copy span:before {
+      content: '✦';
+    }
+    & .ux-intro h1,
+    & .ux-question h1,
+    & .ux-temple-copy h1 {
+      font: bold clamp(30px, 10vw, 48px) / 1.05 Georgia;
+      letter-spacing: -0.045em;
+      margin: 9px 0;
+    }
+    & .ux-temple-copy h1 {
+      font-size: clamp(24px, 8.2vw, 42px);
+    }
+    & .ux-intro p,
+    & .ux-question p,
+    & .ux-temple-copy p {
+      font-size: clamp(15px, 4vw, 19px);
+      line-height: 1.42;
+      max-width: none;
+      text-wrap: pretty;
+      color: inherit;
+      margin: 0;
+    }
+    /* Keep the full east horizon in frame. The direction labels share the
+observer's 16:9 projection, including when the lightweight view is active. */
+    & .ux-frame,
+    & .ux-directions {
+      display: block;
+      position: relative;
+      grid-area: 3/1;
+      place-self: center;
+      height: 100%;
+      width: auto;
+      aspect-ratio: 16/9;
+      inset: auto;
+      pointer-events: none;
+    }
+
+    /* Reserve the closer shot's resolution once. Resizing the canvas during
+travel would reallocate its drawing buffer and restart the camera effect. */
+    & .ux-view {
+      width: 135%;
+      aspect-ratio: 16/9;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%) scale(calc(1 / 1.35));
+      mask-image: linear-gradient(transparent, black 23%, black 81%, transparent);
+    }
+    &.ux-visit .ux-view {
+      transform: translate(-38%, -50%);
+      mask-image: linear-gradient(transparent, black 13%, black 84%, transparent);
+    }
+    & .ux-directions span {
+      top: 75%;
+      border-radius: 22px;
+      padding: 4px 10px;
+      font: 600 clamp(12px, 3.3vw, 16px) 'Plus Jakarta Sans';
+      white-space: nowrap;
+    }
+    & .ux-directions span:before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      height: 15px;
+      border-left: 1px solid var(--light);
+    }
+    & .ux-controls,
+    & .ux-note,
+    & .ux-temple-copy button,
+    & svg.ux-locator {
+      grid-area: 4/1;
+      place-self: center stretch;
+      position: relative;
+      inset: auto;
+      margin-inline: var(--pad);
+      width: auto;
+    }
+    & .ux-controls {
+      background: linear-gradient(130deg, #1b2132, #101420);
+      border-radius: 18px;
+      height: auto;
+      padding: 14px var(--panel);
+      gap: 8px;
+      margin-block: var(--gap) calc(var(--gap) + var(--action));
+    }
+    & .ux-note,
+    & .ux-temple-copy button {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      min-height: var(--action);
+      font: 600 14px 'Plus Jakarta Sans';
+      color: var(--light);
+      background: none;
+      border: none;
+      filter: none;
+      translate: 0 65px;
+      padding: 0;
+    }
+    & .ux-note svg,
+    & .ux-temple-copy button svg,
+    & .ux-answers svg {
+      height: 21px;
+      width: 21px;
+      color: var(--gold);
+    }
+    & .ux-sun-controls {
+      display: grid;
+      grid-template-columns: var(--button) 1fr;
+      gap: 5px 30px;
+      padding-right: calc(var(--panel) + 14px);
+    }
+    & .ux-reading {
+      grid-column: 1/-1;
+    }
+    & .ux-reading small {
+      font-size: 10.5px;
+      letter-spacing: 1px;
+    }
+    & .ux-reading b {
+      display: block;
+      margin-top: 4px;
+      font: bold 25px/1.1 Georgia;
+      color: var(--light);
+    }
+    & .ux-play {
+      width: var(--button);
+      height: var(--button);
+    }
+    & .ux-play svg {
+      width: 19px;
+      height: 19px;
+    }
+    & .ux-track {
+      height: 58px;
+    }
+    & .ux-track button {
+      top: 0;
+      height: 27px;
+      width: 43px;
+      font-size: 13px;
+    }
+    & .ux-rail {
+      top: 36px;
+      height: 5px;
+      border-radius: 8px;
+    }
+    & input {
+      top: 27px;
+      height: 27px;
+      left: -12px;
+      width: calc(100% + 24px);
+    }
+    & input::-webkit-slider-thumb {
+      width: 24px;
+      height: 24px;
+    }
+    & input::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+    }
+    & .ux-temples {
+      padding-top: 78px;
+    }
+    & svg.ux-locator {
+      z-index: 1;
+      justify-self: center;
+      width: min(67vw, 244px);
+      margin: 0;
+      translate: 0 calc(-0.5 * (var(--action) + var(--button)));
+      font-size: 10px;
+    }
+    & .ux-temples button,
+    & .ux-answers button,
+    & .ux-answers a {
+      min-height: var(--button);
+      font-size: 14px;
+      padding: 0 4px;
+      border-radius: 32px;
+    }
+    & .ux-temples button,
+    & .ux-answers button:not(.ux-again) {
+      width: auto;
+      flex: 1;
+      background: transparent;
+    }
+    & .ux-temples button[aria-pressed='true'] {
+      background: var(--light);
+      color: var(--ink);
+    }
+    & .ux-answers {
+      flex-wrap: wrap;
+      margin-block: var(--gap);
+      padding-block: 20px;
+    }
+    & .ux-answers small {
+      width: 100%;
+      margin-bottom: 6px;
+    }
+    & .ux-answers button:last-child {
+      flex: 1.32;
+    }
+    & .ux-answers .ux-again {
+      flex: 1;
+      gap: 8px;
+    }
+    & .ux-answers a svg {
+      color: inherit;
+    }
+    & dialog {
+      padding: 20px;
+      max-height: 92dvh;
+      overflow: auto;
+    }
+  }
+  @media (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+    .ux-board .ux-view {
+      transition: transform 2.45s cubic-bezier(0.4, 0, 0.3, 1);
+    }
+  }
+  @media (orientation: portrait) and (max-height: 820px) {
+    .ux-board {
+      --gap: 5px;
+      --action: 44px;
+      grid-template-rows: var(--head) auto min(60.75vw, 34dvh) auto;
+      & .ux-controls {
+        margin-block: var(--gap) calc(var(--gap) + var(--action));
+      }
+      & .ux-answers {
+        margin-block: var(--gap);
+      }
+      & .ux-intro,
+      & .ux-temple-copy > div,
+      & .ux-question {
+        margin-block: 10px;
+      }
+    }
+  }
+  @media (orientation: portrait) and (max-height: 700px) {
+    .ux-board {
+      --head: 46px;
+      --menu: calc(62px + env(safe-area-inset-bottom));
+      --action: 38px;
+      --button: 40px;
+      grid-template-rows: var(--head) auto min(60.75vw, 32dvh) auto;
+      & .ux-intro h1,
+      & .ux-temple-copy h1,
+      & .ux-question h1 {
+        font-size: 27px;
+        margin: 5px 0;
+      }
+      & .ux-intro p,
+      & .ux-temple-copy p,
+      & .ux-question p {
+        font-size: 14px;
+      }
+      & .ux-sun-controls {
+        padding-block: 8px;
+      }
+      & .ux-reading b {
+        font-size: 22px;
+      }
+      & .ux-note {
+        translate: 0 60px;
+      }
+    }
+  }
+  @media (max-width: 375px) {
+    .ux-board {
+      --pad: 11px;
+      --panel: 12px;
+      & header {
+        font-size: 14px;
+        gap: 4px;
+      }
+      & header nav button {
+        font-size: 12px;
+      }
+      & .ux-track button {
+        font-size: 12px;
+        width: 38px;
+      }
+    }
+  }
+  @media (orientation: landscape) {
+    .ux-board {
+      --head: 44px;
+      --menu: calc(54px + env(safe-area-inset-bottom));
+      --button: 36px;
+      --panel: 13px;
+      --gap: 5px;
+      --action: 36px;
+      grid-template-columns: 40% 60%;
+      grid-template-rows: var(--head) auto auto;
+      & header nav {
+        padding-block: 5px calc(5px + env(safe-area-inset-bottom));
+      }
+      & header nav button {
+        flex-direction: row;
+        gap: 9px;
+        font-size: 14px;
+      }
+      & .ux-intro,
+      & .ux-question,
+      & .ux-temple-copy > div {
+        margin: 5px 6px 5px var(--pad);
+        align-self: end;
+      }
+      & .ux-intro div,
+      & .ux-question div,
+      & .ux-temple-copy span,
+      & .ux-controls small {
+        font-size: 10px;
+      }
+      & .ux-intro h1,
+      & .ux-question h1,
+      & .ux-temple-copy h1 {
+        font-size: clamp(21px, 3.3vw, 32px);
+        margin: 5px 0;
+      }
+      & .ux-intro p,
+      & .ux-question p,
+      & .ux-temple-copy p {
+        font-size: clamp(13px, 1.65vw, 16px);
+        line-height: 1.33;
+      }
+      & .ux-frame,
+      & .ux-directions {
+        grid-area: 2/2/-1/3;
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: min(60vw, calc((100dvh - var(--head) - var(--menu)) * 16 / 9));
+        height: auto;
+      }
+      & .ux-view,
+      &.ux-visit .ux-view {
+        width: 100%;
+        transform: none;
+        inset: 0;
+        mask-image: linear-gradient(to right, transparent, black 11%);
+      }
+      & .ux-frame {
+        background: none;
+      }
+      & .ux-directions span {
+        font-size: 13px;
+        top: 77%;
+      }
+      & .ux-controls,
+      & .ux-note,
+      & .ux-temple-copy button,
+      & svg.ux-locator {
+        grid-area: 3/1;
+        align-self: start;
+        margin-right: 6px;
+      }
+      & .ux-controls {
+        border-radius: 14px;
+        padding-block: 9px;
+      }
+      & .ux-sun-controls {
+        gap: 3px 26px;
+      }
+      & .ux-track {
+        height: 50px;
+      }
+      & .ux-track button {
+        font-size: 12px;
+        width: 38px;
+        height: 24px;
+      }
+      & .ux-rail {
+        top: 31px;
+      }
+      & input {
+        top: 24px;
+        height: 24px;
+      }
+      & .ux-reading b {
+        font-size: 20px;
+        margin-top: 2px;
+      }
+      & .ux-note,
+      & .ux-temple-copy button {
+        translate: 0 115px;
+        font-size: 13px;
+      }
+      & svg.ux-locator {
+        translate: 0 13px;
+        width: 202px;
+        margin-right: 0;
+      }
+      & .ux-temples {
+        padding-top: 59px;
+      }
+      & .ux-answers {
+        padding-block: 15px;
+      }
+      & .ux-answers button,
+      & .ux-temples button {
+        font-size: 13px;
+      }
+    }
+  }
+  @media (orientation: landscape) and (max-width: 740px) {
+    .ux-board {
+      --pad: 10px;
+      --panel: 9px;
+      & .ux-sun-controls {
+        column-gap: 20px;
+      }
+      & .ux-track button {
+        font-size: 11px;
+        width: 34px;
+      }
+      & .ux-controls {
+        gap: 4px;
+      }
+      & .ux-sun-controls {
+        gap: 3px 20px;
+      }
+      & .ux-answers button,
+      & .ux-temples button {
+        font-size: 12px;
+      }
+    }
+  }
+}

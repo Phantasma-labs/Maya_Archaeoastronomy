@@ -1,0 +1,562 @@
+.venus-table {
+  display: contents;
+}
+.venus-board.codex-view {
+  & aside {
+    top: 8.8542cqw;
+  }
+  @media (min-width: 960px) and (min-height: 540px) {
+    & h1 {
+      font-size: 4.7396cqw;
+    }
+  }
+  & .box {
+    position: relative;
+  }
+  & .codex-play {
+    min-width: 44px;
+    min-height: 44px;
+    position: absolute;
+    right: 1.25cqw;
+    top: 2.5cqw;
+    width: 3.3333cqw;
+    height: 3.3333cqw;
+    color: theme('colors.maya.goldLight');
+    border-radius: 50%;
+    border: 1px solid theme('colors.maya.goldDark');
+  }
+  & .codex-play svg {
+    min-width: 20px;
+    min-height: 20px;
+    width: 1.6146cqw;
+    height: 1.6146cqw;
+  }
+  & .codex-play:hover {
+    background: theme('colors.maya.surfaceHover');
+  }
+  & .footnote {
+    bottom: 2.2917cqw;
+  }
+  & .codex {
+    position: absolute;
+    width: 59.8958cqw;
+    left: 35.7813cqw;
+    top: 4.8438cqw;
+    height: 48.75cqw;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  & h2#codex-title {
+    font: 3.3333cqw Georgia;
+    letter-spacing: -2px;
+    margin: 0.9375cqw 0 2.9688cqw;
+  }
+  & .strips {
+    display: flex;
+    gap: 1.25cqw;
+  }
+  & .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 13.5417cqw;
+    align-items: center;
+  }
+  & .tablet {
+    /* Reuse the rasterized limestone and bevels while the count changes. */
+    will-change: opacity;
+    position: relative;
+    background:
+      linear-gradient(125deg, #dee7c933, #07192178),
+      var(--stone) center/47.9167cqw,
+      #627d7c;
+    background-blend-mode: normal, multiply, normal;
+    box-shadow:
+      inset 1px 2px 0.1563cqw #fff9,
+      inset -0.1563cqw -0.2604cqw 0.3125cqw #071311bb,
+      inset 0 0 1.7708cqw #09171099,
+      0 0.2083cqw 0 #384b48,
+      0 0.5729cqw 0 #213230,
+      0 0.7292cqw 2px #0a1516,
+      0 1.7188cqw 1.7708cqw #0009;
+    border-radius: 1.3542cqw;
+    display: grid;
+    place-items: center;
+    color: #ffe39a;
+    transition:
+      opacity 0.26s,
+      transform 0.26s;
+  }
+  & .tablet[data-lit='false'] {
+    opacity: 0.46;
+    transform: translateY(0.3125cqw);
+  }
+  & .tile:hover .tablet,
+  & .tile:focus-visible .tablet {
+    transform: translateY(-0.3125cqw);
+    opacity: 1;
+  }
+  & .tile .tablet {
+    width: 100%;
+    aspect-ratio: 260/257;
+    margin-bottom: 1.9792cqw;
+  }
+  & .tile .tablet:before {
+    content: '';
+    position: absolute;
+    inset: 5.4%;
+    border: 0.1563cqw solid #16232099;
+    box-shadow:
+      0 2px 1px #eee6,
+      inset 0 2px 1px #d7fff744;
+    border-radius: 9%;
+  }
+  & .tile .tablet:after {
+    content: '';
+    position: absolute;
+    inset: 9%;
+    border: 2px solid #ffdd8099;
+    border-radius: 7%;
+  }
+  & .tablet svg {
+    width: 66.5%;
+    filter: drop-shadow(0 0.2604cqw 2px #130e08b0);
+  }
+  & .incision {
+    stroke: #223230;
+  }
+  & .tile strong {
+    font: 2.0313cqw Georgia;
+    height: 2.9688cqw;
+  }
+  & .amount {
+    font: 3.2292cqw Georgia;
+    margin-top: 1.1458cqw;
+    color: #ffe492;
+  }
+  & small {
+    font: 600 1.3021cqw 'Plus Jakarta Sans';
+    color: theme('colors.maya.text');
+  }
+  & .barline {
+    display: flex;
+    gap: 0.2083cqw;
+    height: 1.1458cqw;
+    width: 57.5cqw;
+    border-radius: 1.0417cqw;
+    overflow: hidden;
+    margin: 1.8229cqw 0 2.2396cqw;
+  }
+  & .barline div,
+  & .round-track {
+    background: theme('colors.maya.surfaceHover');
+  }
+  & .barline span,
+  & .round-track span {
+    display: block;
+    height: 100%;
+    background: #f2d98a;
+    transform-origin: left;
+    transition: transform 0.6s ease-out;
+  }
+  & .barline div:nth-child(even) span {
+    background: #648391;
+  }
+  & .barline div:nth-child(3) span {
+    background: #dc9950;
+  }
+  & .chain {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    gap: 0.625cqw;
+    width: 53.6458cqw;
+    margin: 0.4167cqw 0 2.1875cqw;
+  }
+  & .chain .tablet {
+    aspect-ratio: 1.065;
+    border-radius: 0.5208cqw;
+    box-shadow:
+      inset 0 2px 2px #fff8,
+      inset 0 -0.2083cqw 0.3125cqw #12181188,
+      0 0.3125cqw 0 #182323,
+      0 0.5208cqw 0.625cqw #0007;
+    font-size: 1.5104cqw;
+    text-shadow: 0 0.1563cqw 0.1563cqw #191600;
+  }
+  & .chain [data-lit='false'] {
+    opacity: 0.24;
+    transform: none;
+  }
+  & .rounds {
+    display: flex;
+    gap: 1.1458cqw;
+    width: 53.6458cqw;
+    margin-bottom: 1.7708cqw;
+  }
+  & .rounds > div {
+    font: 1.875cqw Georgia;
+    flex: 1;
+  }
+  & .round-track {
+    height: 0.2604cqw;
+    margin-bottom: 0.9375cqw;
+  }
+  & .round-track span {
+    transition-duration: 80ms;
+    background: theme('colors.maya.gold');
+  }
+  & .rounds small {
+    display: block;
+    font-size: 1.1979cqw;
+    margin-top: 0.3646cqw;
+  }
+  & .sum {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 94%;
+    gap: 1.25cqw;
+    font: 1.9271cqw Georgia;
+    color: theme('colors.maya.goldLight');
+  }
+  & .sum:before,
+  & .sum:after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, theme('colors.maya.goldDark'));
+  }
+  & .sum:after {
+    transform: rotate(180deg);
+  }
+}
+.venus-board.codex-view {
+  & .final-check {
+    width: 27.6042cqw;
+    min-height: 44px;
+    margin-top: 0.4cqw;
+    padding: 6px;
+    border-radius: 40px;
+    background: theme('colors.maya.goldLight');
+    color: theme('colors.maya.surface');
+    font-size: max(14px, 1.2cqw);
+    gap: 8px;
+  }
+  & .final-check:hover {
+    background: theme('colors.maya.cream');
+  }
+  & .final-check svg {
+    width: 20px;
+  }
+  & dialog.venus-quiz {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(94vw, 560px);
+    max-height: 94dvh;
+    padding: clamp(16px, 3vw, 30px);
+    text-align: center;
+    font-size: clamp(15px, 1.4vw, 18px);
+    border-color: theme('colors.maya.gold');
+  }
+  & .venus-quiz::backdrop {
+    background: rgb(5 9 16 / 80%);
+  }
+  & .quiz-tag {
+    color: theme('colors.maya.gold');
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+  & .venus-quiz h2 {
+    font: clamp(24px, 2.3vw, 32px) / 1.1 Georgia;
+    color: theme('colors.maya.cream');
+    text-wrap: balance;
+  }
+  & .venus-quiz p {
+    margin: 12px 0 18px;
+    min-height: 0;
+    max-width: none;
+    font-size: inherit;
+    text-wrap: balance;
+  }
+  & .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  & .quiz-options button {
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 0;
+    border-radius: 16px;
+    color: theme('colors.maya.goldLight');
+  }
+  & .quiz-options button:hover:not(:disabled) {
+    background: theme('colors.maya.surfaceHover');
+  }
+  & .quiz-options span {
+    font: 36px Georgia;
+  }
+  & .quiz-options button[aria-pressed='true'],
+  & .quiz-options button[aria-pressed='true']:hover {
+    color: theme('colors.maya.surface');
+    background: theme('colors.maya.goldLight');
+  }
+  & .quiz-options button:disabled {
+    opacity: 0.5;
+  }
+  & .quiz-feedback {
+    margin: 16px 0;
+    line-height: 1.5;
+    min-height: 4.5em;
+  }
+  & .quiz-feedback strong {
+    display: block;
+    color: theme('colors.maya.goldLight');
+  }
+  & .venus-quiz form button {
+    min-height: 44px;
+  }
+}
+@media (min-width: 960px) and (min-height: 540px) {
+  @container (max-width: 1280px) {
+    .venus-board.codex-view aside {
+      top: 7cqw;
+    }
+    .venus-board.codex-view .codex-play {
+      top: 12px;
+    }
+  }
+}
+@media (max-height: 600px) {
+  .venus-board.codex-view dialog.venus-quiz {
+    padding: 14px;
+  }
+  .venus-board.codex-view .quiz-feedback {
+    margin: 8px 0;
+  }
+}
+@media (max-width: 959px), (max-height: 539px) {
+  .venus-board.codex-view {
+    & .scene {
+      position: absolute;
+      grid-area: 2/1/7/-1;
+      z-index: -1;
+      pointer-events: none;
+    }
+    & .codex {
+      grid-area: 5/1;
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: auto;
+      align-self: center;
+      container-type: inline-size;
+      padding: 10px var(--pad);
+    }
+    & h2#codex-title {
+      position: absolute;
+      clip-path: inset(50%);
+      height: 1px;
+      overflow: hidden;
+    }
+    & .codex .caps {
+      margin-bottom: 14px;
+      font-size: 11px;
+    }
+    & .strips {
+      width: 100%;
+      gap: 2cqw;
+      justify-content: center;
+    }
+    & .tile {
+      width: min(23cqw, 14dvh);
+    }
+    & .tile .tablet {
+      margin-bottom: 14px;
+      border-radius: 10%;
+      background-size: 360px;
+    }
+    & .tile .tablet:before,
+    & .tile .tablet:after {
+      border-width: 1px;
+    }
+    & .tile strong {
+      font-size: clamp(13px, 4.2cqw, 19px);
+      height: auto;
+    }
+    & .amount {
+      font-size: clamp(17px, 5.8cqw, 26px);
+      margin: 5px 0;
+    }
+    & .amount small {
+      font-size: clamp(11px, 3.3cqw, 15px);
+    }
+    & .barline {
+      width: 98%;
+      height: 7px;
+      margin: 10px 0;
+      gap: 1px;
+    }
+    & .sum {
+      font-size: clamp(16px, 5.3cqw, 24px);
+      gap: 4px;
+      width: 100%;
+    }
+    & .chain {
+      width: min(98%, 55dvh);
+      gap: 1cqw;
+      margin: 0 0 14px;
+    }
+    & .chain .tablet {
+      font-size: min(3.5cqw, 3dvh);
+      border-radius: 4px;
+    }
+    & .rounds {
+      width: 98%;
+      margin-bottom: 10px;
+    }
+    & .rounds > div {
+      font-size: 18px;
+    }
+    & .rounds small {
+      font-size: 13px;
+    }
+    & .footnote {
+      grid-area: 6/1;
+      position: relative;
+      inset: auto;
+      text-align: center;
+      margin: 0 var(--pad) 12px;
+      line-height: 1.4;
+      font: 600 13px/1.4 'Plus Jakarta Sans';
+    }
+    & .box {
+      padding-bottom: 12px;
+    }
+    & aside .box .val {
+      font-size: 30px;
+    }
+    & .codex-play {
+      width: 44px;
+      height: 44px;
+      right: 16px;
+      top: 10px;
+    }
+    & .final-check {
+      grid-row: 9;
+      width: auto;
+      margin-block: 0 6px;
+    }
+    & .carving-detail {
+      width: min(90vw, 370px);
+    }
+    & .carving-detail .tile {
+      width: min(54vw, 44dvh, 232px);
+      margin: auto;
+    }
+    & .carving-detail[open] .tile {
+      animation: venus-enlarge 0.24s ease-out;
+    }
+  }
+  @media (orientation: landscape) {
+    .venus-board.codex-view {
+      & .venus-table {
+        display: flex;
+        flex-direction: column;
+        grid-area: 2/2/-1/3;
+        justify-content: center;
+      }
+      & .codex {
+        grid-area: auto;
+        align-self: center;
+        padding-block: 6px;
+      }
+      & .footnote {
+        grid-area: auto;
+        align-self: start;
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      & .codex .caps {
+        margin-bottom: 9px;
+      }
+      & .tile {
+        width: min(23cqw, 23dvh);
+      }
+      & .amount {
+        margin: 2px 0;
+        font-size: 20px;
+      }
+      & .tile strong {
+        font-size: 16px;
+      }
+      & .chain {
+        width: min(95%, 80dvh);
+        gap: 3px;
+        margin-bottom: 7px;
+      }
+      & .rounds {
+        margin-bottom: 5px;
+      }
+      & .sum {
+        font-size: 19px;
+      }
+      & .barline {
+        margin: 6px 0;
+      }
+      & .box {
+        padding-bottom: 9px;
+      }
+      & .codex-play {
+        top: 4px;
+        min-width: 38px;
+        min-height: 38px;
+        width: 38px;
+        height: 38px;
+      }
+      & .final-check {
+        grid-row: 7;
+        min-height: 36px;
+      }
+    }
+  }
+}
+@keyframes venus-enlarge {
+  from {
+    transform: scale(0.7);
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .venus-board.codex-view .carving-detail[open] .tile {
+    animation: none;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 959px) and (max-height: 800px) {
+  .venus-board.codex-view {
+    & .tag {
+      margin-top: 10px;
+    }
+    & .chain {
+      width: 88%;
+      margin-bottom: 8px;
+    }
+    & .codex {
+      padding-block: 6px;
+    }
+    & .footnote {
+      margin-bottom: 5px;
+    }
+    & .sub {
+      min-height: 40px;
+      margin-bottom: 0;
+    }
+  }
+}

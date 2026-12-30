@@ -1,0 +1,521 @@
+.dawn {
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  background: theme('colors.maya.bg');
+  color: theme('colors.maya.cream');
+  font:
+    600 17px 'Plus Jakarta Sans',
+    sans-serif;
+}
+.dawn-board {
+  position: relative;
+  container-type: inline-size;
+  width: min(100vw, 177.77778dvh);
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  & button,
+  & a,
+  & .site {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6771cqw;
+  }
+  & button:enabled:hover,
+  & a:hover {
+    color: theme('colors.maya.gold');
+  }
+  & :focus-visible,
+  & .site:focus-within {
+    outline: 0.1563cqw solid white;
+    outline-offset: 0.1563cqw;
+  }
+  & header {
+    display: flex;
+    align-items: center;
+    height: 3.75cqw;
+    gap: 0.8854cqw;
+    padding: 0 1.875cqw;
+    background: theme('colors.maya.surface');
+    font: 1.5625cqw Georgia;
+    position: relative;
+    z-index: 2;
+    white-space: nowrap;
+    border-bottom: 1px solid #dfbc645e;
+  }
+  & header strong {
+    font-weight: 400;
+  }
+  & header i {
+    width: 1px;
+    height: 1.875cqw;
+    background: #e6dfd390;
+    margin: 0 0.2604cqw;
+  }
+  & header svg,
+  & .play svg {
+    width: 1.875cqw;
+    height: 1.875cqw;
+  }
+  & header > span,
+  & header [aria-pressed='true'],
+  & .tag,
+  & .site svg {
+    color: theme('colors.maya.gold');
+  }
+  & header [aria-pressed='true'] {
+    text-decoration: underline;
+    text-underline-offset: 0.4688cqw;
+  }
+  & nav {
+    margin-left: auto;
+    display: flex;
+    gap: 0.5729cqw;
+  }
+  & nav,
+  & .reset,
+  & .help,
+  & .site {
+    font: 600 1.25cqw 'Plus Jakarta Sans';
+    color: theme('colors.maya.goldLight');
+  }
+  & nav > *,
+  & .presets button {
+    border: 1px solid #d4af3766;
+    border-radius: 2.2917cqw;
+    padding: 0 1.0417cqw;
+    height: 3.0208cqw;
+  }
+  & nav [aria-current],
+  & .presets [aria-pressed='true'] {
+    background: #e4bd4922;
+    border-color: theme('colors.maya.gold');
+    color: #ffe28a;
+  }
+  & .panorama,
+  & .sky,
+  & .land,
+  & .shade,
+  & canvas,
+  & .panorama svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  & .panorama {
+    overflow: hidden;
+    background: linear-gradient(#08152b 1%, #204369 26%, #a5686a 52%, #ffbc7e 69%, #26252b 83%);
+    isolation: isolate;
+  }
+  & .sky {
+    background: radial-gradient(
+      ellipse 50cqw 33.5938cqw at 50% 63%,
+      #ffffc3 1%,
+      #ffd177 13%,
+      #f38749 27%,
+      #c4624866 51%,
+      transparent 84%
+    );
+    transform: translateX(calc(var(--sun) - 50%));
+  }
+  & .land {
+    background-position: 64% 49%;
+    background-size: cover;
+    filter: grayscale(0.68) contrast(1.8) brightness(0.94);
+    mix-blend-mode: multiply;
+    mask-image: linear-gradient(transparent 17%, #0008 48%, #000 65%);
+  }
+  & .shade {
+    background: linear-gradient(
+        90deg,
+        #0a0f19 3%,
+        #0b101bee 19%,
+        #0a0f19b0 30%,
+        #0a0f190d 46%,
+        transparent 65%
+      ),
+      linear-gradient(transparent 63%, #0b101a44 72%, #0b101aef 85%, #0b101a 92%);
+  }
+  & canvas {
+    height: 53.704%;
+  }
+  & .flare {
+    position: absolute;
+    inset: 0;
+    transform: translateX(calc(var(--sun) - 50%));
+    background:
+      radial-gradient(
+        circle 15cqw at 50% 59.63%,
+        #ffdf86da 12%,
+        #ffc23eaf 20%,
+        #ff932638 50%,
+        transparent
+      ),
+      radial-gradient(ellipse 13.0208cqw 2.7083cqw at 50% 79%, #ffaf463b, transparent),
+      linear-gradient(90deg, transparent, #ffedabbe, transparent) center 60% / 32.2917cqw 0.1042cqw
+        no-repeat;
+  }
+  & .panorama svg {
+    fill: #fff0d2;
+    text-anchor: middle;
+    font-family: Georgia;
+    font-weight: 400;
+    text-shadow: 0 0.1042cqw 0.5208cqw #020915;
+  }
+  & .compass,
+  & .angle {
+    font: 600 23px 'Plus Jakarta Sans';
+  }
+  & .angle {
+    font-size: 27px;
+    fill: #ffdf8d;
+  }
+  & .site {
+    position: absolute;
+    right: 3.2813cqw;
+    top: 5.9896cqw;
+    padding: 0.7813cqw 1.1458cqw;
+    border-radius: 2.1875cqw;
+    border: 1px solid #dfbc645e;
+    background: #0b1322bf;
+    font-size: 1.1979cqw;
+  }
+  & .site svg,
+  & .help svg {
+    width: 1.4583cqw;
+    height: 1.4583cqw;
+  }
+  & select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  & aside {
+    position: absolute;
+    top: 7.7604cqw;
+    left: 4.1667cqw;
+    width: 28.5417cqw;
+  }
+  & .tag {
+    font-size: 1.0417cqw;
+    letter-spacing: 0.1563cqw;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  & h1 {
+    font: 4.4792cqw/1.02 Georgia;
+    letter-spacing: -0.2083cqw;
+    margin: 1.1458cqw 0 1.4583cqw;
+    min-height: 9.2188cqw;
+  }
+  & aside p {
+    font-size: 1.6146cqw;
+    line-height: 1.43;
+    min-height: 7.1875cqw;
+  }
+  & .readout {
+    padding: 1.3542cqw 1.3021cqw 1.3021cqw;
+    margin: 1.5625cqw 0 0.9375cqw;
+    width: 28.125cqw;
+    background: linear-gradient(140deg, #1d2232ef, #0d121df5);
+    border: 1px solid #d4af3780;
+    border-radius: 1.6667cqw;
+  }
+  & .direction {
+    font: 2.2396cqw/1.15 Georgia;
+    color: theme('colors.maya.goldLight');
+    margin: 0.5208cqw 0 1.25cqw;
+  }
+  & .presets {
+    display: flex;
+    gap: 0.625cqw;
+  }
+  & .presets button {
+    padding: 0 0.5208cqw;
+    height: 3.5417cqw;
+    flex: 1;
+    font-size: 1.25cqw;
+    text-transform: capitalize;
+    color: theme('colors.maya.goldLight');
+  }
+  & .help {
+    width: 100%;
+    min-height: 2.2917cqw;
+    font-size: 1.1979cqw;
+    color: inherit;
+  }
+  & small {
+    position: absolute;
+    right: 4.4271cqw;
+    bottom: 9.1146cqw;
+    font: italic 1.25cqw Georgia;
+  }
+  & footer {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    bottom: 1.6667cqw;
+    left: 3.3854cqw;
+    right: 3.3854cqw;
+    height: 6.5625cqw;
+    padding: 0 1.1458cqw;
+    gap: 1.875cqw;
+    border: 1px solid #d4af3766;
+    background: theme('colors.maya.surface');
+    border-radius: 1.5625cqw;
+  }
+  & .play {
+    width: 3.4375cqw;
+    height: 3.4375cqw;
+    border-radius: 50%;
+    background: theme('colors.maya.goldLight');
+    color: theme('colors.maya.bg');
+  }
+  & .play:hover {
+    background: white;
+    color: black;
+  }
+  & .play svg {
+    fill: currentColor;
+  }
+  & output {
+    font: 1.6667cqw Georgia;
+    color: theme('colors.maya.goldLight');
+    width: 12.2396cqw;
+    text-align: right;
+  }
+  & .band {
+    position: relative;
+    flex: 1;
+    margin: 1.9792cqw 0.4167cqw 0;
+    height: 0.3646cqw;
+  }
+  & .band i {
+    position: absolute;
+    top: 0.8333cqw;
+    height: 0.3646cqw;
+    width: 1px;
+    background: #e7d6a376;
+  }
+  & .band i:nth-child(6n + 1) {
+    height: 0.6771cqw;
+  }
+  & .band span {
+    position: absolute;
+    top: -2.5cqw;
+    font-size: 1.0938cqw;
+    text-transform: capitalize;
+    transform: translateX(-50%);
+  }
+  & input {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 3.2292cqw;
+    appearance: none;
+    cursor: pointer;
+    background: linear-gradient(90deg, #f5e4a4 var(--fill), #ffe6a542 var(--fill)) center/100%
+      0.3646cqw no-repeat;
+  }
+  & input::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.875cqw;
+    height: 1.875cqw;
+    background: #ffdb76;
+    border: 0.2604cqw solid #131929;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.1042cqw #f3cb65;
+  }
+  & input::-moz-range-thumb {
+    width: 1.875cqw;
+    height: 1.875cqw;
+    background: #ffdb76;
+    border: 0.2604cqw solid #131929;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.1042cqw #f3cb65;
+  }
+  & dialog {
+    margin: auto;
+    padding: 42px;
+    width: min(92vw, 600px);
+    background: theme('colors.maya.surface');
+    color: inherit;
+    border-radius: 24px;
+    border: 1px solid theme('colors.maya.gold');
+    line-height: 1.55;
+  }
+  & dialog::backdrop {
+    background: #030713ae;
+  }
+  & dialog h2 {
+    font: 34px Georgia;
+    color: theme('colors.maya.goldLight');
+  }
+  & dialog p {
+    margin: 20px 0;
+  }
+  & dialog button {
+    float: right;
+  }
+  & dialog a {
+    color: theme('colors.maya.goldLight');
+  }
+}
+.dawn-board {
+  & .dawn-landscape,
+  & .plaza-stage {
+    position: absolute;
+    inset: 0;
+  }
+  & .dawn-landscape svg {
+    transition: opacity 0.24s 0.38s;
+  }
+  &:is(.is-group, .is-zenith) .dawn-landscape svg {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+  & .plaza-stage {
+    background: radial-gradient(ellipse at 65% 38%, #343036, #182334 34%, #101827 62%, #0b101a);
+    opacity: 0;
+    transition: opacity 0.64s ease;
+  }
+  &:is(.is-group, .is-zenith) .plaza-stage {
+    opacity: 1;
+  }
+  &:is(.is-group, .is-zenith) .dawn-landscape {
+    visibility: hidden;
+    transition: visibility 0s 0.65s;
+  }
+  & .group-art,
+  & .zenith-art {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.55s ease;
+  }
+  &.is-group .group-art,
+  &.is-zenith .zenith-art {
+    opacity: 1;
+    transition-delay: 0.09s;
+  }
+  & .zenith-dial {
+    position: absolute;
+    inset: 0;
+    transform-origin: 65% 65%;
+    animation: plaza-entry 0.68s cubic-bezier(0.22, 0.65, 0.26, 1);
+  }
+  /* Clear the sunrise and its labels before the noon Sun comes into view. */
+  & .plaza svg:first-child,
+  & .plaza text,
+  & .zenith-dial text {
+    transition: opacity 0.16s;
+  }
+  &.is-zenith .plaza svg:first-child,
+  &.is-zenith .plaza text,
+  &.is-group .zenith-dial text {
+    opacity: 0;
+  }
+  &.is-zenith .zenith-dial .north,
+  &.is-group .plaza text,
+  &.is-group .plaza svg:first-child {
+    animation: reveal-labels 0.2s 0.34s backwards;
+  }
+  & .zenith-dial .north,
+  & .zenith-dial .axis {
+    font: 600 32px 'Plus Jakarta Sans';
+    fill: #ffdf8d;
+  }
+  & .zenith-dial .axis {
+    font-size: 26px;
+  }
+  & .zenith-dial .shadow-name {
+    font-size: 39px;
+  }
+  & .zenith-pulse {
+    transform-origin: 1250px 674px;
+    animation: noon-pulse 1.2s ease-out both;
+  }
+  & .plaza {
+    position: absolute;
+    inset: 0;
+    transform-origin: 65% 45%;
+    animation: plaza-entry 0.68s cubic-bezier(0.22, 0.65, 0.26, 1);
+  }
+  & .plaza canvas {
+    height: 100%;
+  }
+  & .plaza text {
+    font: 700 28px 'Plus Jakarta Sans';
+    paint-order: stroke;
+    stroke: #10152288;
+    stroke-width: 3px;
+  }
+  & .sight {
+    filter: drop-shadow(0 0 9px #ffd164);
+  }
+  &.is-group .beam {
+    stroke-dasharray: 1;
+    animation: trace-sight 0.65s ease-out 0.32s backwards;
+  }
+  &.is-group aside > p {
+    max-width: 27cqw;
+  }
+}
+@keyframes reveal-labels {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes noon-pulse {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.5);
+  }
+}
+@keyframes plaza-entry {
+  from {
+    scale: 0.94;
+    translate: 0 3%;
+  }
+}
+@keyframes trace-sight {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dawn-board .plaza-stage :is(text, svg) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .dawn-board .dawn-landscape,
+  .dawn-board .dawn-landscape svg,
+  .dawn-board.is-zenith .dawn-landscape,
+  .dawn-board .group-art,
+  .dawn-board .zenith-art,
+  .dawn-board.is-group .dawn-landscape,
+  .dawn-board .plaza-stage {
+    transition: none;
+  }
+  .dawn-board .plaza,
+  .dawn-board .zenith-dial,
+  .dawn-board .zenith-pulse,
+  .dawn-board.is-group .beam {
+    animation: none;
+  }
+}

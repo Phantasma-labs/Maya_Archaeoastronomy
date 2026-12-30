@@ -1,5 +1,38 @@
 import { InstrumentLessonConfig } from '../../core/types/lesson.types';
 
+// Source filenames use older spellings. Preserve the core's day order and display names.
+export const tzolkinOpening = {
+  limestone: '/assets/lesson_01/o1-limestone.webp',
+  signs: [
+    'Imix',
+    'Ik',
+    'Akbal',
+    'Kan',
+    'Chikchan',
+    'Kimi',
+    'Manik',
+    'Lamat',
+    'Muluk',
+    'Ok',
+    'Chuwen',
+    'Eb',
+    'Ben',
+    'Ix',
+    'Men',
+    'Kib',
+    'Kaban',
+    'Etznab',
+    'Kawak',
+    'Ajaw'
+  ].map((sign, index) => {
+    const file = 'MAYA-g-log-cal-D' + String(index + 1).padStart(2, '0') + '-' + sign + '.png';
+    return {
+      url: '/assets/lesson_02/' + file,
+      source: 'https://commons.wikimedia.org/wiki/File:' + file
+    };
+  })
+};
+
 /**
  * Lesson 02 — the Calendar Machine. Source text: LearningMaterial/lesson_02.md.
  * Every claim carries an evidence status (see lesson_01 tone rule); documented claims show no chip, interpretations do.
@@ -12,7 +45,7 @@ export const lesson02Config: InstrumentLessonConfig = {
   subtitle: "Tzolk'in, Haab' and the Calendar Round",
   tagline:
     'Turn the cogs of the 260-day and 365-day counts, watch a date return after 18,980 days, and find your own birthday in the Maya calendar.',
-  thumbnail: '/assets/landing/lesson-02-thumb.svg',
+  thumbnail: '/assets/landing/lesson-02-thumb.webp',
   status: 'available',
   difficulty: 'Introductory',
   duration: '15 min interactive study',

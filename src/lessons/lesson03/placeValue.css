@@ -1,0 +1,221 @@
+.counting .row .increase {
+  background: theme('colors.maya.goldLight');
+  color: theme('colors.maya.surface');
+}
+.counting .row .increase:hover {
+  color: theme('colors.maya.bg');
+  box-shadow: 0 0 0 3px theme('colors.maya.gold');
+}
+.counting .practice {
+  color: theme('colors.maya.goldLight');
+  margin-top: 22px;
+}
+.counting .tablets {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  --level: 269px;
+}
+.counting .place-row {
+  display: grid;
+  grid-template-columns: 240px 436px 240px;
+  gap: 42px;
+  align-items: center;
+}
+.counting .places .stone {
+  height: var(--level);
+}
+.counting .places .symbol {
+  font-size: inherit;
+}
+.counting .places .chosen {
+  outline: 3px solid #ffdc7a;
+  outline-offset: 4px;
+  box-shadow:
+    inset 1px 2px 3px #fff9,
+    inset -3px -5px 6px #071311bb,
+    inset 0 0 34px #09171099,
+    0 4px 0 #384b48,
+    0 11px 0 #213230,
+    0 14px 2px #0a1516,
+    0 33px 34px #0009,
+    0 0 48px #ffb02a55;
+}
+.counting .place-caption {
+  font: 38px Georgia;
+  text-align: right;
+}
+.counting .place-caption small {
+  display: block;
+  font: 600 24px 'Plus Jakarta Sans';
+  margin-top: 9px;
+  color: theme('colors.maya.text');
+}
+.counting .place-product {
+  font: 50px Georgia;
+  text-align: left;
+  color: theme('colors.maya.goldLight');
+}
+.counting .places .rule {
+  margin-top: 67px;
+}
+.counting .tall .tablets {
+  --level: 221px;
+}
+.counting .tall .stone > div {
+  transform: scale(0.82);
+}
+.counting .tall h2 {
+  font-size: 44px;
+  margin-bottom: 25px;
+}
+.counting .tall .rule {
+  margin-top: 43px;
+}
+.counting .start-value,
+.counting .end-value {
+  grid-area: 1/1;
+  position: relative;
+  font-size: 53px;
+}
+
+.counting .tablets .place-row:nth-child(2) .start-value {
+  font-size: 39px;
+}
+.counting .place-row:first-child .end-value {
+  font-size: 77px;
+}
+.counting .incoming {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  margin-left: -0.5em;
+  opacity: 0;
+}
+.counting .traveler {
+  font-size: 77px;
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--level) / 2 + 10px);
+  margin: -0.5em 0 0 -0.5em;
+  opacity: 0;
+  filter: drop-shadow(2px 7px 4px #000b);
+}
+.counting .carry:not(.reverse) .start-value,
+.counting .reverse .end-value {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .counting .carry .start-value {
+    animation: trade-out 1.45s backwards;
+  }
+  .counting .carry .start-value .dots .dot {
+    --spread: -0.63em;
+    animation: make-room 1.45s backwards;
+  }
+  .counting .carry .start-value .dots .dot:nth-child(n + 3) {
+    --spread: 0.63em;
+  }
+  .counting .carry.reverse .start-value .dots .dot {
+    animation-direction: reverse;
+  }
+  .counting .carry .incoming {
+    animation: trade-incoming 1.45s backwards;
+  }
+  .counting .carry .end-value {
+    animation: trade-shell 1.45s backwards;
+  }
+  .counting .carry .place-row:first-child .end-value {
+    animation: trade-dot 1.45s backwards;
+  }
+  .counting .carry .traveler {
+    animation: trade-rise 1.45s backwards;
+  }
+  .counting .carry.reverse :is(.start-value, .end-value, .incoming, .traveler) {
+    animation-direction: reverse;
+  }
+  .counting .carry.reverse .place-row:first-child .end-value {
+    animation-direction: reverse;
+  }
+}
+@keyframes make-room {
+  0% {
+    transform: none;
+  }
+  10%,
+  100% {
+    transform: translateX(var(--spread));
+  }
+}
+@keyframes trade-incoming {
+  0% {
+    opacity: 0;
+    transform: translateY(-2em);
+  }
+  14% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  32%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes trade-out {
+  0%,
+  23% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: scale(0.18);
+  }
+}
+@keyframes trade-shell {
+  0%,
+  44% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  68%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes trade-dot {
+  0%,
+  84% {
+    opacity: 0;
+  }
+  87%,
+  100% {
+    opacity: 1;
+  }
+}
+/* The travelling dot moves exactly one tablet and one gap. */
+@keyframes trade-rise {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.27);
+  }
+  39% {
+    opacity: 1;
+    transform: translateY(0) scale(0.8);
+  }
+  76% {
+    transform: translateY(calc(-1 * var(--level) - 29px));
+  }
+  84% {
+    opacity: 1;
+    transform: translateY(calc(-1 * var(--level) - 20px));
+  }
+  87%,
+  100% {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--level) - 20px));
+  }
+}

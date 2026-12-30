@@ -59,6 +59,23 @@ const SUNRISE_KEYFRAMES: SkyKeyframe[] = KEY_DATES.map((key, i) => {
   };
 });
 
+// Version C is a fixed-view interpretation. Five east-facing lighting bakes
+// span the sunrise bearings in equal angular steps, independent of date.
+export const dawn = {
+  terraces: '/assets/lesson_06/Terraces_v001.glb',
+  horizon: '/assets/lesson_01/o1-horizon.webp',
+  forest: '/assets/lesson_06/forest.webp',
+  closeups: Array.from({ length: 3 }, (_, i) => `/assets/lesson_06/temple-${i}.webp`),
+  light: Array.from({ length: 5 }, (_, i) => `/assets/lesson_06/light-${i}.webp`),
+  camera: {
+    position: [OBSERVER_XZ[0], OBSERVER_Y, OBSERVER_XZ[1]] as [number, number, number],
+    fov: 40,
+    near: 0.2,
+    far: 200
+  },
+  elevation: 3.15
+};
+
 export const lesson06Config: LessonConfig = {
   id: '06',
   slug: '06',
@@ -68,7 +85,7 @@ export const lesson06Config: LessonConfig = {
   tagline:
     'Stand on the western pyramid and watch the Sun rise over three buildings as the year turns from solstice to equinox to solstice.',
   thumbnail: '/assets/landing/lesson-06-thumb.webp',
-  status: 'coming-soon',
+  status: 'available',
   difficulty: 'Introductory',
   duration: '10 min interactive study',
 
@@ -144,3 +161,13 @@ export const lesson06Config: LessonConfig = {
       'E-VII-sub is an archaeological discovery: excavation of the ruined later pyramid, E-VII, revealed this earlier, well-preserved building inside it. It dates to the Late Preclassic (Aveni gives roughly 0–200 CE), was covered in white lime plaster and was decorated with sixteen large stucco masks flanking its four stairways; Michael Coe has suggested the masks may represent the jaguar god of the underworld and sky serpents, an iconographic reading rather than a certainty. Šprajc argues that the classic sightlines connect buildings from different periods, and other scholars, including James Aimers and Prudence Rice, interpret E Groups primarily as ritual and public spaces whose layout referred symbolically to the solar cycle. The summary best supported by the evidence is that Group E is an architectural complex built around the Sun’s movement along the horizon; whether it was a working observatory, a ceremonial stage or both remains a subject of scholarly discussion. The three buildings shown in the 3D scene are simplified illustrations of E-I, E-II and E-III, placed on the sunrise bearings; they are not survey-accurate reconstructions. This lesson separates archaeological evidence, astronomical calculation and scholarly interpretation.'
   }
 };
+
+// Use the same grouped keys for preloading, rendering and route cleanup.
+export const models = [...lesson06Config.assets.models.map((m) => m.url), dawn.terraces];
+export const textures = [dawn.horizon, dawn.forest, ...dawn.light];
+// The background of each close-up is rendered again without any buildings.
+// Otherwise moving away from a temple projects its silhouette onto the sky.
+export const tourTextures = [
+  ...dawn.closeups,
+  ...dawn.closeups.map((_, i) => `/assets/lesson_06/canopy-${i}.webp`)
+];

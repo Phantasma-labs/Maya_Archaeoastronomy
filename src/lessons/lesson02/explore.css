@@ -1,0 +1,187 @@
+.explore .tz-readout {
+  top: 142px;
+}
+.explore.picking .tz-readout {
+  top: 106px;
+}
+.explore.picking h1 {
+  font-size: 75px;
+  margin: 16px 0;
+}
+.explore.picking h1 br {
+  display: none;
+}
+.explore.picking .tz-intro {
+  min-height: 0;
+  font-size: 28px;
+  margin-bottom: 23px;
+}
+.explore .tz-tag {
+  letter-spacing: 3px;
+}
+.explore .tz-meta,
+.date-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: theme('colors.maya.goldLight');
+  font-size: 23px;
+}
+.explore .tz-meta .kicker {
+  letter-spacing: 2px;
+}
+.explore .tz-pair {
+  font-size: 40px;
+  letter-spacing: -1.5px;
+  white-space: nowrap;
+  margin: 20px 0 28px;
+}
+.date-month {
+  font: 33px Georgia;
+}
+.date-month select {
+  background: theme('colors.maya.surface');
+  max-width: 200px;
+  text-align: center;
+}
+.date-month button {
+  width: 46px;
+  height: 46px;
+  border: 1px solid theme('colors.maya.gold / 55%');
+  border-radius: 50%;
+}
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  justify-items: center;
+  margin: 16px 0 21px;
+  font-size: 25px;
+  row-gap: 2px;
+}
+.date-grid b {
+  color: theme('colors.maya.gold');
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+.date-grid button {
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+}
+.date-grid .outside {
+  opacity: 0.6;
+}
+.date-grid button:hover {
+  box-shadow: inset 0 0 0 2px theme('colors.maya.gold');
+}
+.explore .date-grid [aria-pressed='true'],
+.explore .date-confirm,
+.explore dialog button {
+  background: theme('colors.maya.goldLight');
+  color: theme('colors.maya.surface');
+}
+.explore .date-confirm,
+.explore .date-again,
+.explore dialog button {
+  width: 100%;
+  border-radius: 50px;
+  height: 66px;
+  font-size: 25px;
+}
+.explore .date-again {
+  margin-top: 26px;
+  border: 1px solid theme('colors.maya.gold');
+  height: 73px;
+  color: theme('colors.maya.goldLight');
+}
+.explore .date-info {
+  margin: 20px auto 0;
+  display: flex;
+  font-size: 22px;
+}
+.explore .date-info svg {
+  color: theme('colors.maya.gold');
+}
+.explore .round-elapsed {
+  font-size: 33px;
+}
+.explore dialog {
+  margin: auto;
+  border-radius: 22px;
+  border: 1px solid theme('colors.maya.gold');
+  background: theme('colors.maya.surface');
+  color: inherit;
+  padding: 26px;
+  max-width: min(460px, 90vw);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.explore dialog::backdrop {
+  background: theme('colors.maya.bg / 75%');
+}
+.explore dialog p {
+  margin: 18px 0;
+}
+.explore dialog h2 {
+  font: 30px Georgia;
+  color: theme('colors.maya.goldLight');
+}
+.explore dialog button {
+  height: 48px;
+  font-size: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .explore .tz-board:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(ellipse 50% 62% at 65% 51%, #4e4430, #202636 65%, #0b0f18);
+    transition: opacity 0.8s;
+  }
+  .explore.complete .tz-board {
+    background: radial-gradient(ellipse at 72% 43%, #344154, #0b0f18);
+  }
+  .explore.complete .tz-board:before {
+    opacity: 1;
+  }
+  .explore .round-sweep circle {
+    animation-duration: 0.8s;
+  }
+  .explore.complete .round-result {
+    animation-delay: 0.15s;
+  }
+  .explore .date-details,
+  .explore .date-picker {
+    animation: pair-return 0.4s both;
+  }
+  @media (min-width: 1001px) {
+    .explore .tz-card {
+      transition: height 0.4s;
+      height: 263px;
+    }
+    .explore.picking .tz-card {
+      height: 545px;
+    }
+    .explore .tz-readout {
+      transition: top 0.4s;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explore .round-sweep {
+    display: none;
+  }
+}
+
+.explore .tz-pair.long-date {
+  font-size: 35px;
+}
+.date-month select {
+  background: transparent;
+}
+.date-month option {
+  background: theme('colors.maya.surface');
+}

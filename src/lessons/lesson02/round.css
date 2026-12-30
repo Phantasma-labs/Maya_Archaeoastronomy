@@ -1,0 +1,212 @@
+.calendar-links {
+  display: flex;
+  margin-left: auto;
+  gap: 11px;
+}
+
+.round .tz-board {
+  height: 1080px;
+}
+.round.complete .tz-board {
+  background: radial-gradient(ellipse 960px 690px at 65% 51%, #4e4430, #202636 65%, #0b0f18);
+}
+.round .tz-readout {
+  top: 129px;
+  width: 523px;
+}
+.round h1 {
+  font-size: 95px;
+  line-height: 0.97;
+  margin: 20px 0 26px;
+}
+.round .tz-intro {
+  font-size: 31px;
+  line-height: 1.4;
+  min-height: 138px;
+  margin-bottom: 18px;
+}
+.round .tz-pair {
+  font-size: 46px;
+  letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+  gap: 21px;
+}
+.round .tz-pair em {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: theme('colors.maya.gold');
+}
+.round .tz-meta .kicker {
+  font-size: 19px;
+}
+.round-jump {
+  margin-top: 22px;
+  color: theme('colors.maya.text');
+  font-size: 22px;
+}
+.round .tz-shortcuts {
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.round .tz-shortcuts button {
+  flex: 1;
+  font-size: 25px;
+  border: 1px solid theme('colors.maya.gold / 60%');
+  padding: 8px 14px;
+}
+.round .tz-shortcuts button[aria-pressed='true'] {
+  background: theme('colors.maya.gold / 20%');
+  border-color: theme('colors.maya.goldLight');
+  color: theme('colors.maya.goldLight');
+  box-shadow: inset 0 0 0 1px theme('colors.maya.goldLight');
+}
+.round .tz-controls button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.round-hub {
+  position: absolute;
+  top: 505px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  color: theme('colors.maya.goldLight');
+  mix-blend-mode: screen;
+}
+.round-hub .hub {
+  letter-spacing: -1px;
+}
+.round .round-hub .tz-glyph,
+.round-hub svg {
+  width: 91px;
+  height: 82px;
+  object-fit: contain;
+  margin: 0 0 7px;
+}
+.round .mark strong {
+  font: 32px Georgia;
+}
+.round .mark small,
+.round-hub small {
+  font: 700 21px 'Plus Jakarta Sans';
+  color: #e3c567;
+  display: block;
+  letter-spacing: 2px;
+  margin-top: 7px;
+  text-transform: uppercase;
+}
+.round .mark {
+  gap: 12px;
+}
+.round-count {
+  font: 90px Georgia;
+}
+.round-summary {
+  position: absolute;
+  top: 827px;
+  left: 602.5px;
+  width: 1274px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 36px;
+}
+.round-result {
+  text-align: center;
+  color: theme('colors.maya.text');
+}
+.round-result span {
+  font: 37px Georgia;
+  color: theme('colors.maya.cream');
+}
+.round-result.matched span {
+  color: #f4cf60;
+}
+.round-result.matched span:before {
+  content: '✓';
+  font: 600 29px 'Plus Jakarta Sans';
+  margin-right: 14px;
+}
+.round-result b {
+  font-size: 23px;
+  display: block;
+  margin-top: 7px;
+  font-weight: 600;
+}
+.round-elapsed {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  color: theme('colors.maya.goldLight');
+  font: 32px Georgia;
+  margin-inline: 55px;
+}
+.round-elapsed:before,
+.round-elapsed:after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, theme('colors.maya.gold'));
+}
+.round-elapsed:after {
+  transform: rotate(180deg);
+}
+.complete .round-elapsed {
+  font-size: 40px;
+}
+.round-sweep {
+  position: absolute;
+  top: 505px;
+  transform: translate(-50%, -50%) scaleY(0.905);
+  width: 640px;
+  height: 640px;
+  pointer-events: none;
+}
+.round-sweep circle {
+  fill: none;
+  stroke: #ffe193;
+  stroke-width: 9;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  stroke-dasharray: 27 73;
+  filter: blur(6px);
+  animation: trace-rim 1.45s ease-in-out both;
+}
+.round-sweep circle + circle {
+  stroke: #fff9de;
+  stroke-width: 4;
+  filter: none;
+  stroke-dasharray: 17 83;
+}
+@keyframes trace-rim {
+  0% {
+    stroke-dashoffset: 25;
+    opacity: 0;
+  }
+  20%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -84;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .round.complete .round-result {
+    animation: pair-return 0.65s 0.7s both;
+  }
+  @keyframes pair-return {
+    from {
+      transform: translateY(9px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}

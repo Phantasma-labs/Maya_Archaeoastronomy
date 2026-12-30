@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import type { InstrumentLessonConfig } from '../../core/types/lesson.types';
 import { InstrumentShell } from '../../core/components/instrument/InstrumentShell';
 import { ClaimList } from '../../core/components/instrument/ClaimList';
@@ -17,13 +18,12 @@ import {
   jdnToGregorian,
   jdnToJulian,
   longCount,
-  longCountToDayCount,
   mayaDateFromDayCount,
   type CivilDate,
   type LongCount
 } from '../../core/calendar/maya';
 import { PlaceStack, type PlaceRowSpec } from './PlaceStack';
-import { MONUMENT_DATES } from './monuments';
+import { MONUMENT_DATES, parseLongCount } from './monuments';
 
 interface Lesson03InstrumentProps {
   config: InstrumentLessonConfig;
@@ -44,11 +44,6 @@ const fmt = (n: number) => n.toLocaleString('en-US');
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const civilLabel = (d: CivilDate): string =>
   `${d.day} ${MONTHS[d.month - 1]} ${d.year <= 0 ? `${1 - d.year} BCE` : d.year}`;
-
-const parseLongCount = (s: string): number => {
-  const [baktun, katun, tun, winal, kin] = s.split('.').map(Number);
-  return longCountToDayCount({ baktun, katun, tun, winal, kin });
-};
 
 const LONG_COUNT_KEYS = ['baktun', 'katun', 'tun', 'winal', 'kin'] as const;
 
@@ -136,9 +131,8 @@ const MISSIONS: Record<string, MissionDef[]> = {
 
 export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }) => {
   const topics = config.content.topics;
-  const [topicId, setTopicId] = useState<string>(
-    () => config.content.defaultTopicId ?? topics[0].id
-  );
+  const [params, setParams] = useSearchParams();
+  const topicId = params.get('topic') ?? config.content.defaultTopicId ?? topics[0].id;
   const topic = topics.find((t) => t.id === topicId) ?? topics[0];
 
   // Topic 1 state: a plain number 0..7999.
@@ -284,7 +278,13 @@ export const Lesson03Instrument: React.FC<Lesson03InstrumentProps> = ({ config }
       config={config}
       selectedTopicId={topicId}
       onSelectTopic={(id) => {
-        setTopicId(id);
+        setParams(
+          (previous) => {
+            previous.set('topic', id);
+            return previous;
+          },
+          { replace: true }
+        );
         setTouched(false);
         setPulse([]);
         setCarryNote(null);

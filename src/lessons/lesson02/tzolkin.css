@@ -1,0 +1,409 @@
+.tz-study {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100dvh;
+  overflow: auto;
+  background: theme('colors.maya.bg');
+  color: theme('colors.maya.cream');
+  font:
+    600 17px 'Plus Jakarta Sans',
+    sans-serif;
+}
+.tz-study button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: inherit;
+  font: inherit;
+}
+.tz-study button:hover,
+.tz-study a:hover {
+  color: #ffd96b;
+}
+.tz-study button:focus-visible,
+.tz-study a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+.tz-study .tz-back {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+.tz-study .flat {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  pointer-events: none;
+}
+.tz-study .tz-wrap {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+}
+.tz-study .tz-board {
+  position: absolute;
+  transform-origin: top left;
+  width: 1920px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 1020px 730px at 72% 43%,
+    #344154,
+    #192231 56%,
+    #101522 93%,
+    #0b0f18
+  );
+  font-size: 28px;
+  /* Keep the centered stage and header stationary across all four calendars. */
+  height: 1080px;
+}
+.tz-study header {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 15px;
+  padding: 0 32px;
+  font: 30px Georgia;
+  background: theme('colors.maya.surface');
+  border-bottom: 1px solid #d4af3750;
+  height: 72px;
+  position: relative;
+  z-index: 8;
+}
+.tz-study i {
+  height: 37px;
+  background: theme('colors.maya.cream / 60%');
+  width: 1px;
+  margin: 0 12px;
+}
+.tz-study .gold,
+.tz-study [aria-pressed='true'] {
+  color: theme('colors.maya.gold');
+}
+.tz-study [aria-pressed='true'] {
+  border-bottom: 3px solid theme('colors.maya.gold');
+  padding: 8px 0 6px;
+}
+.tz-study header svg {
+  width: 36px;
+  height: 36px;
+}
+.tz-study .tz-reset {
+  font:
+    600 26px 'Plus Jakarta Sans',
+    sans-serif;
+  color: theme('colors.maya.goldLight');
+  margin-left: 0;
+}
+.tz-study canvas {
+  width: 1920px;
+  height: 1080px;
+  filter: drop-shadow(0 28px 20px #0009);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tz-study .tz-readout {
+  width: 522px;
+  position: absolute;
+  top: 133px;
+  left: 79px;
+}
+.tz-study .kicker {
+  font:
+    700 22px 'Plus Jakarta Sans',
+    sans-serif;
+  display: flex;
+  gap: 15px;
+  color: theme('colors.maya.gold');
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  align-items: center;
+}
+.tz-study .kicker svg {
+  width: 31px;
+}
+.tz-study h1 {
+  font: normal 111px/1 Georgia;
+  letter-spacing: -4px;
+  margin: 17px 0;
+}
+.tz-study .tz-intro {
+  font:
+    600 33px/1.43 'Plus Jakarta Sans',
+    sans-serif;
+  color: #f1eee5;
+  margin: 0 0 21px;
+  min-height: 142px;
+}
+.tz-study .tz-card {
+  background: linear-gradient(135deg, #1b2133e6, #101521c9);
+  border: 1.5px solid #d4af3785;
+  border-radius: 26px;
+  padding: 29px 30px 31px;
+  box-shadow: 0 20px 80px #0003;
+}
+.tz-study .tz-pair {
+  font: 64px/1.05 Georgia;
+  letter-spacing: -2px;
+  color: theme('colors.maya.goldLight');
+  margin: 12px 0 22px;
+}
+.tz-study .tz-controls {
+  display: flex;
+  gap: 14px;
+}
+.tz-study .tz-controls button {
+  height: 74px;
+  border-radius: 44px;
+  border: 1.7px solid #d4af37b5;
+  font-size: 26px;
+  color: theme('colors.maya.goldLight');
+  padding: 0 20px;
+  flex: 1;
+  white-space: nowrap;
+}
+.tz-study .tz-controls .tz-add {
+  background: theme('colors.maya.goldLight');
+  color: theme('colors.maya.surface');
+  border-color: theme('colors.maya.goldLight');
+  flex: 1.4;
+}
+.tz-study .tz-controls .tz-play {
+  flex: none;
+  width: 74px;
+  padding: 0;
+}
+.tz-study .tz-controls button:hover {
+  box-shadow: 0 0 0 3px theme('colors.maya.gold');
+}
+.tz-study .tz-controls svg {
+  width: 32px;
+  height: 32px;
+}
+.tz-study .tz-help {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  line-height: 1.45;
+  color: theme('colors.maya.text');
+  margin: 16px 0 0 8px;
+  font-size: 26px;
+}
+.tz-study .tz-help svg {
+  width: 40px;
+  flex: none;
+  color: theme('colors.maya.gold');
+}
+.tz-study .tz-counter {
+  font-size: 22px;
+  color: theme('colors.maya.text');
+  margin-left: auto;
+}
+.tz-study .tz-meta {
+  display: flex;
+  align-items: center;
+}
+.tz-study .tz-meta .kicker {
+  font-size: 18px;
+  letter-spacing: 3px;
+}
+
+.tz-study .wheel {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  color: theme('colors.maya.goldLight');
+  transform: translate(-50%, -50%);
+  outline-offset: 12px;
+}
+.tz-study .wheel:active {
+  cursor: grabbing;
+}
+.tz-study .wheel:focus-visible {
+  outline: 2px solid theme('colors.maya.gold');
+}
+.tz-study .hub {
+  font: 76px/1 Georgia;
+  letter-spacing: -2px;
+  text-shadow: 0 3px 4px #0007;
+}
+.tz-study .sub {
+  font:
+    700 18px 'Plus Jakarta Sans',
+    sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: theme('colors.maya.gold');
+  margin-top: 8px;
+}
+.tz-study .mark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  white-space: nowrap;
+  color: theme('colors.maya.goldLight');
+  font:
+    600 25px 'Plus Jakarta Sans',
+    sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+.tz-study .mark strong {
+  font-weight: 700;
+  color: theme('colors.maya.cream');
+}
+.tz-study .mark svg {
+  filter: drop-shadow(0 3px 5px #000c);
+}
+.tz-study .tz-shortcuts {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  font-size: 22px;
+}
+.tz-study .tz-shortcuts button {
+  padding: 7px 16px;
+  border: 1px solid #d4af3766;
+  border-radius: 24px;
+  color: theme('colors.maya.goldLight');
+}
+.tz-study .tz-shortcuts button:hover {
+  background: #d4af3727;
+}
+.tz-study .tz-glyph {
+  width: 117px;
+  height: 109px;
+  object-fit: contain;
+  justify-self: center;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  margin-bottom: 5px;
+  background: white;
+  filter: invert(1) sepia(0.75) saturate(1.4) brightness(0.92);
+  border-radius: 12px;
+  margin-top: -4px;
+  margin: -4px auto 5px;
+}
+.tz-study .tz-wr {
+  mix-blend-mode: screen;
+}
+.tz-study .tz-wl .sub {
+  letter-spacing: 2px;
+}
+.tz-study canvas,
+.tz-study img {
+  max-width: none;
+}
+
+.tz-study .tz-back svg {
+  width: 35px;
+  height: 35px;
+}
+.tz-study .calendar-switch {
+  display: flex;
+  font: 600 23px 'Plus Jakarta Sans';
+  color: theme('colors.maya.goldLight');
+  border: 1px solid theme('colors.maya.gold / 40%');
+  border-radius: 40px;
+  padding: 8px 16px;
+}
+.tz-study .calendar-switch[aria-current] {
+  background: theme('colors.maya.gold / 15%');
+  border-color: theme('colors.maya.gold');
+  color: theme('colors.maya.goldLight');
+}
+.tz-study .calendar-switch:hover,
+.tz-study .tz-back:hover {
+  color: theme('colors.maya.gold');
+}
+.year .tz-wl .hub {
+  font-size: 98px;
+}
+.year .wheel .sub {
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+.year .tz-wr {
+  cursor: default;
+  touch-action: auto;
+  mix-blend-mode: normal;
+}
+.year-strip {
+  position: absolute;
+  left: 652px;
+  right: 60px;
+  top: 873px;
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+  justify-content: space-between;
+  color: theme('colors.maya.goldLight');
+}
+.year-strip > div {
+  display: grid;
+  text-align: center;
+  gap: 14px;
+  font: 600 24px 'Plus Jakarta Sans';
+  color: theme('colors.maya.text');
+}
+.year-bars {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.year-bars b {
+  width: 29px;
+  height: 19px;
+  border-radius: 4px;
+  background: #3d4b58;
+  border: 1px solid #92a19d;
+}
+.year-bars.dots b {
+  width: 19px;
+  border-radius: 50%;
+}
+.year-bars b.past {
+  background: #a78736;
+  border-color: #c8ab56;
+}
+.year-bars b.current {
+  background: #f8dc80;
+  border-color: #fff4c1;
+  box-shadow: 0 0 15px #d4af3760;
+  outline: 2px solid theme('colors.maya.goldLight');
+  outline-offset: 3px;
+}
+.year-strip strong {
+  font: 46px Georgia;
+  margin-top: -9px;
+}
+.year-strip span {
+  font: 40px/28px Georgia;
+}
+@media (min-width: 1001px) {
+  .tz-study:not(.round):not(.explore) .tz-readout {
+    top: 165px;
+  }
+  .year .tz-intro {
+    font-size: 32px;
+    min-height: 146px;
+  }
+  .year .tz-shortcuts button {
+    padding: 8px 15px;
+  }
+}

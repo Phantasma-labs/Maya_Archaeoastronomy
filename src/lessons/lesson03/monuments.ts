@@ -1,4 +1,10 @@
 import type { Claim } from '../../core/types/lesson.types';
+import { longCountToDayCount } from '../../core/calendar/maya';
+
+export const parseLongCount = (s: string): number => {
+  const [baktun, katun, tun, winal, kin] = s.split('.').map(Number);
+  return longCountToDayCount({ baktun, katun, tun, winal, kin });
+};
 
 /**
  * Long Count dates recorded on monuments, used by the "Dates in stone" topic.

@@ -1,11 +1,12 @@
 import React, { Suspense, Component, ReactNode } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { useGLTF } from '@react-three/drei';
+import { useGLTF, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { CameraConfig } from '../types/lesson.types';
 import { LoadingScreen, ErrorFallback } from './LoadingScreen';
 
 interface ErrorBoundaryProps {
+  textureUrls?: string[];
   children: ReactNode;
   fallback?: (error: Error, reset: () => void) => ReactNode;
   /** GLTF URLs to evict from the drei cache on retry (TECH_DEBT L2). */
@@ -36,6 +37,7 @@ class CanvasErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySta
     // would instantly re-throw the same error (TECH_DEBT L2). Evict the lesson
     // GLTFs from the drei cache so the retry actually re-fetches the assets.
     (this.props.gltfUrls ?? []).forEach((url) => useGLTF.clear(url));
+    if (this.props.textureUrls) useTexture.clear(this.props.textureUrls);
     this.setState({ hasError: false, error: null });
   };
 
@@ -51,6 +53,9 @@ class CanvasErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySta
 }
 
 interface SceneCanvasProps {
+  /** Optional grouped useTexture cache key, for retry. */
+  textureUrls?: string[];
+  loadingFallback?: ReactNode;
   cameraConfig: CameraConfig;
   children: ReactNode;
   className?: string;
@@ -62,12 +67,14 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
   cameraConfig,
   children,
   className = 'w-full h-full relative',
+  textureUrls,
+  loadingFallback,
   gltfUrls
 }) => {
   return (
     <div className={className}>
-      <CanvasErrorBoundary gltfUrls={gltfUrls}>
-        <Suspense fallback={<LoadingScreen />}>
+      <CanvasErrorBoundary gltfUrls={gltfUrls} textureUrls={textureUrls}>
+        <Suspense fallback={loadingFallback ?? <LoadingScreen />}>
           <Canvas
             shadows
             dpr={[1, 2]}

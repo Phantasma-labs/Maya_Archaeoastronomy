@@ -1,5 +1,25 @@
 import { LessonConfig } from '../../core/types/lesson.types';
 
+// O.1 fixed compositions. Generated backdrop and surface studies are
+// interpretive. The background strip is distinct from the LDR IBL source.
+export const openingConfig = {
+  textures: {
+    horizon: '/assets/lesson_01/o1-horizon.webp',
+    fill: '/assets/lesson_01/o1-fill.webp',
+    grass: '/assets/lesson_01/o1-grass.webp',
+    limestone: '/assets/lesson_01/o1-limestone.webp',
+    contact: '/assets/lesson_01/o1-contact.webp'
+  },
+  camera: { eye: [-16, 2.35, -56], target: [14, 12.7, -18], fov: 50 },
+  // The first pose is just before the upper terrace lets light onto the wall.
+  // This sweep shows the reveal only, independent of the dated topics.
+  playback: { baseDurationMs: 8000, midpointSpeed: 1.7 },
+  sun: [
+    { direction: [-1, 0.231, 0.406], color: '#ffebcc', intensity: 2.25 },
+    { direction: [-1, 0.186, 0.115], color: '#ffbf78', intensity: 2.7 }
+  ]
+} as const;
+
 export const lesson01Config: LessonConfig = {
   id: '01',
   slug: '01',
@@ -8,7 +28,7 @@ export const lesson01Config: LessonConfig = {
   subtitle: 'El Castillo at Chichén Itzá, Yucatán',
   tagline:
     'Explore how Maya monumental architecture encodes the 365-day solar year, the 52-year Calendar Round, Venus synodic cycles, and equinox shadow phenomena.',
-  thumbnail: '/assets/landing/lesson-01-thumb.webp',
+  thumbnail: '/assets/landing/lesson-01-thumb.webp?v=2',
   status: 'available',
   difficulty: 'Introductory',
   duration: '15 min interactive study',

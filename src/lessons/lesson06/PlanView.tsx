@@ -18,7 +18,6 @@ export interface PlanViewProps {
 const ARC_RADIUS = 110; // metres from the observer, beyond the eastern platform
 const REAL_BAND_DEG: [number, number] = [65, 115];
 const KEY_STEP_DEG = 2;
-const BUILDING_SIZE = 10;
 const DEFAULT_CURSOR_DEG = 90;
 
 // Footprints in world x/z (metres) from the site survey.
@@ -75,7 +74,10 @@ export function PlanView({
       event.preventDefault();
       const step = event.key === 'ArrowLeft' ? -KEY_STEP_DEG : KEY_STEP_DEG;
       setCursorDeg((d) => clampPredictionDeg(d + step));
-    } else if (event.key === 'Enter') {
+    } else if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault();
+      setCursorDeg(event.key === 'Home' ? PREDICTION_ARC_DEG[0] : PREDICTION_ARC_DEG[1]);
+    } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       onPredict(clampPredictionDeg(cursorDeg));
     }
@@ -161,10 +163,10 @@ export function PlanView({
         return (
           <g key={b.id}>
             <rect
-              x={b.xz[0] - BUILDING_SIZE / 2}
-              y={b.xz[1] - BUILDING_SIZE / 2}
-              width={BUILDING_SIZE}
-              height={BUILDING_SIZE}
+              x={b.xz[0] - b.footprint.west}
+              y={b.xz[1] - b.footprint.depth / 2}
+              width={b.footprint.west + b.footprint.east}
+              height={b.footprint.depth}
               className={
                 active
                   ? 'fill-maya-gold/40 stroke-maya-goldLight'
@@ -175,7 +177,7 @@ export function PlanView({
             <text
               aria-hidden="true"
               x={b.xz[0]}
-              y={b.xz[1] + BUILDING_SIZE / 2 + 6}
+              y={b.xz[1] + b.footprint.depth / 2 + 6}
               textAnchor="middle"
               fontSize={6}
               className={active ? 'fill-maya-cream' : 'fill-maya-text'}

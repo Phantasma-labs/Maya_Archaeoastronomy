@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "check:calendar": "node scripts/check-calendar.ts",
     "check:sunrise": "node scripts/check-sunrise.ts",
+    "check:lessons": "node scripts/check-lessons.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"src/**/*.{ts,tsx,css,json,md}\" \"docs/**/*.md\" \"*.{js,cjs,mjs,json,html}\"",

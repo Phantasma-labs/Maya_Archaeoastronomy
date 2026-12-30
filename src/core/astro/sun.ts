@@ -49,9 +49,12 @@ export function formatDayOfYear(day: number): string {
 }
 
 /** Solar declination in degrees for a day of year (fractional allowed). */
+function solarPhase(day: number): number {
+  return 0.98565 * (day + 10) + 1.914 * Math.sin(0.98565 * (day - 2) * DEG);
+}
+
 export function declination(day: number): number {
-  const angle = 0.98565 * (day + 10) + 1.914 * Math.sin(0.98565 * (day - 2) * DEG);
-  return -Math.asin(Math.sin(OBLIQUITY * DEG) * Math.cos(angle * DEG)) / DEG;
+  return -Math.asin(Math.sin(OBLIQUITY * DEG) * Math.cos(solarPhase(day) * DEG)) / DEG;
 }
 
 /**
@@ -90,20 +93,41 @@ export function noonAltitude(latitude: number, decl: number): number {
  * tropic itself; otherwise two.
  */
 export function zenithPassages(latitude: number): number[] {
-  if (Math.abs(latitude) > OBLIQUITY) return [];
+  if (!Number.isFinite(latitude) || Math.abs(latitude) > OBLIQUITY) return [];
+
+  // Invert the same solar model used by declination(). Scanning for daily
+  // sign changes misses the tangent at either tropic and narrow pairs of
+  // crossings near a solstice. Solar phase is strictly increasing, so its
+  // two inverse targets can be solved without relying on sampling density.
+  const ratio = -Math.sin(latitude * DEG) / Math.sin(OBLIQUITY * DEG);
+  const angle = Math.acos(Math.max(-1, Math.min(1, ratio))) / DEG;
+  const targets = Math.abs(latitude) === OBLIQUITY ? [angle] : [angle, 360 - angle];
+  const first = solarPhase(1);
+  const last = solarPhase(366);
   const out: number[] = [];
-  let prev = declination(1) - latitude;
-  for (let d = 2; d <= 366; d++) {
-    const cur = declination(((d - 1) % 365) + 1) - latitude;
-    if (prev === 0 || prev * cur < 0) {
-      // Linear interpolation between day d-1 and d.
-      const t = prev === 0 ? 0 : prev / (prev - cur);
-      out.push(d - 1 + t);
+  for (const phase of targets) {
+    const target = phase + 360 * Math.ceil((first - phase) / 360);
+    if (target >= last) {
+      // The declination approximation has a 365.24-day mean period, while
+      // this teaching calendar repeats after 365. The tiny New Year gap is
+      // interpolated across Dec 31 and Jan 1 rather than dropping a passage.
+      const before = declination(365) - latitude;
+      const after = declination(1) - latitude;
+      if (before * after <= 0 && before !== after) {
+        out.push(365 + before / (before - after));
+      }
+      continue;
     }
-    prev = cur;
+    let lo = 1;
+    let hi = 366;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (solarPhase(mid) < target) lo = mid;
+      else hi = mid;
+    }
+    out.push((lo + hi) / 2);
   }
-  // Keep within 1..365 and drop the wrap duplicate.
-  return out.filter((x) => x >= 1 && x < 366).slice(0, 2);
+  return out.sort((a, b) => a - b);
 }
 
 /** The four standard moments, as days of year. */

@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   EARTH_RADIUS,
+  SYNODIC_PERIOD,
   VENUS_RADIUS,
   conjunctionLongitude,
   earthPosition,
@@ -47,7 +48,11 @@ export const VenusOrbit: React.FC<VenusOrbitProps> = ({ t, mode, conjunctions })
       viewBox="0 0 500 500"
       className="w-full h-full"
       role="img"
-      aria-label={`Earth and Venus orbiting the Sun, day ${Math.round(t)} of the cycle: ${sky.phase.replace(/-/g, ' ')}`}
+      aria-label={
+        mode === 'pentagram'
+          ? `Earth’s orbit with ${conjunctions} successive inferior conjunctions connected, starting at zero`
+          : `Earth and Venus orbiting the Sun, day ${Math.round(t % SYNODIC_PERIOD)} of the cycle: ${sky.phase.replace(/-/g, ' ')}`
+      }
     >
       <defs>
         <radialGradient id="sunGlow">
@@ -79,19 +84,34 @@ export const VenusOrbit: React.FC<VenusOrbitProps> = ({ t, mode, conjunctions })
             />
           ))}
           {marks.map((m, i) => (
-            <g key={i} transform={`translate(${m.x} ${m.y})`}>
-              <circle r={9} fill="#121622" stroke={VENUS_COLOR} strokeWidth={1.4} />
+            <circle key={i} cx={m.x} cy={m.y} r={4} fill={VENUS_COLOR} />
+          ))}
+          {/* Every fifth point nearly overlaps an earlier point. Group the
+             index labels rather than painting unreadable numbers on top of one another. */}
+          {marks.slice(0, 5).map((_, i) => {
+            const labelAngle = conjunctionLongitude(i);
+            const label = {
+              x: C + Math.cos(labelAngle) * (R_EARTH + 26),
+              y: C - Math.sin(labelAngle) * (R_EARTH + 26)
+            };
+            const indices = Array.from({ length: conjunctions + 1 }, (_, n) => n).filter(
+              (n) => n % 5 === i
+            );
+            return (
               <text
+                key={i}
+                x={label.x}
+                y={label.y}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fontSize={9}
+                fontSize={10}
                 fontFamily="'JetBrains Mono', monospace"
                 fill={VENUS_COLOR}
               >
-                {i}
+                {indices.join('/')}
               </text>
-            </g>
-          ))}
+            );
+          })}
         </g>
       )}
 
@@ -121,24 +141,38 @@ export const VenusOrbit: React.FC<VenusOrbitProps> = ({ t, mode, conjunctions })
       {/* Planets */}
       <circle cx={venus.x} cy={venus.y} r={7} fill={VENUS_COLOR} stroke="#090b10" strokeWidth={1} />
       <circle cx={earth.x} cy={earth.y} r={8} fill={EARTH_COLOR} stroke="#090b10" strokeWidth={1} />
-      <text
-        x={venus.x + 11}
-        y={venus.y - 9}
-        fontSize={10}
-        fontFamily="'JetBrains Mono', monospace"
-        fill={VENUS_COLOR}
-      >
-        Venus
-      </text>
-      <text
-        x={earth.x + 12}
-        y={earth.y + 14}
-        fontSize={10}
-        fontFamily="'JetBrains Mono', monospace"
-        fill={EARTH_COLOR}
-      >
-        Earth
-      </text>
+      {mode === 'orbit' && (
+        <>
+          <text
+            x={venus.x + 11}
+            y={venus.y - 9}
+            fontSize={10}
+            fontFamily="'JetBrains Mono', monospace"
+            fill={VENUS_COLOR}
+          >
+            Venus
+          </text>
+          <text
+            x={earth.x + 12}
+            y={earth.y + 14}
+            fontSize={10}
+            fontFamily="'JetBrains Mono', monospace"
+            fill={EARTH_COLOR}
+          >
+            Earth
+          </text>
+        </>
+      )}
+      {mode === 'pentagram' && (
+        <g fontSize={10} fontFamily="'JetBrains Mono', monospace">
+          <text x={16} y={486} fill={EARTH_COLOR}>
+            ● Earth
+          </text>
+          <text x={90} y={486} fill={VENUS_COLOR}>
+            ● Venus / conjunction points
+          </text>
+        </g>
+      )}
     </svg>
   );
 };

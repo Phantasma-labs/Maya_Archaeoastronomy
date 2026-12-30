@@ -25,7 +25,10 @@ const PhaseBar: React.FC<{
       <p className="text-[11px] font-mono uppercase tracking-widest text-maya-gold">{title}</p>
       <p className="text-[10px] font-mono text-maya-textDim">{note}</p>
     </div>
-    <div className="flex h-9 w-full rounded-md overflow-hidden border border-white/10">
+    <div
+      aria-hidden="true"
+      className="flex h-8 w-full rounded-md overflow-hidden border border-white/10"
+    >
       {DRESDEN_PHASES.map((phase, i) => (
         <div
           key={phase.key}
@@ -41,13 +44,24 @@ const PhaseBar: React.FC<{
         </div>
       ))}
     </div>
-    <div className="flex mt-1 text-[10px] font-mono text-maya-textDim">
+    <ul
+      className="grid grid-cols-4 gap-2 mt-2 text-[10px] font-mono text-maya-textDim"
+      aria-label={title}
+    >
       {DRESDEN_PHASES.map((phase, i) => (
-        <div key={phase.key} style={{ width: `${(days[i] / CYCLE) * 100}%` }} className="truncate">
-          {days[i] >= 60 ? phase.label : days[i] < 20 ? `${days[i]}` : ''}
-        </div>
+        <li key={phase.key} className="min-w-0 flex items-start gap-1.5">
+          <span
+            aria-hidden="true"
+            className="w-2 h-2 mt-0.5 rounded-sm border border-white/20 flex-shrink-0"
+            style={{ background: phase.color }}
+          />
+          <span className="leading-snug">
+            <span className="block font-semibold text-maya-cream">{days[i]} days</span>
+            {phase.label}
+          </span>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 );
 
